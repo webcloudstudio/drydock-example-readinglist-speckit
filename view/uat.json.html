@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uat.json</title>
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Project document</div><h1>uat.json</h1><div class="filenav"><a href="../index.html">&larr; Report</a><a href="../uat.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;target&quot;: &quot;ReadingList_speckit&quot;,
+  &quot;refit_from_baseline&quot;: true,
+  &quot;expect&quot;: {
+    &quot;verdict&quot;: &quot;PASSED&quot;
+  },
+  &quot;speckit&quot;: &quot;speckit&quot;,
+  &quot;sources&quot;: [
+    &quot;speckit/.specify/memory/constitution.md&quot;,
+    &quot;speckit/specs/001-reading-list/spec.md&quot;,
+    &quot;speckit/specs/001-reading-list/plan.md&quot;,
+    &quot;speckit/specs/001-reading-list/data-model.md&quot;
+  ],
+  &quot;acceptance&quot;: {
+    &quot;full&quot;: [
+      &quot;python3&quot;,
+      &quot;{kit}/grader/baseline.py&quot;,
+      &quot;.&quot;
+    ]
+  },
+  &quot;refit_phases&quot;: [
+    {
+      &quot;id&quot;: &quot;R01&quot;,
+      &quot;title&quot;: &quot;Spec Kit story edit: filter the list by read status&quot;,
+      &quot;steps&quot;: [
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/grader/baseline.py&quot;,
+            &quot;{app}&quot;
+          ],
+          &quot;purpose&quot;: &quot;Confirm every baseline case against the selected published application&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/grader/persist.py&quot;,
+            &quot;seed&quot;,
+            &quot;{app}&quot;,
+            &quot;{run}/evidence/readinglist-persist.json&quot;
+          ],
+          &quot;purpose&quot;: &quot;Seed persistent rows in the published store before Refit&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/grader/delta.py&quot;,
+            &quot;--against-baseline&quot;,
+            &quot;{app}&quot;
+          ],
+          &quot;purpose&quot;: &quot;The baseline application rejects R01 for its intended reason&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/bin/apply_change.py&quot;,
+            &quot;R01&quot;,
+            &quot;{speckit_root}&quot;
+          ],
+          &quot;purpose&quot;: &quot;Add User Story 3 and FR-008 to the run-local Spec Kit spec&quot;
+        },
+        {
+          &quot;drydock&quot;: [
+            &quot;refit&quot;,
+            &quot;{target}&quot;
+          ],
+          &quot;purpose&quot;: &quot;drydock refit: read the bound tree and schedule the story change&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/bin/scenario.py&quot;,
+            &quot;scheduled&quot;,
+            &quot;001-reading-list-us3&quot;,
+            &quot;001-reading-list-us2?&quot;,
+            &quot;001-reading-list-us1?&quot;
+          ],
+          &quot;purpose&quot;: &quot;The filter story is scheduled; the database is not&quot;
+        },
+        {
+          &quot;build&quot;: true,
+          &quot;purpose&quot;: &quot;Rebuild the same Target&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/grader/baseline.py&quot;,
+            &quot;{app}&quot;
+          ],
+          &quot;purpose&quot;: &quot;Baseline cases still pass&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/grader/delta.py&quot;,
+            &quot;{app}&quot;
+          ],
+          &quot;purpose&quot;: &quot;R01 cases pass&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/grader/persist.py&quot;,
+            &quot;verify&quot;,
+            &quot;{app}&quot;,
+            &quot;{run}/evidence/readinglist-persist.json&quot;
+          ],
+          &quot;purpose&quot;: &quot;Seeded rows survive the rebuild unchanged&quot;
+        },
+        {
+          &quot;drydock&quot;: [
+            &quot;refit&quot;,
+            &quot;{target}&quot;
+          ],
+          &quot;purpose&quot;: &quot;Unchanged Refit&quot;
+        },
+        {
+          &quot;oracle&quot;: [
+            &quot;python3&quot;,
+            &quot;{kit}/bin/scenario.py&quot;,
+            &quot;nothing-owed&quot;
+          ],
+          &quot;purpose&quot;: &quot;Unchanged Refit schedules nothing&quot;
+        }
+      ]
+    }
+  ]
+}
+</pre></article>
+</main>
+</body>
+</html>

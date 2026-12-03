@@ -1,0 +1,128 @@
+{
+  "target": "ReadingList_speckit",
+  "refit_from_baseline": true,
+  "expect": {
+    "verdict": "PASSED"
+  },
+  "speckit": "speckit",
+  "sources": [
+    "speckit/.specify/memory/constitution.md",
+    "speckit/specs/001-reading-list/spec.md",
+    "speckit/specs/001-reading-list/plan.md",
+    "speckit/specs/001-reading-list/data-model.md"
+  ],
+  "acceptance": {
+    "full": [
+      "python3",
+      "{kit}/grader/baseline.py",
+      "."
+    ]
+  },
+  "refit_phases": [
+    {
+      "id": "R01",
+      "title": "Spec Kit story edit: filter the list by read status",
+      "steps": [
+        {
+          "oracle": [
+            "python3",
+            "{kit}/grader/baseline.py",
+            "{app}"
+          ],
+          "purpose": "Confirm every baseline case against the selected published application"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/grader/persist.py",
+            "seed",
+            "{app}",
+            "{run}/evidence/readinglist-persist.json"
+          ],
+          "purpose": "Seed persistent rows in the published store before Refit"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/grader/delta.py",
+            "--against-baseline",
+            "{app}"
+          ],
+          "purpose": "The baseline application rejects R01 for its intended reason"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/bin/apply_change.py",
+            "R01",
+            "{speckit_root}"
+          ],
+          "purpose": "Add User Story 3 and FR-008 to the run-local Spec Kit spec"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "drydock refit: read the bound tree and schedule the story change"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/bin/scenario.py",
+            "scheduled",
+            "001-reading-list-us3",
+            "001-reading-list-us2?",
+            "001-reading-list-us1?"
+          ],
+          "purpose": "The filter story is scheduled; the database is not"
+        },
+        {
+          "build": true,
+          "purpose": "Rebuild the same Target"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/grader/baseline.py",
+            "{app}"
+          ],
+          "purpose": "Baseline cases still pass"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/grader/delta.py",
+            "{app}"
+          ],
+          "purpose": "R01 cases pass"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/grader/persist.py",
+            "verify",
+            "{app}",
+            "{run}/evidence/readinglist-persist.json"
+          ],
+          "purpose": "Seeded rows survive the rebuild unchanged"
+        },
+        {
+          "drydock": [
+            "refit",
+            "{target}"
+          ],
+          "purpose": "Unchanged Refit"
+        },
+        {
+          "oracle": [
+            "python3",
+            "{kit}/bin/scenario.py",
+            "nothing-owed"
+          ],
+          "purpose": "Unchanged Refit schedules nothing"
+        }
+      ]
+    }
+  ]
+}
