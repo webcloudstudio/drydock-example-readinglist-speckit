@@ -1,0 +1,18 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.182518/workspace/targets/ReadingList_speckit
+  Name            ReadingList_speckit
+  Description     Reading List
+  Phase           Implement
+  State           3 pending
+  Metadata        init
+  Sources         0 imported · 3 authored blueprint files
+  Blueprint       ⚠  0 errors · 2 warnings
+    ⚠  Terminal sections: DATABASE.md missing ## Guardrails
+    ⚠  Typed headings: DATABASE.md missing | Version | in header table
+  Plan            3 pending
+  Frontier        database: Database
+  Workflow        1 steps
+                  Initialize         complete at 2026-12-04T18:25:18.340+00:00
+  Next step       drydock build ReadingList_speckit  (frontier: Database)

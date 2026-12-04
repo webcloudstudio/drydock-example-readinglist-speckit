@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/ReadingList_speckit/evidence/score-release.json</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/ReadingList_speckit/evidence/score-release.json</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/ReadingList_speckit/evidence/score-release.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 5,
+  &quot;recorded_at&quot;: &quot;2026-12-04T18:32:23+00:00&quot;,
+  &quot;target&quot;: &quot;ReadingList_speckit&quot;,
+  &quot;verdict&quot;: &quot;PASSED&quot;,
+  &quot;verdict_line&quot;: &quot;ReadingList_speckit: PASSED \u2014 8 of 8&quot;,
+  &quot;statement&quot;: &quot;ReadingList_speckit: PASSED \u2014 8 of 8\n\n  001-reading-list/FR-001  MET       readinglist.py:normalise_title strips input and returns None for empty or tab/CR/LF titles; main() maps ValueError to EXIT_INVALID_TITLE=3 before any write; probe: add &#x27;  Dune  &#x27; -&gt; rc 0, stdout b&#x27;1\\n&#x27;; probe: add &#x27;\\t \\n&#x27; -&gt; rc 3, stdout empty; probe: add &#x27;a\\tb&#x27; and &#x27;a\\nb&#x27; -&gt; rc 3, stdout empty; probe: list after the rejected adds shows only the one stored entry, &#x27;Dune&#x27;, unread\n  001-reading-list/FR-002  MET       schema.sql: id INTEGER PRIMARY KEY (SQLite rowid assignment, no reuse of max-deleted ids since there is no delete path); probe: successive adds returned 1, 3, 4 across separate processes; ids in list unchanged after read\n  001-reading-list/FR-003  MET       readinglist.py:parse_id uses fullmatch of [+-]?[0-9]+; non-matches return EXIT_USAGE=2; probe: read 2 -&gt; rc 0, stdout empty; read 2 again -&gt; rc 0; probe: read 99 -&gt; rc 4, stdout empty, diagnostic on stderr; probe: read &#x27;abc&#x27; and read &#x27;1.5&#x27; -&gt; rc 2; probe: list afterwards shows entry 2 as &#x27;read&#x27;\n  001-reading-list/FR-004  MET       readinglist.py:list_entries formats f\&quot;{id}\\t{status}\\t{title}\\n\&quot; and entries are ordered via schema.py Operation order=((&#x27;id&#x27;,&#x27;asc&#x27;),); probe: exact stdout b&#x27;1\\tunread\\tDune\\n2\\tunread\\t...\\n3\\tunread\\tThird\\n&#x27; matched; probe: list on a fresh empty store -&gt; rc 0, stdout empty\n  001-reading-list/FR-005  MET       readinglist.py:_write_stdout encodes text as utf-8 to sys.stdout.buffer; probe: title &#x27;\u00c9mile \u2013 \u65e5\u672c\u8a9e&#x27; listed with exact UTF-8 bytes c3 89 ... and no CRLF\n  001-reading-list/FR-006  MET       readinglist.py:main falls through to print(USAGE, file=sys.stderr) and return EXIT_USAGE=2; probe: no args -&gt; rc 2, stdout empty, usage on stderr; probe: &#x27;frobnicate&#x27;, &#x27;add&#x27; with no title, &#x27;add a b&#x27;, &#x27;list x&#x27; -&gt; rc 2, stdout empty\n  001-reading-list/FR-007  MET       persistence/__init__.py:initialize_database runs CREATE TABLE IF NOT EXISTS from schema.sql and documents that existing data is preserved; persistence/sqlite.py opens the file path from DATABASE_PATH with a WAL journal; probe: the store file exists on disk after adds; entries added in earlier processes were present in later list calls; Rebuild persistence is inferred from the fact that initialization runs on every invocation; no rebuild was performed.\n  001-reading-list/SC-001  MET       probe: final list contained &#x27;1 unread Dune&#x27;, &#x27;2 read \u00c9mile \u2013 \u65e5\u672c\u8a9e&#x27;, &#x27;3 unread Third&#x27;, &#x27;4 unread Fourth&#x27; after several intervening processes; governed gate &#x27;full&#x27; PASS (10/10 baseline checks), which is a separate check and was not relied on for this verdict&quot;,
+  &quot;complete&quot;: true,
+  &quot;governed_gate&quot;: {
+    &quot;name&quot;: &quot;full&quot;,
+    &quot;outcome&quot;: &quot;PASS&quot;,
+    &quot;argv&quot;: [
+      &quot;python3&quot;,
+      &quot;/home/barlo/projects/drydock/uat/ReadingList_speckit/grader/baseline.py&quot;,
+      &quot;.&quot;
+    ],
+    &quot;return_code&quot;: 0,
+    &quot;duration_ms&quot;: 303,
+    &quot;detail&quot;: &quot;&quot;,
+    &quot;timed_out&quot;: false,
+    &quot;build_identity&quot;: &quot;d78354120424620f&quot;,
+    &quot;stdout&quot;: &quot;PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\nPASS B09\nPASS B10\n10 passed, 0 failed\n&quot;,
+    &quot;stderr&quot;: &quot;&quot;
+  },
+  &quot;criteria&quot;: [
+    {
+      &quot;criterion_id&quot;: &quot;001-reading-list/FR-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`add` strips surrounding whitespace, prints the new id with a newline, and exits 3 with empty stdout for blank titles or titles containing a tab or newline, storing nothing in those cases.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py:normalise_title strips input and returns None for empty or tab/CR/LF titles; main() maps ValueError to EXIT_INVALID_TITLE=3 before any write&quot;,
+        &quot;probe: add &#x27;  Dune  &#x27; -&gt; rc 0, stdout b&#x27;1\\n&#x27;&quot;,
+        &quot;probe: add &#x27;\\t \\n&#x27; -&gt; rc 3, stdout empty&quot;,
+        &quot;probe: add &#x27;a\\tb&#x27; and &#x27;a\\nb&#x27; -&gt; rc 3, stdout empty&quot;,
+        &quot;probe: list after the rejected adds shows only the one stored entry, &#x27;Dune&#x27;, unread&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-reading-list/FR-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Ids are assigned ascending from 1 in insertion order and are not reused or renumbered across invocations.&quot;,
+      &quot;evidence&quot;: [
+        &quot;schema.sql: id INTEGER PRIMARY KEY (SQLite rowid assignment, no reuse of max-deleted ids since there is no delete path)&quot;,
+        &quot;probe: successive adds returned 1, 3, 4 across separate processes; ids in list unchanged after read&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-reading-list/FR-003&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`read ID` is silent and exits 0 on success and on re-reading an already-read entry; a missing id exits 4 with empty stdout; a non-integer id exits 2.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py:parse_id uses fullmatch of [+-]?[0-9]+; non-matches return EXIT_USAGE=2&quot;,
+        &quot;probe: read 2 -&gt; rc 0, stdout empty; read 2 again -&gt; rc 0&quot;,
+        &quot;probe: read 99 -&gt; rc 4, stdout empty, diagnostic on stderr&quot;,
+        &quot;probe: read &#x27;abc&#x27; and read &#x27;1.5&#x27; -&gt; rc 2&quot;,
+        &quot;probe: list afterwards shows entry 2 as &#x27;read&#x27;&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-reading-list/FR-004&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`list` writes id, tab, status, tab, title, newline per entry in ascending id order, writes nothing for an empty store, and exits 0.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py:list_entries formats f\&quot;{id}\\t{status}\\t{title}\\n\&quot; and entries are ordered via schema.py Operation order=((&#x27;id&#x27;,&#x27;asc&#x27;),)&quot;,
+        &quot;probe: exact stdout b&#x27;1\\tunread\\tDune\\n2\\tunread\\t...\\n3\\tunread\\tThird\\n&#x27; matched&quot;,
+        &quot;probe: list on a fresh empty store -&gt; rc 0, stdout empty&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-reading-list/FR-005&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Output is written as UTF-8 bytes with LF endings, and non-ASCII titles round-trip byte-exactly.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py:_write_stdout encodes text as utf-8 to sys.stdout.buffer&quot;,
+        &quot;probe: title &#x27;\u00c9mile \u2013 \u65e5\u672c\u8a9e&#x27; listed with exact UTF-8 bytes c3 89 ... and no CRLF&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-reading-list/FR-006&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Missing or unknown subcommands and wrong argument counts exit 2 with empty stdout; the diagnostic goes to stderr.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py:main falls through to print(USAGE, file=sys.stderr) and return EXIT_USAGE=2&quot;,
+        &quot;probe: no args -&gt; rc 2, stdout empty, usage on stderr&quot;,
+        &quot;probe: &#x27;frobnicate&#x27;, &#x27;add&#x27; with no title, &#x27;add a b&#x27;, &#x27;list x&#x27; -&gt; rc 2, stdout empty&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-reading-list/FR-007&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Entries persist in the SQLite file between separate invocations, and each invocation re-initialises the schema without discarding existing rows.&quot;,
+      &quot;evidence&quot;: [
+        &quot;persistence/__init__.py:initialize_database runs CREATE TABLE IF NOT EXISTS from schema.sql and documents that existing data is preserved&quot;,
+        &quot;persistence/sqlite.py opens the file path from DATABASE_PATH with a WAL journal&quot;,
+        &quot;probe: the store file exists on disk after adds; entries added in earlier processes were present in later list calls&quot;,
+        &quot;Rebuild persistence is inferred from the fact that initialization runs on every invocation; no rebuild was performed.&quot;
+      ]
+    },
+    {
+      &quot;criterion_id&quot;: &quot;001-reading-list/SC-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Every entry added by an earlier invocation appears in a later `list` with its original id, status and title.&quot;,
+      &quot;evidence&quot;: [
+        &quot;probe: final list contained &#x27;1 unread Dune&#x27;, &#x27;2 read \u00c9mile \u2013 \u65e5\u672c\u8a9e&#x27;, &#x27;3 unread Third&#x27;, &#x27;4 unread Fourth&#x27; after several intervening processes&quot;,
+        &quot;governed gate &#x27;full&#x27; PASS (10/10 baseline checks), which is a separate check and was not relied on for this verdict&quot;
+      ]
+    }
+  ],
+  &quot;guardrail_ids&quot;: [],
+  &quot;observations&quot;: [],
+  &quot;blockers&quot;: [],
+  &quot;attestations&quot;: [],
+  &quot;kit_faults&quot;: [],
+  &quot;warnings&quot;: [],
+  &quot;improvements&quot;: [
+    &quot;Commit the spec at specs/001-reading-list/spec.md. The spec is absent from the build tree, so the criteria cannot be traced to a file here.&quot;,
+    &quot;Add a committed test that runs the CLI in a subprocess for each FR, so these behaviours are checked by a gate rather than only by an ad-hoc probe.&quot;,
+    &quot;Decide whether a carriage return in a title should be rejected. The code rejects \\r, but the criterion names only tab and newline. Either document it in the spec or drop it from the check.&quot;
+  ],
+  &quot;identities&quot;: {
+    &quot;code&quot;: &quot;49b848b1cec33da2b6b9cb21b363a284e1908ed4&quot;,
+    &quot;sea_trials&quot;: &quot;5b4560fcb46f64b7aaecba31adc7cd6ec319db7b247a7f13da14ebc39b7f3f25&quot;,
+    &quot;blueprint&quot;: {
+      &quot;DATABASE.md&quot;: &quot;4a938878666973f0b7b931061e65b8cdbdeaa6add71c1d950b3de6c46960d919&quot;
+    }
+  },
+  &quot;execution_id&quot;: &quot;20261204.183146.537Z-f9ac3fb1&quot;
+}
+</pre></article>
+</main>
+</body>
+</html>

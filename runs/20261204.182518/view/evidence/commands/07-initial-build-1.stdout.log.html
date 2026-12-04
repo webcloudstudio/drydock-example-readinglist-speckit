@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/07-initial-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/07-initial-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/07-initial-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: ReadingList_speckit
+scope: entire project
+frontier: database
+git: baseline application a78771718409
+git: baseline ReadingList_speckit 8636e877639b
+
+  DONE  story=database  state=closed/implemented  elapsed=0.7s
+git: block-1 | python.md, DATABASE.md | step_completed | app=unchanged target=3723ba2c3f98
+
+BLOCK block-2  name=&quot;Block 2 · Service&quot;  calls_max=7
+  story=001-reading-list-us1  &quot;001-reading-list US1: Add titles to the reading list&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-2 | speckit/001-reading-list-us1.md | call=1 | app=d9530ebaf514 target=475ad1d2a6cc
+    result=ok  rc=0  execution=20261204.182746.900Z-9defb67e
+    status  9/9 checks passed
+      story=001-reading-list-us1  9/9 checks passed
+        check=03d2968e-99a9-575d-a71f-b4f417fa955b  PASS
+        check=46259037-d38b-545f-ba92-46dbb9d21adf  PASS
+        check=375c2dbc-a9dc-58d6-9c51-38f0b29d0927  PASS
+        check=986cad07-25f9-5ac1-a545-722c051a6780  PASS
+        check=683d05c1-5b5a-5fee-8e85-feb59fe30b08  PASS
+        check=a1df66cf-30ab-5e00-a354-4f14658e0124  PASS
+        check=9ac307be-861f-5557-b1c6-b1dabb5bb049  PASS
+        check=b396b5df-50e7-5261-a56c-eec7787ccae8  PASS
+        check=44e99279-5ccb-59f2-adf2-c9da999d2418  PASS
+git: block-2 | speckit/001-reading-list-us1.md | call=1 | app=unchanged target=91f22548a611
+
+  DONE  story=001-reading-list-us1  state=closed/implemented  execution=20261204.182746.900Z-9defb67e  elapsed=2m19s
+git: block-2 | speckit/001-reading-list-us1.md | step_completed | app=unchanged target=b5a8e758446c
+
+BLOCK block-3  name=&quot;Block 3 · Service&quot;  calls_max=7
+  story=001-reading-list-us2  &quot;001-reading-list US2: Mark entries read and list them&quot;
+
+  [call 1/7]  kind=initial  llm=claude/haiku
+git: block-3 | speckit/001-reading-list-us2.md | call=1 | app=54e653942894 target=0aa9621d1b6d
+    result=ok  rc=0  execution=20261204.183005.857Z-cd6ba38f
+    status  8/8 checks passed
+      story=001-reading-list-us2  8/8 checks passed
+        check=7184d015-69e8-51ce-8245-f53e553fe173  PASS
+        check=c260b4c6-8bf7-5e4f-81dd-ec562386f2c1  PASS
+        check=d4e697d4-0261-59cd-b02c-5a4a947919c0  PASS
+        check=07f0d681-bd2f-529d-baed-28186c91b6ea  PASS
+        check=56f9a7a6-ef5c-50ac-82eb-0a8364ed7ec6  PASS
+        check=254ae81a-2885-5716-a3c4-69442b8445ef  PASS
+        check=8f1de6fa-0a6b-5ae2-9b0e-b48707815145  PASS
+        check=bfa46063-45cf-58c7-9ece-2bd71ce5c91e  PASS
+git: block-3 | speckit/001-reading-list-us2.md | call=1 | app=unchanged target=cc43137a4736
+
+  DONE  story=001-reading-list-us2  state=closed/implemented  execution=20261204.183005.857Z-cd6ba38f  elapsed=1m46s
+git: block-3 | speckit/001-reading-list-us2.md | step_completed | app=unchanged target=10cf2c90a9d1
+git: build complete application 49b848b1cec3
+git: build complete ReadingList_speckit f9025170c1c7
+cleanup: removed 1 temporary build working copy
+
+result: 3 built, 0 failed, 0 unchanged
+elapsed: 4 minutes 12 seconds
+time: agent 3m12s (2 calls) · checks 57s (10 runs, 68 checks) · other 3s
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,11 @@
+--- llm 1/2 · build · claude claude-haiku-5-5 · 20261204.182746.900Z-9defb67e ---
+  Claude session: start id=9b3b3249-1c34-4b41-bcc7-8996a2e8409f
+  Completed CLAUDE/claude-haiku-5-5 (build)  rc=0
+    elapsed=1m 52.7s   provider=1m 52.1s   turns=22   cached=805,039 (100% hit)   uncached=38   write 54,515   out=20,671   cost=$0.0293   tps=183.5
+  tokens: cached=805,039 (100% hit) · uncached=38 · write 54,515 · out=20,671 · cost=$0.0293
+
+--- llm 2/2 · build · claude claude-haiku-5-5 · 20261204.183005.857Z-cd6ba38f ---
+  Claude session: start id=5f1e6b50-e5d0-45b1-adab-0a8b952c0869
+  Completed CLAUDE/claude-haiku-5-5 (build)  rc=0
+    elapsed=1m 19.6s   provider=1m 18.9s   turns=16   cached=393,544 (100% hit)   uncached=20   write 50,606   out=15,993   cost=$0.0221   tps=200.8
+  tokens: cached=393,544 (100% hit) · uncached=20 · write 50,606 · out=15,993 · cost=$0.0221

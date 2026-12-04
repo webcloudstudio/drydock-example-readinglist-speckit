@@ -1,0 +1,189 @@
+{
+  "events": [
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "8e1ba117-3039-4525-9faa-785807777874",
+        "core_id": "8e1ba117-3039-4525-9faa-785807777874",
+        "criteria": [
+          {
+            "criterion_id": "f87aa6d6-0cbc-521b-83fc-c3bbb96f46cb",
+            "local_id": "001",
+            "revision_sha256": "86c806399c4c92b7eed53fe67c4283d3e8424474a0b3561b856ff52d88ec9a14"
+          },
+          {
+            "criterion_id": "1d712d42-8caf-50d9-9fcb-48ad2006630f",
+            "local_id": "002",
+            "revision_sha256": "0580a6d3cf58a1f283afb1577b00e478fc8a254eee0b98fcd34f28e635c73175"
+          },
+          {
+            "criterion_id": "3ae7cd85-60d9-5aaf-a32a-c15c543f4a14",
+            "local_id": "003",
+            "revision_sha256": "f1e8abb4c94ed2a15d808f523a2dd82c0dddd484b890266f612dd7ba1bda94e3"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "5ccae30d-4cd1-48a8-8fbd-f346a15ccf90:0",
+        "operation_id": "5ccae30d-4cd1-48a8-8fbd-f346a15ccf90",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/DATABASE.md",
+        "source_sha256": "99ad8d2393885d29fc34b77bb5a7945b7fe24c20c385ff18a3909e20a29fb3cb"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "bb09ad9f-0057-4225-99c4-5aa0798334e5",
+        "core_id": "bb09ad9f-0057-4225-99c4-5aa0798334e5",
+        "criteria": [
+          {
+            "criterion_id": "03d2968e-99a9-575d-a71f-b4f417fa955b",
+            "local_id": "001-reading-list-us1-s1",
+            "revision_sha256": "a622580f52d784870535697ad7dc52a889c1c446058e389280ad3be0ee73ceae"
+          },
+          {
+            "criterion_id": "46259037-d38b-545f-ba92-46dbb9d21adf",
+            "local_id": "001-reading-list-us1-s2",
+            "revision_sha256": "debef1e2c1336c63a79435858b9903c1f4dfe8656c14432b206d779531b7b742"
+          },
+          {
+            "criterion_id": "375c2dbc-a9dc-58d6-9c51-38f0b29d0927",
+            "local_id": "001-reading-list-us1-s3",
+            "revision_sha256": "ff9777a9829ddc9c401c27cd099646198aca34b24ebec55174a75d6d8cee38e1"
+          },
+          {
+            "criterion_id": "986cad07-25f9-5ac1-a545-722c051a6780",
+            "local_id": "001-reading-list-us1-reject-tab-newline",
+            "revision_sha256": "52cc888a90e75170c149d396a6e51de0807cca3d80d14c2767c7f047caac3b37"
+          },
+          {
+            "criterion_id": "683d05c1-5b5a-5fee-8e85-feb59fe30b08",
+            "local_id": "001-reading-list-us1-accept-outside-rejected-set",
+            "revision_sha256": "96df3900b215924fcb24366f7c2472ebf2aebe7c4455f2cc78794901ccb0df85"
+          },
+          {
+            "criterion_id": "a1df66cf-30ab-5e00-a354-4f14658e0124",
+            "local_id": "001-reading-list-us1-ids-ascending-no-reuse",
+            "revision_sha256": "a401535fbaac6c0f4b23de314c91ce349a70a3bb4fd0d4ec322d3db62cbf4652"
+          },
+          {
+            "criterion_id": "9ac307be-861f-5557-b1c6-b1dabb5bb049",
+            "local_id": "001-reading-list-us1-utf8-roundtrip",
+            "revision_sha256": "08f06d24173d53223ab9b62e571cf03e941d014d850bd50d588cff52b2789da4"
+          },
+          {
+            "criterion_id": "b396b5df-50e7-5261-a56c-eec7787ccae8",
+            "local_id": "001-reading-list-us1-db-path-parents-persist",
+            "revision_sha256": "611e2205a2d7584f7e624e9bf33a2645fafef343df0a86f34b2841d0bcd8930d"
+          },
+          {
+            "criterion_id": "44e99279-5ccb-59f2-adf2-c9da999d2418",
+            "local_id": "001-reading-list-us1-usage-error",
+            "revision_sha256": "48a5e74b9f01d00dcff55850c7ff3177da4056ec016a4ca626ecec67f6190baf"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "5ccae30d-4cd1-48a8-8fbd-f346a15ccf90:1",
+        "operation_id": "5ccae30d-4cd1-48a8-8fbd-f346a15ccf90",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/speckit/001-reading-list-us1.md",
+        "source_sha256": "b903ef9484c276f9785389d8c1132dee87673d617822de025fdf365478710ac6"
+      }
+    },
+    {
+      "file": "specifications.jsonl",
+      "record": {
+        "blueprint_id": "83128ff5-e424-451f-aca0-87944283a083",
+        "core_id": "83128ff5-e424-451f-aca0-87944283a083",
+        "criteria": [
+          {
+            "criterion_id": "7184d015-69e8-51ce-8245-f53e553fe173",
+            "local_id": "001-reading-list-us2-s1",
+            "revision_sha256": "c74021dea499c6270212cceedd71082623e7d0e26bf829166fd0b0dfbeda5a0f"
+          },
+          {
+            "criterion_id": "c260b4c6-8bf7-5e4f-81dd-ec562386f2c1",
+            "local_id": "001-reading-list-us2-s2",
+            "revision_sha256": "456c413de56f1fb4b52b04acb87ef706eaeb66336f60137835911a8a7006666d"
+          },
+          {
+            "criterion_id": "d4e697d4-0261-59cd-b02c-5a4a947919c0",
+            "local_id": "001-reading-list-us2-s3",
+            "revision_sha256": "e8af1c8bfef54b1174a5da8f0ed9915f722f7e67dcc0a0b09c05698593b11571"
+          },
+          {
+            "criterion_id": "07f0d681-bd2f-529d-baed-28186c91b6ea",
+            "local_id": "001-reading-list-us2-reread-read-entry",
+            "revision_sha256": "46b15c010d694ec5e766fbd087dcddcc2895d7b4ee5659b96a4640757f17f616"
+          },
+          {
+            "criterion_id": "56f9a7a6-ef5c-50ac-82eb-0a8364ed7ec6",
+            "local_id": "001-reading-list-us2-read-non-integer-id",
+            "revision_sha256": "cd1c02ca1d422580761ce56b75b13ae790e6405ebd4114af261a2e6447bfab39"
+          },
+          {
+            "criterion_id": "254ae81a-2885-5716-a3c4-69442b8445ef",
+            "local_id": "001-reading-list-us2-usage-errors",
+            "revision_sha256": "464fee77dbd46d51660e45de7aeb2a892d6b11695aec837dbd1cfe990c2da2ec"
+          },
+          {
+            "criterion_id": "8f1de6fa-0a6b-5ae2-9b0e-b48707815145",
+            "local_id": "001-reading-list-us2-utf8-titles-round-trip",
+            "revision_sha256": "b06063656a2ed863b1ca61d55bff1452294dbd80a9de19a62360fe2e8c209f0f"
+          },
+          {
+            "criterion_id": "bfa46063-45cf-58c7-9ece-2bd71ce5c91e",
+            "local_id": "001-reading-list-us2-read-persisted-to-sqlite",
+            "revision_sha256": "2c6d89430f6a3eeab400fc59e0ff39207e17c799a261636106e592480e158bfa"
+          }
+        ],
+        "criteria_defect": "",
+        "event": "revision",
+        "event_id": "5ccae30d-4cd1-48a8-8fbd-f346a15ccf90:2",
+        "operation_id": "5ccae30d-4cd1-48a8-8fbd-f346a15ccf90",
+        "parent_revision": null,
+        "request_id": null,
+        "revision": 1,
+        "role": "core",
+        "schema_version": 1,
+        "source_commit": null,
+        "source_path": "blueprint/speckit/001-reading-list-us2.md",
+        "source_sha256": "9cbea2de6664fff20cb944895e4e5865c65b4bad5709fe7c822d6a6934b742b7"
+      }
+    }
+  ],
+  "expected_head": "6a06983ae4a34547a031454804a979ec9b43b4d6",
+  "kind": "sync",
+  "message": "Record Refit source revisions",
+  "operation_id": "5ccae30d-4cd1-48a8-8fbd-f346a15ccf90",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "6a06983ae4a34547a031454804a979ec9b43b4d6",
+  "writes": {
+    "blueprint/DATABASE.md": {
+      "post_sha256": "4a938878666973f0b7b931061e65b8cdbdeaa6add71c1d950b3de6c46960d919",
+      "pre_sha256": "4a938878666973f0b7b931061e65b8cdbdeaa6add71c1d950b3de6c46960d919"
+    },
+    "blueprint/speckit/001-reading-list-us1.md": {
+      "post_sha256": "7b3a353fc4acfff3e180e0e6d29a6d2a48a3d3d054d239671da057e355ebb86f",
+      "pre_sha256": "7b3a353fc4acfff3e180e0e6d29a6d2a48a3d3d054d239671da057e355ebb86f"
+    },
+    "blueprint/speckit/001-reading-list-us2.md": {
+      "post_sha256": "74cfefebd824b0b2ba98baa761e1f0296bd2c27f5544861383727ae6438e5ef5",
+      "pre_sha256": "74cfefebd824b0b2ba98baa761e1f0296bd2c27f5544861383727ae6438e5ef5"
+    }
+  }
+}

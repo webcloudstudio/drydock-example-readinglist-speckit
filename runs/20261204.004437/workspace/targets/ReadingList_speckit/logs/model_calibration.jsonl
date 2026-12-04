@@ -1,2 +1,0 @@
-{"at": "2026-12-04T00:47:55.473Z", "cli_version": "2.1.336", "first_request_tokens": 12632, "mode": "text", "model": "haiku", "probe": false, "prompt_bytes": 23858, "provider": "claude", "resolved_model": "claude-haiku-5-5", "resumed": false, "usage_scope": "first_request"}
-{"at": "2026-12-04T00:48:38.956Z", "cli_version": "2.1.336", "first_request_tokens": 12905, "mode": "text", "model": "haiku", "probe": false, "prompt_bytes": 24417, "provider": "claude", "resolved_model": "claude-haiku-5-5", "resumed": false, "usage_scope": "first_request"}

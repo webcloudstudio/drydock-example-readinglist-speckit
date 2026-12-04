@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/ReadingList_speckit/tests/test_add.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/ReadingList_speckit/tests/test_add.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/ReadingList_speckit/tests/test_add.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;User Story 1: ``readinglist.py add TITLE``.
+
+Each test runs the application as a separate process against an isolated store in a temporary
+directory, then reads the stored rows back through the shipped persistence interface.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from persistence import open_database
+
+APP = Path(__file__).resolve().parent.parent / &quot;readinglist.py&quot;
+
+
+def run_app(args: list[str], database: Path | None, cwd: Path | None = None) -&gt; subprocess.CompletedProcess:
+    env = {key: value for key, value in os.environ.items() if key != &quot;DATABASE_PATH&quot;}
+    if database is not None:
+        env[&quot;DATABASE_PATH&quot;] = str(database)
+    return subprocess.run(
+        [sys.executable, str(APP), *args],
+        capture_output=True,
+        env=env,
+        cwd=cwd,
+        check=False,
+    )
+
+
+def stored_rows(database: Path) -&gt; list[tuple[int, str, str]]:
+    if not database.exists():
+        return []  # a rejected add on a fresh path never creates the store file
+    with open_database(str(database)) as store:
+        return [(row.id, row.title, row.status) for row in store.entries.list()]
+
+
+@pytest.fixture
+def database(tmp_path: Path) -&gt; Path:
+    return tmp_path / &quot;nested&quot; / &quot;dir&quot; / &quot;app.db&quot;
+
+
+def test_add_to_empty_store_writes_id_one_and_stores_unread_entry(database: Path) -&gt; None:
+    result = run_app([&quot;add&quot;, &quot;Dune&quot;], database)
+
+    assert result.stdout == b&quot;1\n&quot;
+    assert result.stderr == b&quot;&quot;
+    assert result.returncode == 0
+    assert stored_rows(database) == [(1, &quot;Dune&quot;, &quot;unread&quot;)]
+
+
+def test_add_strips_surrounding_whitespace_before_storing(database: Path) -&gt; None:
+    assert run_app([&quot;add&quot;, &quot;Dune&quot;], database).returncode == 0
+
+    result = run_app([&quot;add&quot;, &quot;  Emma  &quot;], database)
+
+    assert result.stdout == b&quot;2\n&quot;
+    assert result.returncode == 0
+    assert stored_rows(database) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+def test_add_strips_leading_and_trailing_tabs_before_checking(database: Path) -&gt; None:
+    result = run_app([&quot;add&quot;, &quot;\tDune\t&quot;], database)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;1\n&quot;
+    assert stored_rows(database) == [(1, &quot;Dune&quot;, &quot;unread&quot;)]
+
+
+def test_ids_ascend_one_per_accepted_add(database: Path) -&gt; None:
+    ids = [run_app([&quot;add&quot;, title], database).stdout for title in (&quot;A&quot;, &quot;B&quot;, &quot;C&quot;)]
+
+    assert ids == [b&quot;1\n&quot;, b&quot;2\n&quot;, b&quot;3\n&quot;]
+
+
+def test_blank_title_exits_3_with_empty_stdout_and_stores_nothing(database: Path) -&gt; None:
+    assert run_app([&quot;add&quot;, &quot;Dune&quot;], database).returncode == 0
+
+    result = run_app([&quot;add&quot;, &quot;   &quot;], database)
+
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+    assert stored_rows(database) == [(1, &quot;Dune&quot;, &quot;unread&quot;)]
+
+
+def test_blank_title_on_empty_store_stores_nothing(database: Path) -&gt; None:
+    result = run_app([&quot;add&quot;, &quot;&quot;], database)
+
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert stored_rows(database) == []
+
+
+@pytest.mark.parametrize(&quot;bad&quot;, [&quot;Di\tune&quot;, &quot;Di\nune&quot;, &quot;Di\rune&quot;], ids=[&quot;tab&quot;, &quot;newline&quot;, &quot;carriage-return&quot;])
+def test_title_containing_tab_or_line_break_is_rejected_and_not_stored(database: Path, bad: str) -&gt; None:
+    assert run_app([&quot;add&quot;, &quot;Seed&quot;], database).returncode == 0
+
+    result = run_app([&quot;add&quot;, bad], database)
+
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert stored_rows(database) == [(1, &quot;Seed&quot;, &quot;unread&quot;)]
+
+
+def test_rejected_add_does_not_consume_an_id(database: Path) -&gt; None:
+    assert run_app([&quot;add&quot;, &quot;A&quot;], database).stdout == b&quot;1\n&quot;
+    assert run_app([&quot;add&quot;, &quot;   &quot;], database).returncode == 3
+
+    result = run_app([&quot;add&quot;, &quot;B&quot;], database)
+
+    assert result.stdout == b&quot;2\n&quot;
+    assert stored_rows(database) == [(1, &quot;A&quot;, &quot;unread&quot;), (2, &quot;B&quot;, &quot;unread&quot;)]
+
+
+def test_non_breaking_space_inside_title_is_accepted_and_kept(database: Path) -&gt; None:
+    title = &quot;Ta le&quot;
+
+    result = run_app([&quot;add&quot;, title], database)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;1\n&quot;
+    assert stored_rows(database) == [(1, title, &quot;unread&quot;)]
+
+
+def test_unicode_title_round_trips_byte_exactly_with_lf_output(database: Path) -&gt; None:
+    title = &quot;Crème 読書&quot;
+
+    result = run_app([&quot;add&quot;, title], database)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;1\n&quot;
+    assert b&quot;\r&quot; not in result.stdout
+    assert stored_rows(database) == [(1, title, &quot;unread&quot;)]
+    assert stored_rows(database)[0][1].encode(&quot;utf-8&quot;) == title.encode(&quot;utf-8&quot;)
+
+
+def test_entry_added_by_one_process_is_visible_to_the_next(database: Path) -&gt; None:
+    assert run_app([&quot;add&quot;, &quot;Dune&quot;], database).returncode == 0
+
+    second = run_app([&quot;add&quot;, &quot;Emma&quot;], database)
+
+    assert second.returncode == 0
+    assert second.stdout == b&quot;2\n&quot;
+    assert stored_rows(database) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+def test_missing_database_parent_directories_are_created(database: Path) -&gt; None:
+    assert not database.parent.exists()
+
+    result = run_app([&quot;add&quot;, &quot;Dune&quot;], database)
+
+    assert result.returncode == 0
+    assert database.is_file()
+
+
+def test_default_database_is_data_app_db_in_working_directory(tmp_path: Path) -&gt; None:
+    result = run_app([&quot;add&quot;, &quot;Dune&quot;], None, cwd=tmp_path)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;1\n&quot;
+    assert (tmp_path / &quot;data&quot; / &quot;app.db&quot;).is_file()
+    assert stored_rows(tmp_path / &quot;data&quot; / &quot;app.db&quot;) == [(1, &quot;Dune&quot;, &quot;unread&quot;)]
+
+
+@pytest.mark.parametrize(
+    &quot;args&quot;,
+    [[], [&quot;add&quot;], [&quot;add&quot;, &quot;A&quot;, &quot;B&quot;], [&quot;bogus&quot;]],
+    ids=[&quot;no-subcommand&quot;, &quot;missing-title&quot;, &quot;extra-argument&quot;, &quot;unknown-subcommand&quot;],
+)
+def test_usage_errors_exit_2_with_empty_stdout(database: Path, args: list[str]) -&gt; None:
+    result = run_app(args, database)
+
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+</pre></article>
+</main>
+</body>
+</html>

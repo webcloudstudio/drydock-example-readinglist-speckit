@@ -1,0 +1,93 @@
+I'll start by reading the tree and the spec, since the governed gate only covers its own ten checks.The spec is not in this tree. I'll read the product source and the grader that lives outside the build directory.The CLI looks complete on paper. Next I'll check the persistence wiring it depends on and the environment check it calls first.The source matches the trials on paper. Now I'll run it: a probe under `.drydock-probe/` drives the real CLI through a temp store via `DATABASE_PATH`, so nothing in the product is touched.All 23 failed for one reason: my probe ran the app with `-I`, which drops the script's directory from `sys.path`, so `check_environment` could not import. That is a flaw in my harness, not the product. I'll drop `-I` for the app invocation and rerun.All 23 probe checks pass. I'll remove my probe directory, since Drydock deletes it anyway and the tree should be left as I found it, then return the verdicts.```json
+{
+  "criteria": [
+    {
+      "id": "001-reading-list/FR-001",
+      "verdict": "MET",
+      "rationale": "`add` strips surrounding whitespace, prints the new id with a newline, and exits 3 with empty stdout for blank titles or titles containing a tab or newline, storing nothing in those cases.",
+      "evidence": [
+        "readinglist.py:normalise_title strips input and returns None for empty or tab/CR/LF titles; main() maps ValueError to EXIT_INVALID_TITLE=3 before any write",
+        "probe: add '  Dune  ' -> rc 0, stdout b'1\\n'",
+        "probe: add '\\t \\n' -> rc 3, stdout empty",
+        "probe: add 'a\\tb' and 'a\\nb' -> rc 3, stdout empty",
+        "probe: list after the rejected adds shows only the one stored entry, 'Dune', unread"
+      ]
+    },
+    {
+      "id": "001-reading-list/FR-002",
+      "verdict": "MET",
+      "rationale": "Ids are assigned ascending from 1 in insertion order and are not reused or renumbered across invocations.",
+      "evidence": [
+        "schema.sql: id INTEGER PRIMARY KEY (SQLite rowid assignment, no reuse of max-deleted ids since there is no delete path)",
+        "probe: successive adds returned 1, 3, 4 across separate processes; ids in list unchanged after read"
+      ]
+    },
+    {
+      "id": "001-reading-list/FR-003",
+      "verdict": "MET",
+      "rationale": "`read ID` is silent and exits 0 on success and on re-reading an already-read entry; a missing id exits 4 with empty stdout; a non-integer id exits 2.",
+      "evidence": [
+        "readinglist.py:parse_id uses fullmatch of [+-]?[0-9]+; non-matches return EXIT_USAGE=2",
+        "probe: read 2 -> rc 0, stdout empty; read 2 again -> rc 0",
+        "probe: read 99 -> rc 4, stdout empty, diagnostic on stderr",
+        "probe: read 'abc' and read '1.5' -> rc 2",
+        "probe: list afterwards shows entry 2 as 'read'"
+      ]
+    },
+    {
+      "id": "001-reading-list/FR-004",
+      "verdict": "MET",
+      "rationale": "`list` writes id, tab, status, tab, title, newline per entry in ascending id order, writes nothing for an empty store, and exits 0.",
+      "evidence": [
+        "readinglist.py:list_entries formats f\"{id}\\t{status}\\t{title}\\n\" and entries are ordered via schema.py Operation order=(('id','asc'),)",
+        "probe: exact stdout b'1\\tunread\\tDune\\n2\\tunread\\t...\\n3\\tunread\\tThird\\n' matched",
+        "probe: list on a fresh empty store -> rc 0, stdout empty"
+      ]
+    },
+    {
+      "id": "001-reading-list/FR-005",
+      "verdict": "MET",
+      "rationale": "Output is written as UTF-8 bytes with LF endings, and non-ASCII titles round-trip byte-exactly.",
+      "evidence": [
+        "readinglist.py:_write_stdout encodes text as utf-8 to sys.stdout.buffer",
+        "probe: title 'Émile – 日本語' listed with exact UTF-8 bytes c3 89 ... and no CRLF"
+      ]
+    },
+    {
+      "id": "001-reading-list/FR-006",
+      "verdict": "MET",
+      "rationale": "Missing or unknown subcommands and wrong argument counts exit 2 with empty stdout; the diagnostic goes to stderr.",
+      "evidence": [
+        "readinglist.py:main falls through to print(USAGE, file=sys.stderr) and return EXIT_USAGE=2",
+        "probe: no args -> rc 2, stdout empty, usage on stderr",
+        "probe: 'frobnicate', 'add' with no title, 'add a b', 'list x' -> rc 2, stdout empty"
+      ]
+    },
+    {
+      "id": "001-reading-list/FR-007",
+      "verdict": "MET",
+      "rationale": "Entries persist in the SQLite file between separate invocations, and each invocation re-initialises the schema without discarding existing rows.",
+      "evidence": [
+        "persistence/__init__.py:initialize_database runs CREATE TABLE IF NOT EXISTS from schema.sql and documents that existing data is preserved",
+        "persistence/sqlite.py opens the file path from DATABASE_PATH with a WAL journal",
+        "probe: the store file exists on disk after adds; entries added in earlier processes were present in later list calls",
+        "Rebuild persistence is inferred from the fact that initialization runs on every invocation; no rebuild was performed."
+      ]
+    },
+    {
+      "id": "001-reading-list/SC-001",
+      "verdict": "MET",
+      "rationale": "Every entry added by an earlier invocation appears in a later `list` with its original id, status and title.",
+      "evidence": [
+        "probe: final list contained '1 unread Dune', '2 read Émile – 日本語', '3 unread Third', '4 unread Fourth' after several intervening processes",
+        "governed gate 'full' PASS (10/10 baseline checks), which is a separate check and was not relied on for this verdict"
+      ]
+    }
+  ],
+  "improvements": [
+    "Commit the spec at specs/001-reading-list/spec.md. The spec is absent from the build tree, so the criteria cannot be traced to a file here.",
+    "Add a committed test that runs the CLI in a subprocess for each FR, so these behaviours are checked by a gate rather than only by an ad-hoc probe.",
+    "Decide whether a carriage return in a title should be rejected. The code rejects \\r, but the criterion names only tab and newline. Either document it in the spec or drop it from the check."
+  ]
+}
+```

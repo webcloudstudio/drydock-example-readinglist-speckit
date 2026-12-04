@@ -1,3 +1,0 @@
-2026-12-03 19:45:10 EST  Calling CLAUDE/haiku (speckit)...
-  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
-    elapsed=55.9s   provider=55.4s   turns=1   cached=2,438 (100% hit)   uncached=2   write 5,824   out=14,554   cost=$0.0085   tps=260.1

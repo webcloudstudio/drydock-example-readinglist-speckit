@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/ReadingList_speckit/check_environment.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/ReadingList_speckit/check_environment.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/ReadingList_speckit/check_environment.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Copy into the application; call check_environment before third-party imports.&quot;&quot;&quot;
+
+import importlib.util
+import sys
+
+
+def check_environment(required_modules=(), minimum_python=(3, 11)):
+    &quot;&quot;&quot;Return actionable problems for the interpreter running this process.&quot;&quot;&quot;
+    problems = []
+    if sys.version_info &lt; minimum_python:
+        version = &quot;.&quot;.join(map(str, minimum_python))
+        problems.append(f&quot;Python {version} or newer is required; running {sys.executable}.&quot;)
+    for name in required_modules:
+        try:
+            available = importlib.util.find_spec(name) is not None
+        except (ImportError, ModuleNotFoundError, ValueError):
+            available = False
+        if not available:
+            problems.append(f&quot;Missing Python module &#x27;{name}&#x27; in {sys.executable}.&quot;)
+    return problems
+
+
+def require_environment(required_modules=(), minimum_python=(3, 11)):
+    problems = check_environment(required_modules, minimum_python)
+    if problems:
+        print(&quot;Environment check failed:&quot;, file=sys.stderr)
+        for problem in problems:
+            print(f&quot;  - {problem}&quot;, file=sys.stderr)
+        print(
+            &quot;Use the application&#x27;s Python environment and install its declared dependencies.&quot;,
+            file=sys.stderr,
+        )
+        return False
+    return True
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(0 if require_environment() else 1)
+</pre></article>
+</main>
+</body>
+</html>

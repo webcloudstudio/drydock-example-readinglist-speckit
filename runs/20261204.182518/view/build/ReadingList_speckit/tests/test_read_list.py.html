@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/ReadingList_speckit/tests/test_read_list.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/ReadingList_speckit/tests/test_read_list.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/ReadingList_speckit/tests/test_read_list.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;User Story 2: ``readinglist.py read ID`` and ``readinglist.py list``.
+
+Each test runs the application as a separate process against an isolated store in a temporary
+directory, then reads the stored rows back through the shipped persistence interface.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import os
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+from persistence import open_database
+
+APP = Path(__file__).resolve().parent.parent / &quot;readinglist.py&quot;
+
+
+def run_app(args: list[str], database: Path | None, cwd: Path | None = None) -&gt; subprocess.CompletedProcess:
+    env = {key: value for key, value in os.environ.items() if key != &quot;DATABASE_PATH&quot;}
+    if database is not None:
+        env[&quot;DATABASE_PATH&quot;] = str(database)
+    return subprocess.run(
+        [sys.executable, str(APP), *args],
+        capture_output=True,
+        env=env,
+        cwd=cwd,
+        check=False,
+    )
+
+
+def stored_rows(database: Path) -&gt; list[tuple[int, str, str]]:
+    if not database.exists():
+        return []
+    with open_database(str(database)) as store:
+        return [(row.id, row.title, row.status) for row in store.entries.list()]
+
+
+@pytest.fixture
+def database(tmp_path: Path) -&gt; Path:
+    return tmp_path / &quot;nested&quot; / &quot;dir&quot; / &quot;app.db&quot;
+
+
+@pytest.fixture
+def seeded(database: Path) -&gt; Path:
+    &quot;&quot;&quot;A store holding entry 1 ``Dune`` and entry 2 ``Emma``, both unread, added by earlier processes.&quot;&quot;&quot;
+    assert run_app([&quot;add&quot;, &quot;Dune&quot;], database).returncode == 0
+    assert run_app([&quot;add&quot;, &quot;Emma&quot;], database).returncode == 0
+    return database
+
+
+# --- read ----------------------------------------------------------------------------------------
+
+
+def test_read_marks_entry_read_and_list_shows_it_in_a_new_process(seeded: Path) -&gt; None:
+    result = run_app([&quot;read&quot;, &quot;2&quot;], seeded)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;&quot;
+    listing = run_app([&quot;list&quot;], seeded)
+    assert listing.returncode == 0
+    assert listing.stdout == b&quot;1\tunread\tDune\n2\tread\tEmma\n&quot;
+
+
+def test_read_changes_only_the_named_entry_status_in_the_store(seeded: Path) -&gt; None:
+    assert run_app([&quot;read&quot;, &quot;2&quot;], seeded).returncode == 0
+
+    assert stored_rows(seeded) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;read&quot;)]
+
+
+def test_read_persists_status_to_sqlite_file_at_database_path(database: Path) -&gt; None:
+    assert run_app([&quot;add&quot;, &quot;Dune&quot;], database).returncode == 0
+    assert run_app([&quot;read&quot;, &quot;1&quot;], database).returncode == 0
+
+    con = sqlite3.connect(database)
+    try:
+        rows = con.execute(&quot;SELECT id, title, status FROM entries ORDER BY id&quot;).fetchall()
+    finally:
+        con.close()
+    assert rows == [(1, &quot;Dune&quot;, &quot;read&quot;)]
+
+
+def test_reading_an_already_read_entry_again_exits_0_and_leaves_it_read(database: Path) -&gt; None:
+    assert run_app([&quot;add&quot;, &quot;Dune&quot;], database).returncode == 0
+
+    first = run_app([&quot;read&quot;, &quot;1&quot;], database)
+    second = run_app([&quot;read&quot;, &quot;1&quot;], database)
+
+    assert first.returncode == 0
+    assert second.returncode == 0
+    assert first.stdout == b&quot;&quot;
+    assert second.stdout == b&quot;&quot;
+    assert stored_rows(database) == [(1, &quot;Dune&quot;, &quot;read&quot;)]
+
+
+def test_read_of_missing_entry_exits_4_with_empty_stdout_and_changes_nothing(seeded: Path) -&gt; None:
+    result = run_app([&quot;read&quot;, &quot;9&quot;], seeded)
+
+    assert result.returncode == 4
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+    assert stored_rows(seeded) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+def test_read_on_empty_store_exits_4_and_stores_nothing(database: Path) -&gt; None:
+    result = run_app([&quot;read&quot;, &quot;1&quot;], database)
+
+    assert result.returncode == 4
+    assert result.stdout == b&quot;&quot;
+    assert stored_rows(database) == []
+
+
+def test_read_of_id_zero_exits_4_because_ids_start_at_one(seeded: Path) -&gt; None:
+    result = run_app([&quot;read&quot;, &quot;0&quot;], seeded)
+
+    assert result.returncode == 4
+    assert result.stdout == b&quot;&quot;
+    assert stored_rows(seeded) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+def test_read_of_negative_id_exits_4_because_no_entry_has_it(seeded: Path) -&gt; None:
+    result = run_app([&quot;read&quot;, &quot;-1&quot;], seeded)
+
+    assert result.returncode == 4
+    assert result.stdout == b&quot;&quot;
+
+
+def test_read_of_id_beyond_sqlite_integer_range_exits_4(seeded: Path) -&gt; None:
+    result = run_app([&quot;read&quot;, str(2**63)], seeded)
+
+    assert result.returncode == 4
+    assert result.stdout == b&quot;&quot;
+    assert stored_rows(seeded) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+@pytest.mark.parametrize(&quot;bad&quot;, [&quot;abc&quot;, &quot;1.5&quot;, &quot;0x1&quot;, &quot;&quot;, &quot; 1&quot;, &quot;1 &quot;, &quot;1e3&quot;, &quot;١&quot;])
+def test_read_of_non_integer_id_exits_2_with_empty_stdout_and_changes_nothing(seeded: Path, bad: str) -&gt; None:
+    result = run_app([&quot;read&quot;, bad], seeded)
+
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+    assert stored_rows(seeded) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+def test_read_accepts_plus_signed_base_10_integer_literal(seeded: Path) -&gt; None:
+    assert run_app([&quot;read&quot;, &quot;+2&quot;], seeded).returncode == 0
+    assert stored_rows(seeded) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;read&quot;)]
+
+
+def test_read_of_valid_id_after_bad_id_on_same_store_still_exits_0(seeded: Path) -&gt; None:
+    assert run_app([&quot;read&quot;, &quot;abc&quot;], seeded).returncode == 2
+
+    assert run_app([&quot;read&quot;, &quot;1&quot;], seeded).returncode == 0
+
+
+@pytest.mark.parametrize(&quot;args&quot;, [[&quot;read&quot;], [&quot;read&quot;, &quot;1&quot;, &quot;2&quot;]], ids=[&quot;missing-id&quot;, &quot;extra-argument&quot;])
+def test_read_with_wrong_argument_count_exits_2_with_empty_stdout(seeded: Path, args: list[str]) -&gt; None:
+    result = run_app(args, seeded)
+
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+    assert stored_rows(seeded) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+# --- list ----------------------------------------------------------------------------------------
+
+
+def test_list_on_empty_store_writes_nothing_and_exits_0(database: Path) -&gt; None:
+    result = run_app([&quot;list&quot;], database)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;&quot;
+
+
+def test_list_with_one_entry_writes_its_tab_separated_line(database: Path) -&gt; None:
+    assert run_app([&quot;add&quot;, &quot;Dune&quot;], database).returncode == 0
+
+    result = run_app([&quot;list&quot;], database)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;1\tunread\tDune\n&quot;
+
+
+def test_list_orders_by_id_ascending_regardless_of_read_status(database: Path) -&gt; None:
+    for title in (&quot;A&quot;, &quot;B&quot;, &quot;C&quot;):
+        assert run_app([&quot;add&quot;, title], database).returncode == 0
+    assert run_app([&quot;read&quot;, &quot;3&quot;], database).returncode == 0
+    assert run_app([&quot;read&quot;, &quot;1&quot;], database).returncode == 0
+
+    result = run_app([&quot;list&quot;], database)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;1\tread\tA\n2\tunread\tB\n3\tread\tC\n&quot;
+
+
+def test_list_does_not_change_the_store(seeded: Path) -&gt; None:
+    assert run_app([&quot;read&quot;, &quot;2&quot;], seeded).returncode == 0
+    before = stored_rows(seeded)
+
+    assert run_app([&quot;list&quot;], seeded).returncode == 0
+
+    assert stored_rows(seeded) == before
+
+
+def test_list_round_trips_non_ascii_titles_byte_exactly_as_utf8_with_lf(database: Path) -&gt; None:
+    title = &quot;Café 漢字&quot;
+    assert run_app([&quot;add&quot;, title], database).returncode == 0
+    assert run_app([&quot;read&quot;, &quot;1&quot;], database).returncode == 0
+
+    result = run_app([&quot;list&quot;], database)
+
+    assert result.returncode == 0
+    assert result.stdout == &quot;1\tread\tCafé 漢字\n&quot;.encode(&quot;utf-8&quot;)
+    assert b&quot;\r&quot; not in result.stdout
+
+
+def test_list_sees_entries_added_by_earlier_invocations_with_original_ids(database: Path) -&gt; None:
+    for title in (&quot;Dune&quot;, &quot;Emma&quot;, &quot;Ulysses&quot;):
+        assert run_app([&quot;add&quot;, title], database).returncode == 0
+
+    result = run_app([&quot;list&quot;], database)
+
+    assert result.stdout == b&quot;1\tunread\tDune\n2\tunread\tEmma\n3\tunread\tUlysses\n&quot;
+
+
+@pytest.mark.parametrize(&quot;args&quot;, [[&quot;list&quot;, &quot;extra&quot;], [&quot;list&quot;, &quot;1&quot;]], ids=[&quot;one-extra&quot;, &quot;id-argument&quot;])
+def test_list_with_extra_argument_exits_2_with_empty_stdout(seeded: Path, args: list[str]) -&gt; None:
+    result = run_app(args, seeded)
+
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+
+
+# --- usage ---------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    &quot;args&quot;,
+    [[], [&quot;bogus&quot;], [&quot;READ&quot;, &quot;1&quot;], [&quot;List&quot;]],
+    ids=[&quot;no-subcommand&quot;, &quot;unknown-subcommand&quot;, &quot;uppercase-read&quot;, &quot;uppercase-list&quot;],
+)
+def test_missing_or_unknown_subcommand_exits_2_with_empty_stdout(seeded: Path, args: list[str]) -&gt; None:
+    result = run_app(args, seeded)
+
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr != b&quot;&quot;
+    assert stored_rows(seeded) == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+def test_add_still_works_after_read_and_list_are_added(seeded: Path) -&gt; None:
+    assert run_app([&quot;read&quot;, &quot;1&quot;], seeded).returncode == 0
+
+    result = run_app([&quot;add&quot;, &quot;Ulysses&quot;], seeded)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;3\n&quot;
+    assert stored_rows(seeded) == [(1, &quot;Dune&quot;, &quot;read&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;), (3, &quot;Ulysses&quot;, &quot;unread&quot;)]
+</pre></article>
+</main>
+</body>
+</html>

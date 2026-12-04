@@ -1,3 +1,0 @@
-2026-12-03 19:47:04 EST  Calling CLAUDE/haiku (diagnose)...
-  Completed CLAUDE/claude-haiku-5-5 (diagnose)  rc=0
-    elapsed=51.2s   provider=50.6s   turns=1   cached=2,438 (100% hit)   uncached=2   write 10,192   out=12,316   cost=$0.0082   tps=240.6
