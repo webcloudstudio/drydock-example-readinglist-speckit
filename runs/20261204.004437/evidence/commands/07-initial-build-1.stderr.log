@@ -1,0 +1,5 @@
+error: build failed for ReadingList_speckit: 1 step(s)
+  Run Failed - Next Steps
+  Target   ReadingList_speckit
+  Failed   database — closed/failed: programmatic acceptance failed: f3906749-8743-595d-a6d5-74ad21234c37, 3d8fac3b-07af-5fdc-bd87-11ac737de68a
+  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.004437/workspace drydock diagnose ReadingList_speckit --no-apply

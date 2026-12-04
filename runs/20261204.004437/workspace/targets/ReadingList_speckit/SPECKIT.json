@@ -1,0 +1,343 @@
+{
+  "schema_version": 1,
+  "format": "spec-kit",
+  "root": "/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.004437/speckit",
+  "code": null,
+  "pinned_at": "2026-12-04T00:47:02+00:00",
+  "digests": {
+    ".specify/memory/constitution.md": "4187aca25955d29caeda3936e83946d43a0dd75aabb50a166fd610222b098b29",
+    "specs/001-reading-list/data-model.md": "27dfb3a4b171669b3af66ee8a18351266e93bc95e72611eed7e3aab60295c5ee",
+    "specs/001-reading-list/plan.md": "fdba15cc882921749b795599883b6cf81fa229f151bf4d4c6db4994957fe5e06",
+    "specs/001-reading-list/spec.md": "ed8fef09f8944acd3c22efacf959042c43cc8c6f8373d1e67349e1bda218a0e4"
+  },
+  "stack": {
+    "language": "python",
+    "storage": "sqlite",
+    "source": "plan.md"
+  },
+  "features": [
+    {
+      "id": "001-reading-list",
+      "directory": "001-reading-list",
+      "files": [
+        "specs/001-reading-list/spec.md",
+        "specs/001-reading-list/plan.md",
+        "specs/001-reading-list/data-model.md"
+      ],
+      "stories": [
+        {
+          "number": 1,
+          "title": "Add titles to the reading list",
+          "priority": "P1"
+        },
+        {
+          "number": 2,
+          "title": "Mark entries read and list them",
+          "priority": "P2"
+        }
+      ],
+      "tasks": [],
+      "prerequisites": []
+    }
+  ],
+  "nodes": [
+    {
+      "id": "database",
+      "kind": "database",
+      "feature": null,
+      "story": null,
+      "implements": "DATABASE.md",
+      "context": [],
+      "source_tasks": [],
+      "depends": []
+    },
+    {
+      "id": "001-reading-list-us1",
+      "kind": "story",
+      "feature": "001-reading-list",
+      "story": 1,
+      "implements": "speckit/001-reading-list-us1.md",
+      "context": [
+        "specs/001-reading-list/spec.md",
+        "specs/001-reading-list/plan.md",
+        "specs/001-reading-list/data-model.md",
+        ".specify/memory/constitution.md"
+      ],
+      "source_tasks": [],
+      "depends": [
+        "database"
+      ]
+    },
+    {
+      "id": "001-reading-list-us2",
+      "kind": "story",
+      "feature": "001-reading-list",
+      "story": 2,
+      "implements": "speckit/001-reading-list-us2.md",
+      "context": [
+        "specs/001-reading-list/spec.md",
+        "specs/001-reading-list/plan.md",
+        "specs/001-reading-list/data-model.md",
+        ".specify/memory/constitution.md"
+      ],
+      "source_tasks": [],
+      "depends": [
+        "database"
+      ]
+    }
+  ],
+  "ledger": {
+    "001-reading-list": {
+      "provides": [],
+      "consumes": [],
+      "routes": [],
+      "description": "Feature Specification: Reading List",
+      "existing": {},
+      "source": "unresolved"
+    }
+  },
+  "obligations": [
+    {
+      "obligation": "001-reading-list/FR-001",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "`add TITLE` stores a new `unread` entry whose title is TITLE stripped of leading and trailing whitespace and writes its id followed by a newline. A title that is empty after stripping, or that contains a tab or newline, exits 3 with empty standard output and stores nothing.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us1#001-reading-list-us1-s1",
+        "001-reading-list-us1#001-reading-list-us1-s2",
+        "001-reading-list-us1#001-reading-list-us1-s3",
+        "001-reading-list-us1#001-reading-list-us1-fr001-tab-title-rejected",
+        "001-reading-list-us1#001-reading-list-us1-fr001-newline-title-rejected",
+        "001-reading-list-us1#001-reading-list-us1-fr001-inner-space-accepted",
+        "001-reading-list-us1#001-reading-list-us1-fr001-status-set",
+        "001-reading-list-us1#001-reading-list-us1-fr002-rejected-add-keeps-sequence"
+      ],
+      "nodes": [
+        "001-reading-list-us1",
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/FR-002",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "Entry ids are assigned ascending from 1 in insertion order and are never reused or renumbered.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us1#001-reading-list-us1-s1",
+        "001-reading-list-us1#001-reading-list-us1-fr002-rejected-add-keeps-sequence",
+        "001-reading-list-us2#001-reading-list-us2-s1",
+        "001-reading-list-us2#001-reading-list-us2-list-order-after-reads"
+      ],
+      "nodes": [
+        "001-reading-list-us1",
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/FR-003",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "`read ID` marks the entry `read`, writes nothing and exits 0. Marking a `read` entry again also exits 0. An ID with no entry exits 4 with empty standard output. An ID that is not a base-10 integer exits 2.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us2#001-reading-list-us2-s1",
+        "001-reading-list-us2#001-reading-list-us2-s3",
+        "001-reading-list-us2#001-reading-list-us2-read-repeat-exits-zero",
+        "001-reading-list-us2#001-reading-list-us2-read-rejects-non-integer-id"
+      ],
+      "nodes": [
+        "001-reading-list-us1",
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/FR-004",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "`list` writes one line per entry, ordered by id ascending: id, a tab, `unread` or `read`, a tab, the title, then a newline. An empty store writes nothing. The exit code is 0.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us2#001-reading-list-us2-s1",
+        "001-reading-list-us2#001-reading-list-us2-s2",
+        "001-reading-list-us2#001-reading-list-us2-list-utf8-lf-bytes",
+        "001-reading-list-us2#001-reading-list-us2-list-order-after-reads"
+      ],
+      "nodes": [
+        "001-reading-list-us1",
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/FR-005",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "Output is UTF-8 with LF line endings. Titles round-trip byte-exactly as UTF-8.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us1#001-reading-list-us1-fr005-utf8-round-trip",
+        "001-reading-list-us2#001-reading-list-us2-list-utf8-lf-bytes"
+      ],
+      "nodes": [
+        "001-reading-list-us1",
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/FR-006",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "A missing or unknown subcommand, or a wrong number of arguments, exits 2 with empty standard output. Diagnostics go to standard error.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us1#001-reading-list-us1-fr006-missing-title-usage",
+        "001-reading-list-us1#001-reading-list-us1-fr006-unknown-subcommand",
+        "001-reading-list-us2#001-reading-list-us2-usage-errors"
+      ],
+      "nodes": [
+        "001-reading-list-us1",
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/FR-007",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "Entries persist in the SQLite database file between invocations and across application rebuilds.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us1#001-reading-list-us1-fr007-default-path-persists",
+        "001-reading-list-us2#001-reading-list-us2-s1"
+      ],
+      "nodes": [
+        "001-reading-list-us1",
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/SC-001",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "Every entry added by an earlier invocation appears in a later `list` with its original id, status and title.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us2#001-reading-list-us2-s1"
+      ],
+      "nodes": [
+        "001-reading-list-us1",
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/US1-S1",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "**Given** an empty store, **When** the user runs `python readinglist.py add Dune`, **Then** standard output is exactly `1` followed by a newline, standard error is empty and the exit code is 0.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us1#001-reading-list-us1-s1"
+      ],
+      "nodes": [
+        "001-reading-list-us1"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/US1-S2",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "**Given** a store holding entry 1, **When** the user runs `python readinglist.py add \"  Emma  \"`, **Then** standard output is exactly `2` followed by a newline and the stored title is `Emma`.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us1#001-reading-list-us1-s2"
+      ],
+      "nodes": [
+        "001-reading-list-us1"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/US1-S3",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "**Given** any store, **When** the user runs `python readinglist.py add \"   \"`, **Then** the exit code is 3, standard output is empty and nothing is stored.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us1#001-reading-list-us1-s3"
+      ],
+      "nodes": [
+        "001-reading-list-us1"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/US2-S1",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "**Given** entries `1 Dune` and `2 Emma` added by earlier invocations, **When** the user runs `python readinglist.py read 2` and then, in a new process, `python readinglist.py list`, **Then** the second command writes exactly `1<TAB>unread<TAB>Dune` and `2<TAB>read<TAB>Emma`, each followed by a newline, and exits 0.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us2#001-reading-list-us2-s1"
+      ],
+      "nodes": [
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/US2-S2",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "**Given** an empty store, **When** the user runs `python readinglist.py list`, **Then** standard output is empty and the exit code is 0.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us2#001-reading-list-us2-s2"
+      ],
+      "nodes": [
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    },
+    {
+      "obligation": "001-reading-list/US2-S3",
+      "source": "specs/001-reading-list/spec.md",
+      "text": "**Given** a store without entry 9, **When** the user runs `python readinglist.py read 9`, **Then** the exit code is 4 and standard output is empty.",
+      "disposition": "automated",
+      "criteria": [
+        "001-reading-list-us2#001-reading-list-us2-s3"
+      ],
+      "nodes": [
+        "001-reading-list-us2"
+      ],
+      "questions": []
+    }
+  ],
+  "questions": [],
+  "revision_binding": {
+    "source_id": "a2a523e9a9021e6fea0f8936324e8487764a41457ba331bab230ddb7b03ad6af",
+    "shared": "61a86948c71efcfb2a3b4e9ee009f5be41de9893d7eac1f3490fcf34b4d62d4a",
+    "owners": [
+      {
+        "node": "database",
+        "path": "blueprint/DATABASE.md",
+        "identity": "1f2afc14-5e9e-42eb-b9d0-b905373499e1",
+        "revision": 1,
+        "fingerprint": "9ca7e49bf09f418cbb9a7f7a1071643f5a60ceda024834957a0fab08684aa128",
+        "artifact": "8f5481106f2db7eb7a4c2d31accc1a8c7eab3f3c90f46cf05e1c53ead7bb92e3"
+      },
+      {
+        "node": "001-reading-list-us1",
+        "path": "blueprint/speckit/001-reading-list-us1.md",
+        "identity": "98b4fb6e-bc00-46a6-b1a0-83d712a6d60a",
+        "revision": 1,
+        "fingerprint": "c2ebeb6d412634eac1b6ceab7225a4c1be2fa9c5be2f2eec9eecf37425d2d5c6",
+        "artifact": "16366a0731b84bd46d35fcb733eeb48cd0463065012ec8617d405ae3b165c468"
+      },
+      {
+        "node": "001-reading-list-us2",
+        "path": "blueprint/speckit/001-reading-list-us2.md",
+        "identity": "0a048ef1-a269-42db-ac52-6f4d83a41c70",
+        "revision": 1,
+        "fingerprint": "8db23dc68b4e5e9de361adce69f21d6b3701885d6afbd954a096107cde2bf953",
+        "artifact": "8af0986f1ecb500325bc4ab2c79c15ae9feab230a990c81e26d6da1aedef1ed7"
+      }
+    ],
+    "raw_id": "cc48972a9d95855f82eea4353306d80718cbe811c81ae888ea2492c8e99519d8"
+  }
+}

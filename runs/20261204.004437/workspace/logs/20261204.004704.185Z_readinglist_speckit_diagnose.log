@@ -1,0 +1,132 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+══ Run Diagnosis · DRYDOCK DIAGNOSE · ReadingList_speckit ══════════════════════════════════════════
+  ✗ Drydock failed at BUILD
+
+  [OK]   INIT      2026-12-03 19:44
+  [--]   ANALYZE   not run
+  [--]   PLAN      not run
+  [FAIL] BUILD     2026-12-03 19:47   1 step(s) failed
+  [--]   SCORE     not run
+
+── Diagnosing ──────────────────────────────────────────────────────────────────────────────────────
+2026-12-03 19:47:04 EST  Calling CLAUDE/haiku (diagnose)...
+  Completed CLAUDE/claude-haiku-5-5 (diagnose)  rc=0
+
+── Root Cause ──────────────────────────────────────────────────────────────────────────────────────
+  Stage: BUILD, block-1 story `database`, programmatic acceptance. Classification: specification
+  defect, in `blueprint/DATABASE.md` lines 97-99, 108-110, and 118-124. The failing text is
+  `assert isinstance(first, int)`, `first = EntryId(id=1)`,
+  `Error binding parameter 2: type 'EntryId' is not supported`, and
+  `TypeError: 'Entry' object is not subscriptable`. The Output tables define `entries.create` as
+  returning `EntryId` (line 33) and `mark_read` and `list` as returning `Entry` (lines 57 and 80),
+  but the acceptance checks assume a plain int and dict-style rows. The product returns what the
+  specification defines, so the checks fail, and the mark-read check passes that `EntryId` into an
+  `id` input the Input table types as INTEGER (line 54).
+
+── Details ─────────────────────────────────────────────────────────────────────────────────────────
+  • `blueprint/DATABASE.md:33`: `create` Output is `EntryId` with `id | INTEGER`; the product
+    returned `first = EntryId(id=1)`, which matches this line.
+  • `blueprint/DATABASE.md:97`: `assert isinstance(first, int)` is the check that failed
+    (`f3906749`), and it contradicts line 33.
+  • `blueprint/DATABASE.md:107-108`: `entry_id` is an `EntryId` from `create`, and it is passed as
+    `mark_read(id=entry_id)`, where line 54 types `id` as INTEGER.
+  • `blueprint/DATABASE.md:57`: `mark_read` Output is `Entry`; the check at lines 109-110 subscripts
+    it (`result["id"]`, `result["status"]`).
+  • `blueprint/DATABASE.md:120`: `row["id"]` subscripts the `Entry` output from line 80, which
+    yields `TypeError: 'Entry' object is not subscriptable` (`8b38adab`).
+  • `blueprint/DATABASE.md:122-123`: the list check also subscripts rows and compares
+    `r["id"] == created` against an `EntryId`.
+  • Build log,
+    `FEATURE-ENTRY-002 failed: Error binding parameter 2: type 'EntryId' is not supported`
+    (`3d8fac3b`): the `EntryId` from line 107 reached the binder.
+  • Build log, acceptance summary: `0/3 passing · baseline 0/3`; all three `database` checks are in
+    the failure set.
+  • `DECISIONS.json`: `[]`, so no pending decision bears on this stop.
+
+  Not a defect: `BUILD STALLED` listing `001-reading-list-us1` and `001-reading-list-us2`; both are
+  `pending` and never ran because block-1 failed.
+
+  Not a defect: `[FAIL] BUILD` and `[FAIL] drydock build` in the ladder and command history; these
+  restate the single block-1 failure.
+
+  Not a defect: `Recovery` and `Next` guidance; retries at the stop are 1, so the retry budget is
+  not exhausted and the last error is not a stale-retry artifact.
+
+  Not a defect: `AssertionError` in the check stderr; it repeats the failing
+  `assert isinstance(first, int)`.
+
+  Not a defect: `cleanup: removed 1 temporary build working copy`; housekeeping only.
+
+  Not a defect: `26 more lines truncated`; the truncated lines are not cited as evidence of a
+  separate failure.
+
+── Commander Feedback Requested ────────────────────────────────────────────────────────────────────
+  None.
+
+── Code/Blueprint Repair ───────────────────────────────────────────────────────────────────────────
+  1. Align DATABASE.md acceptance checks with the specified EntryId and Entry output types
+     blueprint/DATABASE.md  +11 -11
+    --- a/blueprint/DATABASE.md
+    +++ b/blueprint/DATABASE.md
+    @@ -94,9 +94,9 @@
+     with db_session() as db:
+         first = db.entries.create(title="Dune")
+         second = db.entries.create(title="Emma")
+    -    assert isinstance(first, int)
+    -    assert isinstance(second, int)
+    -    assert second > first
+    +    assert isinstance(first.id, int)
+    +    assert isinstance(second.id, int)
+    +    assert second.id > first.id
+     === END AC FEATURE-ENTRY-001 ===
+
+     === AC FEATURE-ENTRY-002 ===
+    @@ -104,9 +104,9 @@
+     from persistence.testing import db_session
+
+     with db_session() as db:
+    -    entry_id = db.entries.create(title="Persuasion")
+    +    entry_id = db.entries.create(title="Persuasion").id
+         result = db.entries.mark_read(id=entry_id, status="read")
+    -    assert result["id"] == entry_id
+    -    assert result["status"] == "read"
+    +    assert result.id == entry_id
+    +    assert result.status == "read"
+     === END AC FEATURE-ENTRY-002 ===
+
+     === AC FEATURE-ENTRY-003 ===
+    @@ -115,11 +115,11 @@
+     from persistence.testing import db_session
+
+     with db_session() as db:
+    -    created = db.entries.create(title="  Walden  ")
+    +    created = db.entries.create(title="  Walden  ").id
+         rows = db.entries.list()
+    -    ids = [row["id"] for row in rows]
+    +    ids = [row.id for row in rows]
+         assert ids == sorted(ids)
+    -    row = next(r for r in rows if r["id"] == created)
+    -    assert row["title"] == "Walden"
+    -    assert row["status"] == "unread"
+    +    row = next(r for r in rows if r.id == created)
+    +    assert row.title == "Walden"
+    +    assert row.status == "unread"
+     === END AC FEATURE-ENTRY-003 ===
+
+── Missing Evidence ────────────────────────────────────────────────────────────────────────────────
+  Conclusions were reached without:
+  SCORECARD.md, COMPASS.md, PLAN_COMPASS.md, ANALYZE_COMPASS.md
+
+── Report ──────────────────────────────────────────────────────────────────────────────────────────
+  Markdown  /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.004437/workspace/targets/ReadingList_speckit/DIAGNOSE_20261204.004755.482Z.md
+  Page      /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.004437/workspace/targets/ReadingList_speckit/DIAGNOSE_20261204.004755.482Z.html
+
+── Code/Blueprint Repair ───────────────────────────────────────────────────────────────────────────
+  ✓ Applied 1 amendment(s) to blueprint/DATABASE.md.
+  1 routine repair(s) annotated in /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.004437/workspace/targets/ReadingList_speckit/DIAGNOSE_20261204.004755.482Z.md; no review needed.
+  ✓ Reset 1 Manifest block(s) to pending for rebuild:
+      database.
+  Repair outcome: buildable — frontier: block-1.
+  ✓ Committed repairs to the Target repository as dc96396.
+
+  Next: drydock build ReadingList_speckit

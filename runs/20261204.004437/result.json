@@ -1,0 +1,274 @@
+{
+  "acceptance_status": "NOT_RUN",
+  "assertions": {
+    "defect_ownership_undetermined": 3,
+    "failed": 2,
+    "passed": 0,
+    "unverified": 1
+  },
+  "attestations": [],
+  "build_passes": 2,
+  "commands": [
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "init",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 80,
+      "label": "01-init",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/01-init.stderr.log",
+      "stdout_path": "evidence/commands/01-init.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "speckit",
+        "ReadingList_speckit",
+        "/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.004437/speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 144832,
+      "label": "02-speckit",
+      "llm_executions": [
+        "20261204.004437.937Z-e6e8d1f6",
+        "20261204.004510.764Z-471c8fa6",
+        "20261204.004606.724Z-a6fbd301"
+      ],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/02-speckit.stderr.log",
+      "stdout_path": "evidence/commands/02-speckit.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 131,
+      "label": "03-after-speckit-build-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/03-after-speckit-build-status.stderr.log",
+      "stdout_path": "evidence/commands/03-after-speckit-build-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 103,
+      "label": "04-after-speckit-target-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/04-after-speckit-target-status.stderr.log",
+      "stdout_path": "evidence/commands/04-after-speckit-target-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 79,
+      "label": "05-after-speckit-workspace-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/05-after-speckit-workspace-status.stderr.log",
+      "stdout_path": "evidence/commands/05-after-speckit-workspace-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "ReadingList_speckit",
+        "--ready"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 132,
+      "label": "06-initial-ready",
+      "llm_executions": [],
+      "purpose": "Ask whether any story is ready to build (status --ready)",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/06-initial-ready.stderr.log",
+      "stdout_path": "evidence/commands/06-initial-ready.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "ReadingList_speckit",
+        "--override",
+        "--repair-attempts",
+        "6"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 1011,
+      "label": "07-initial-build-1",
+      "llm_executions": [],
+      "purpose": "Build every story that is ready, with repair calls on failed checks",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/07-initial-build-1.stderr.log",
+      "stdout_path": "evidence/commands/07-initial-build-1.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "diagnose",
+        "ReadingList_speckit",
+        "--apply"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 51375,
+      "label": "08-initial-diagnose-1",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/08-initial-diagnose-1.stderr.log",
+      "stdout_path": "evidence/commands/08-initial-diagnose-1.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "ReadingList_speckit",
+        "--ready"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 138,
+      "label": "09-initial-ready",
+      "llm_executions": [],
+      "purpose": "Ask whether any story is ready to build (status --ready)",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/09-initial-ready.stderr.log",
+      "stdout_path": "evidence/commands/09-initial-ready.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "ReadingList_speckit",
+        "--override",
+        "--repair-attempts",
+        "6"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 139,
+      "label": "10-initial-build-2",
+      "llm_executions": [],
+      "purpose": "Build every story that is ready, with repair calls on failed checks",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/10-initial-build-2.stderr.log",
+      "stdout_path": "evidence/commands/10-initial-build-2.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "diagnose",
+        "ReadingList_speckit",
+        "--apply"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 43194,
+      "label": "11-initial-diagnose-2",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/11-initial-diagnose-2.stderr.log",
+      "stdout_path": "evidence/commands/11-initial-diagnose-2.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 65,
+      "label": "12-after-initial-build-build-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/12-after-initial-build-build-status.stderr.log",
+      "stdout_path": "evidence/commands/12-after-initial-build-build-status.stdout.log"
+    }
+  ],
+  "degraded": [
+    "initial-build-2 exited 1"
+  ],
+  "elapsed_ms": 241294,
+  "environment": {
+    "drydock_version": "0.9.0",
+    "effort": "",
+    "finished_at": "2026-12-04T00:48:39.067869Z",
+    "git_commit": "aea7b8847555f992c1696180f0b8b83e7e9fb0ca",
+    "kit_revision": "62dc5070c2712843d47640b8390bfaf3acff5ef29fa31da59a268742acfaeb89",
+    "model": "claude-haiku-5-5",
+    "plan_model": "",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "provider": "claude",
+    "python_version": "3.12.13",
+    "requested_model": "haiku",
+    "started_at": "2026-12-04T00:44:37.770597Z"
+  },
+  "error": "ReadingList_speckit: stopped at initial-build-2: drydock build ReadingList_speckit exited 1.\n\nstderr:\nerror: Spec Kit work owner changed outside Refit: blueprint/DATABASE.md\n\nEvidence:\n  stderr: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.004437/evidence/commands/10-initial-build-2.stderr.log\n  stdout: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.004437/evidence/commands/10-initial-build-2.stdout.log",
+  "evidence_dir": "evidence",
+  "execution_status": "ERROR",
+  "expected_verdict": "PASSED",
+  "fixture": "ReadingList_speckit",
+  "observed_verdict": "ERROR",
+  "output_dir": ".",
+  "release_verdict": "",
+  "resumed_from": "",
+  "run_id": "20261204.004437",
+  "score_exit_codes": {},
+  "status": "failed",
+  "stopped_at_step": 0,
+  "target": "ReadingList_speckit",
+  "usage": {
+    "cached_input_tokens": 5525,
+    "calls": 3,
+    "fresh_input_tokens": 6,
+    "input_tokens": 5531,
+    "invalid_records": 0,
+    "llm_elapsed_ms": 144627,
+    "output_tokens": 35991
+  }
+}

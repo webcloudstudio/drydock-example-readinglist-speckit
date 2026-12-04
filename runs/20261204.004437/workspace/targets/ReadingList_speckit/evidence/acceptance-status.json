@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "3d8fac3b-07af-5fdc-bd87-11ac737de68a": {
+      "status": "VALID",
+      "error_code": "product-missing",
+      "code_sha256": "7ad197b57c79a056165231affa77212ecfe5e298c0a19bbba9c08aaf5db1f6e3",
+      "updated_at": "2026-12-04T00:47:03+00:00",
+      "detail": ""
+    },
+    "8b38adab-9488-52a6-8fc6-d3990f36279e": {
+      "status": "VALID",
+      "error_code": "product-missing",
+      "code_sha256": "b18845afd6de11b2921156f600205629c2e6cd5536fade487dfb22e6419b80bd",
+      "updated_at": "2026-12-04T00:47:03+00:00",
+      "detail": ""
+    },
+    "f3906749-8743-595d-a6d5-74ad21234c37": {
+      "status": "VALID",
+      "error_code": "product-missing",
+      "code_sha256": "aca68dc091affce1f609b01dd6cff8adac2bcb8d440c62753c8a8ad941063a34",
+      "updated_at": "2026-12-04T00:47:03+00:00",
+      "detail": ""
+    }
+  }
+}
