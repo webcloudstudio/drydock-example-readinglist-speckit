@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/ReadingList_speckit/evidence/block-2.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/ReadingList_speckit/evidence/block-2.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/ReadingList_speckit/evidence/block-2.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 2 · Service (block-2)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-04</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 4604</li><li>execution id: 20261204.220400.511Z-f20eb345</li></ul>
+<h2>Stories built</h2>
+<ul><li>001-reading-list US1: Add titles to the reading list (001-reading-list-us1) [story]</li></ul>
+<h2>Missing context</h2>
+<ul><li>compass: COMPASS.md</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 972)</li><li>implements: speckit/001-reading-list-us1.md (SP 2200)</li><li>context: specs/001-reading-list/spec.md (SP 793)</li><li>context: specs/001-reading-list/plan.md (SP 196)</li><li>context: specs/001-reading-list/data-model.md (SP 174)</li><li>context: .specify/memory/constitution.md (SP 168)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>.drydock-tests/.gitignore</li><li>data/app.db-shm</li><li>data/app.db-wal</li><li>pyproject.toml</li><li>readinglist.py</li><li>schema.sql</li><li>tests/test_readinglist.py</li><li>uv.lock</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: 240e12f5-d785-546f-b0d4-c9b4ab84d7d8 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario <code>001-reading-list-us1-s1</code>: adding a title to an empty store prints its new id, with no diagnostics and exit code 0.&gt; return code: 1</p>
+<ul><li>RED: 164b924b-7c84-5e3d-9b03-4ee071366ae4 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario <code>001-reading-list-us1-s2</code>: leading and trailing spaces are stripped, the next id is returned, and the stored title is <code>Emma</code>.&gt; return code: 1</p>
+<ul><li>RED: 529b7de0-8c13-5513-9a90-35506c9142cf (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario <code>001-reading-list-us1-s3</code> and <code>FR-001</code>: an all-space title exits 3, prints nothing, and inserts no entry.&gt; return code: 1</p>
+<ul><li>RED: 36157835-241b-584f-9631-4cefefb74020 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-001</code>: a title containing a tab or newline is rejected with exit 3, empty standard output, and no stored entry.&gt; return code: 1</p>
+<ul><li>RED: d42f3e95-9530-5480-9d8d-2a32f2329dba (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-002</code>: ids ascend in insertion order and are not reused after an entry is removed from storage.&gt; return code: 1</p>
+<ul><li>RED: be316b72-982a-56f6-adf0-330862ab9741 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-005</code>: titles round-trip byte-exactly as UTF-8 and output lines use LF endings.&gt; return code: 1</p>
+<ul><li>RED: 1f9279a5-a1e7-5579-bf7c-fc8aae4ee296 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-006</code>: a missing or unknown subcommand and an incorrect argument count exit 2 with empty standard output and diagnostics on standard error.&gt; return code: 1</p>
+<ul><li>RED: de3450d6-631b-5b5b-8736-2a44a1a0e8e5 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-007</code> and <code>SC-001</code>: entries persist between invocations with their original id, status, and title.&gt; return code: 1</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 240e12f5-d785-546f-b0d4-c9b4ab84d7d8 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario <code>001-reading-list-us1-s1</code>: adding a title to an empty store prints its new id, with no diagnostics and exit code 0.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 164b924b-7c84-5e3d-9b03-4ee071366ae4 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario <code>001-reading-list-us1-s2</code>: leading and trailing spaces are stripped, the next id is returned, and the stored title is <code>Emma</code>.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 529b7de0-8c13-5513-9a90-35506c9142cf (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures scenario <code>001-reading-list-us1-s3</code> and <code>FR-001</code>: an all-space title exits 3, prints nothing, and inserts no entry.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 36157835-241b-584f-9631-4cefefb74020 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-001</code>: a title containing a tab or newline is rejected with exit 3, empty standard output, and no stored entry.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: d42f3e95-9530-5480-9d8d-2a32f2329dba (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-002</code>: ids ascend in insertion order and are not reused after an entry is removed from storage.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: be316b72-982a-56f6-adf0-330862ab9741 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-005</code>: titles round-trip byte-exactly as UTF-8 and output lines use LF endings.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 1f9279a5-a1e7-5579-bf7c-fc8aae4ee296 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-006</code>: a missing or unknown subcommand and an incorrect argument count exit 2 with empty standard output and diagnostics on standard error.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: de3450d6-631b-5b5b-8736-2a44a1a0e8e5 (speckit/001-reading-list-us1.md)</li></ul>
+<p>intent: &lt;Intent: Measures <code>FR-007</code> and <code>SC-001</code>: entries persist between invocations with their original id, status, and title.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>&lt;blueprint-decisions&gt; [{&quot;spec&quot;:&quot;001-reading-list-us1.md&quot;,&quot;severity&quot;:&quot;Material&quot;,&quot;subject&quot;:&quot;Fresh-store setup and non-reused IDs&quot;,&quot;decision&quot;:&quot;I initialize the generated schema when the CLI runs and changed SQLite’s table definition to use AUTOINCREMENT. The acceptance checks invoke the CLI against a fresh database and require deleted IDs not to be reused; the supplied schema did not meet those expectations.&quot;}] &lt;/blueprint-decisions&gt;</p>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>readinglist.py</li><li>tests/test_readinglist.py</li><li>pyproject.toml</li><li>uv.lock</li><li>schema.sql</li></ul>
+<p>SUMMARY: Implemented US1 add and list behavior, including title validation, UTF-8/LF output, persistence, and increasing IDs. <code>pytest -q</code> passed: 12 tests. <code>uv lock</code> completed successfully.</p>
+<p>BLOCKERS:</p>
+<ul><li><code>COMPASS.md</code> and <code>MANIFEST.md</code> were absent from the workspace.</li></ul></article>
+</main>
+</body>
+</html>

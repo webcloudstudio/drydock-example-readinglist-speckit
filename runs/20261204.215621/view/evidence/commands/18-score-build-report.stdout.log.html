@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/18-score-build-report.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/18-score-build-report.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/18-score-build-report.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Build report: ReadingList_speckit
+  evidence: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/targets/ReadingList_speckit/evidence
+  usage:    /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/llm.jsonl
+
+  Blueprint acceptance (last `score ac`): PASS 14  FAIL 0  UNVERIFIED 0  PREPASSED 5  (19 AC)
+
+  Block                     Build AC  Calls   Cached  Uncached    Hit  Output    Time
+  ───────────────────────────────────────────────────────────────────────────────────
+  ✓ Block 1 · Foundational       3/3      1        0         0      —       0      0s
+  ✓ Block 2 · Service            8/8      1  392,192    29,179  93.1%   4,958  1m 52s
+  ✓ Block 3 · Service            8/8      1  421,120    57,738  87.9%   2,741  1m 12s
+  ───────────────────────────────────────────────────────────────────────────────────
+  TOTAL                        19/19      3  813,312    86,917  90.3%   7,699  3m 05s
+
+  Blocks: 3/3 verified · 3 on first call · 0 repaired
+  Model:  gpt-6-luna
+  Tokens: 813,312 cached · 86,917 uncached · 7,699 out
+
+  Note: 1 execution(s) have no usage record; their tokens read as zero.
+
+</pre></article>
+</main>
+</body>
+</html>

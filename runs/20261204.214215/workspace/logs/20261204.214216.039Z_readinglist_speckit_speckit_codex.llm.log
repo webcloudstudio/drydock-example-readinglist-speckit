@@ -1,3 +1,0 @@
-2026-12-04 16:42:16 EST  Calling CODEX/gpt-6-luna (speckit)...
-  Completed CODEX/gpt-6-luna (speckit)  rc=0
-    elapsed=15.8s   cached=11,520 (69% hit)   uncached=5,270   out=696   tps=44.1

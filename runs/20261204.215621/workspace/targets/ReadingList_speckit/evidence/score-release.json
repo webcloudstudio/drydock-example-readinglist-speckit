@@ -1,0 +1,114 @@
+{
+  "schema_version": 5,
+  "recorded_at": "2026-12-04T22:08:17+00:00",
+  "target": "ReadingList_speckit",
+  "verdict": "PASSED",
+  "verdict_line": "ReadingList_speckit: PASSED \u2014 8 of 8",
+  "statement": "ReadingList_speckit: PASSED \u2014 8 of 8\n\n  001-reading-list/FR-001  MET       readinglist.py:17-30; probe: trimmed Caf\u00e9 \ud83d\udcda returned b'1\\n'; invalid titles returned 3 with b'' stdout\n  001-reading-list/FR-002  MET       schema.sql:2 defines an AUTOINCREMENT primary key; probe: additions returned ids 1 and 2; SQLite rows had ids 1 and 2\n  001-reading-list/FR-003  MET       readinglist.py:38-53; probe: read 1 and repeat returned 0 with empty stdout; read 90 returned 4; read 1x returned 2\n  001-reading-list/FR-004  MET       readinglist.py:30-37; probe: empty list returned b''; populated output was b'1\\tread\\tCaf\\xc3\\xa9 \\xf0\\x9f\\x93\\x9a\\n2\\tunread\\tSecond\\n'\n  001-reading-list/FR-005  MET       readinglist.py:36-37 writes UTF-8 bytes; probe: Caf\u00e9 \ud83d\udcda listed as UTF-8 bytes ending in 0x0a\n  001-reading-list/FR-006  MET       readinglist.py:14-16 and 54-55; probe: no arguments, unknown command, and wrong argument counts each returned 2 with empty stdout\n  001-reading-list/FR-007  MET       readinglist.py:17-18 selects the configured database path; persistence/sqlite.py:43-48 opens the persistent file path; probe: separate invocations added and read entries from the same SQLite file\n  001-reading-list/SC-001  MET       probe: after separate add and read invocations, list returned id 1 as read with its original title and id 2 as unread",
+  "complete": true,
+  "governed_gate": {
+    "name": "full",
+    "outcome": "PASS",
+    "argv": [
+      "python3",
+      "/home/barlo/projects/drydock/uat/ReadingList_speckit/grader/baseline.py",
+      "."
+    ],
+    "return_code": 0,
+    "duration_ms": 304,
+    "detail": "",
+    "timed_out": false,
+    "build_identity": "3af37d5489ad5ec2",
+    "stdout": "PASS B01\nPASS B02\nPASS B03\nPASS B04\nPASS B05\nPASS B06\nPASS B07\nPASS B08\nPASS B09\nPASS B10\n10 passed, 0 failed\n",
+    "stderr": ""
+  },
+  "criteria": [
+    {
+      "criterion_id": "001-reading-list/FR-001",
+      "verdict": "MET",
+      "rationale": "Adding a trimmed title stored it as unread and printed its id; blank, tabbed, and newline titles each exited 3 with empty stdout and created no entry.",
+      "evidence": [
+        "readinglist.py:17-30",
+        "probe: trimmed Caf\u00e9 \ud83d\udcda returned b'1\\n'; invalid titles returned 3 with b'' stdout"
+      ]
+    },
+    {
+      "criterion_id": "001-reading-list/FR-002",
+      "verdict": "MET",
+      "rationale": "Two successful additions received ids 1 and 2, and rejected additions did not create entries or consume ids.",
+      "evidence": [
+        "schema.sql:2 defines an AUTOINCREMENT primary key",
+        "probe: additions returned ids 1 and 2; SQLite rows had ids 1 and 2"
+      ]
+    },
+    {
+      "criterion_id": "001-reading-list/FR-003",
+      "verdict": "MET",
+      "rationale": "Reading an existing id and reading it again both exited 0 without output; a missing id exited 4 with empty stdout, and a non-integer id exited 2.",
+      "evidence": [
+        "readinglist.py:38-53",
+        "probe: read 1 and repeat returned 0 with empty stdout; read 90 returned 4; read 1x returned 2"
+      ]
+    },
+    {
+      "criterion_id": "001-reading-list/FR-004",
+      "verdict": "MET",
+      "rationale": "List returned entries in ascending id order with tab-separated id, status, and title fields and LF endings, while an empty store returned no output.",
+      "evidence": [
+        "readinglist.py:30-37",
+        "probe: empty list returned b''; populated output was b'1\\tread\\tCaf\\xc3\\xa9 \\xf0\\x9f\\x93\\x9a\\n2\\tunread\\tSecond\\n'"
+      ]
+    },
+    {
+      "criterion_id": "001-reading-list/FR-005",
+      "verdict": "MET",
+      "rationale": "The listed Unicode title round-tripped byte-for-byte as UTF-8, and command output used LF line endings.",
+      "evidence": [
+        "readinglist.py:36-37 writes UTF-8 bytes",
+        "probe: Caf\u00e9 \ud83d\udcda listed as UTF-8 bytes ending in 0x0a"
+      ]
+    },
+    {
+      "criterion_id": "001-reading-list/FR-006",
+      "verdict": "MET",
+      "rationale": "Missing, unknown, and wrongly sized commands exited 2, wrote no stdout, and sent usage diagnostics to stderr.",
+      "evidence": [
+        "readinglist.py:14-16 and 54-55",
+        "probe: no arguments, unknown command, and wrong argument counts each returned 2 with empty stdout"
+      ]
+    },
+    {
+      "criterion_id": "001-reading-list/FR-007",
+      "verdict": "MET",
+      "rationale": "Entries remained in the SQLite file across separate CLI invocations, and the configured file-backed database is independent of application code rebuilds.",
+      "evidence": [
+        "readinglist.py:17-18 selects the configured database path",
+        "persistence/sqlite.py:43-48 opens the persistent file path",
+        "probe: separate invocations added and read entries from the same SQLite file"
+      ]
+    },
+    {
+      "criterion_id": "001-reading-list/SC-001",
+      "verdict": "MET",
+      "rationale": "A later list invocation showed entries added by earlier invocations with their original ids, titles, and updated statuses.",
+      "evidence": [
+        "probe: after separate add and read invocations, list returned id 1 as read with its original title and id 2 as unread"
+      ]
+    }
+  ],
+  "guardrail_ids": [],
+  "observations": [],
+  "blockers": [],
+  "attestations": [],
+  "kit_faults": [],
+  "warnings": [],
+  "improvements": [],
+  "identities": {
+    "code": "3209aed643567918bc0700744d2a5081f5a59ba8",
+    "sea_trials": "1648897a483e29ef628bbff34f50b7443a992d4a89116aaee791f36210e1cd37",
+    "blueprint": {
+      "DATABASE.md": "159a3fb8ecf96236614744f770278e91397b443b60c2dd1cb591cfdc25f9f553"
+    }
+  },
+  "execution_id": "20261204.220741.744Z-fce261bc"
+}

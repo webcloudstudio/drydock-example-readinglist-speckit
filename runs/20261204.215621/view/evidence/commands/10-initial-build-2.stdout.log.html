@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/10-initial-build-2.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/10-initial-build-2.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/10-initial-build-2.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: ReadingList_speckit
+scope: entire project
+frontier: resume block-2
+git: baseline ReadingList_speckit a1f9cc67295c
+
+BLOCK block-2  name=&quot;Block 2 · Service&quot;  calls_max=7
+  story=001-reading-list-us1  &quot;001-reading-list US1: Add titles to the reading list&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-2 | speckit/001-reading-list-us1.md | call=1 | app=3bed3f1d2e14 target=ce6cb9478cd0
+    result=ok  rc=0  execution=20261204.220400.511Z-f20eb345
+    status  8/8 checks passed
+      story=001-reading-list-us1  8/8 checks passed
+        check=240e12f5-d785-546f-b0d4-c9b4ab84d7d8  PASS
+        check=164b924b-7c84-5e3d-9b03-4ee071366ae4  PASS
+        check=529b7de0-8c13-5513-9a90-35506c9142cf  PASS
+        check=36157835-241b-584f-9631-4cefefb74020  PASS
+        check=d42f3e95-9530-5480-9d8d-2a32f2329dba  PASS
+        check=be316b72-982a-56f6-adf0-330862ab9741  PASS
+        check=1f9279a5-a1e7-5579-bf7c-fc8aae4ee296  PASS
+        check=de3450d6-631b-5b5b-8736-2a44a1a0e8e5  PASS
+git: block-2 | speckit/001-reading-list-us1.md | call=1 | app=unchanged target=ea0cc3a3c40a
+
+  DONE  story=001-reading-list-us1  state=closed/implemented  execution=20261204.220400.511Z-f20eb345  elapsed=1m56s
+git: block-2 | speckit/001-reading-list-us1.md | step_completed | app=unchanged target=12439d4a5e87
+
+BLOCK block-3  name=&quot;Block 3 · Service&quot;  calls_max=7
+  story=001-reading-list-us2  &quot;001-reading-list US2: Mark entries read and list them&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-3 | speckit/001-reading-list-us2.md | call=1 | app=ed43615a6f79 target=1df3213e2665
+    result=ok  rc=0  execution=20261204.220612.114Z-a908c7df
+    status  8/8 checks passed
+      story=001-reading-list-us2  8/8 checks passed
+        check=37be2419-8ddc-5d52-bcbb-110e8df20184  PASS
+        check=b5e03659-2eae-5b02-a8f0-8bd2e3cbf3f6  PASS
+        check=f4e9142a-b3fb-5593-be07-b5a7fc058e83  PASS
+        check=95cec0da-dc6b-5a33-9fcd-abbb4d0892c9  PASS
+        check=dc3235e1-c10f-552d-bc36-2db9b58c9bc7  PASS
+        check=a7106c79-42f2-59b4-951a-b396f453ac7c  PASS
+        check=aba2d4c7-6068-5cdb-8704-f11246e24c96  PASS
+        check=3988e3a7-9f65-5a53-b148-21e09efe83f3  PASS
+git: block-3 | speckit/001-reading-list-us2.md | call=1 | app=unchanged target=da4fb9b9322f
+
+  DONE  story=001-reading-list-us2  state=closed/implemented  execution=20261204.220612.114Z-a908c7df  elapsed=1m31s
+git: block-3 | speckit/001-reading-list-us2.md | step_completed | app=unchanged target=c700c7c37ef1
+git: build complete application 3209aed64356
+git: build complete ReadingList_speckit 75132249dece
+cleanup: removed 1 temporary build working copy
+
+result: 2 built, 0 failed, 0 unchanged
+elapsed: 3 minutes 32 seconds
+time: agent 3m05s (2 calls) · checks 26s (5 runs, 40 checks, 8 reused) · other 2s
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/ReadingList_speckit/DIAGNOSE_20261204.220359.932Z.md</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/ReadingList_speckit/DIAGNOSE_20261204.220359.932Z.md</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/ReadingList_speckit/DIAGNOSE_20261204.220359.932Z.md">Raw file</a></div></header>
+<article class="doc"><h1>Run Diagnosis · ReadingList_speckit</h1>
+<hr>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Target</td><td><code>ReadingList_speckit</code></td></tr><tr><td>Run stamp</td><td><code>20261204.215800.367Z</code></td></tr><tr><td>Drydock version</td><td>0.9.0</td></tr><tr><td>Classification</td><td>none recorded</td></tr><tr><td>Milestone</td><td>BUILD</td></tr><tr><td>Recorded state</td><td>BUILT</td></tr><tr><td>Stop</td><td>Drydock failed at BUILD</td></tr><tr><td>Report written</td><td>20261204.220359.932Z</td></tr></tbody></table></div>
+<hr>
+<h2>Stage Ladder</h2>
+<pre><code>  [OK]   INIT      2026-12-04 16:56
+  [--]   ANALYZE   not run
+  [--]   PLAN      not run
+  [FAIL] BUILD     2026-12-04 17:03   1 step(s) failed
+  [--]   SCORE     not run</code></pre>
+<hr>
+<h2>Root Cause</h2>
+<p>BUILD stopped in block 2 because its acceptance environment could not be provisioned. The specification defect is in <a href="/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/targets/ReadingList_speckit/MANIFEST.md:36">MANIFEST.md</a>: the story instructions do not require dependency metadata, while the run says, “Dependency environment requires pyproject.toml and uv.lock; record dependencies before building”. Without those files, the acceptance environment cannot install the project’s dependencies, so the checks cannot run. The failure is a specification defect.</p>
+<hr>
+<h2>Details</h2>
+<ul><li>MANIFEST.md:36–43 defines the block 2 implementation instructions and acceptance declaration but does not require <code>pyproject.toml</code> or <code>uv.lock</code>.</li><li>Build transcript, block 2 failure: “Dependency environment requires pyproject.toml and uv.lock; record dependencies before building”.</li><li>Build transcript, block 2 failure: “status  not measured — acceptance environment provisioning failed”; the run did not record final criterion results.</li><li>Not a defect: The first two calls’ 0/8 check results are intermediate attempts; the final call could not measure acceptance because environment provisioning failed.</li><li>Not a defect: The database story’s advisory finding says no governed acceptance command covers it, but the run identifies block 2 environment provisioning as the stop; it does not establish this advisory as a cause of that stop.</li></ul>
+<hr>
+<h2>Commander Feedback Requested</h2>
+<p>None.</p>
+<hr>
+<h2>Log Files</h2>
+<p>These are local. Open them directly to verify anything above.</p>
+<div class="scroll"><table><thead><tr><th>Role</th><th>Path</th><th>Bytes</th><th>SHA-256</th></tr></thead><tbody><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.215820.772Z_readinglist_speckit_build_codex.prompt.md</code></td><td>33248</td><td><code>1922b4702c67f71b</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.215820.772Z_readinglist_speckit_build_codex.output.txt</code></td><td>670</td><td><code>0d5e01bd7dc165b9</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.215820.772Z_readinglist_speckit_build_codex.raw.jsonl</code></td><td>8308</td><td><code>006b4f8f08503673</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.215905.383Z_readinglist_speckit_build_codex.prompt.md</code></td><td>39311</td><td><code>44ed56a270ce9b59</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.215905.383Z_readinglist_speckit_build_codex.output.txt</code></td><td>593</td><td><code>3c479493afee06ea</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.215905.383Z_readinglist_speckit_build_codex.raw.jsonl</code></td><td>49298</td><td><code>41a890740d2df419</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.220052.910Z_readinglist_speckit_build_codex.prompt.md</code></td><td>43688</td><td><code>462e7b15f7367ead</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.220052.910Z_readinglist_speckit_build_codex.output.txt</code></td><td>644</td><td><code>d77416eaf1d86c94</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.220052.910Z_readinglist_speckit_build_codex.raw.jsonl</code></td><td>87784</td><td><code>21735198c69e1211</code></td></tr><tr><td>llm_log</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.220334.321Z_readinglist_speckit_diagnose_codex.llm.log</code></td><td>190</td><td><code>34179801eeb2f90d</code></td></tr><tr><td>prompt</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.220334.321Z_readinglist_speckit_diagnose_codex.prompt.md</code></td><td>11274</td><td><code>fc1963e91b79681a</code></td></tr><tr><td>output</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.220334.321Z_readinglist_speckit_diagnose_codex.output.txt</code></td><td>337</td><td><code>d2f9abdd29004d2a</code></td></tr><tr><td>raw</td><td><code>/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/logs/20261204.220334.321Z_readinglist_speckit_diagnose_codex.raw.jsonl</code></td><td>683</td><td><code>8c94cdff0a588c20</code></td></tr></tbody></table></div>
+<hr>
+<h2>Code/Blueprint Repair</h2>
+<h3>Repair history</h3>
+<ul><li>Applied (important): MANIFEST.md — Require dependency metadata and lockfile for block 2.</li><li>Repair outcome: buildable — frontier: block-2.</li></ul>
+<h3>1. Require dependency metadata and lockfile for block 2</h3>
+<p><strong>File:</strong> <code>MANIFEST.md</code> <strong>Why:</strong> The build transcript says acceptance environment provisioning requires <code>pyproject.toml</code> and <code>uv.lock</code>, which the block 2 instructions do not require.</p>
+<pre><code>--- a/MANIFEST.md
++++ b/MANIFEST.md
+@@ -36,9 +36,10 @@
+ instructions: |
+   Implement 001-reading-list US1: Add titles to the reading list from the Spec Kit sources for 001-reading-list in context. They are authoritative; do not edit them.
+   Scope: User Story 1 only.
++  Record the project dependencies in pyproject.toml and provide a matching uv.lock so the acceptance environment can be provisioned.
+   Honor the constitution (.specify/memory/constitution.md) as governing constraints.
+ stack:        python.md
+ stack_mode:   consumer
+ depends:      database
+ acceptance:   yes</code></pre>
+<hr>
+<h2>Missing Evidence</h2>
+<ul><li><code>SCORECARD.md</code></li><li><code>COMPASS.md</code></li><li><code>PLAN_COMPASS.md</code></li><li><code>ANALYZE_COMPASS.md</code></li></ul>
+<p>Conclusions above were reached without these.</p></article>
+</main>
+</body>
+</html>

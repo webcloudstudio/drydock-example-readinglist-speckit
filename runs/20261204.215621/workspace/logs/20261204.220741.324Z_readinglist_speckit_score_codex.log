@@ -1,0 +1,18 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-04 17:07:41 EST  Calling CODEX/gpt-6-luna (score release)...
+  Completed CODEX/gpt-6-luna (score release)  rc=0
+
+ReadingList_speckit: PASSED — 8 of 8
+
+  001-reading-list/FR-001  MET       readinglist.py:17-30; probe: trimmed Café 📚 returned b'1\n'; invalid titles returned 3 with b'' stdout
+  001-reading-list/FR-002  MET       schema.sql:2 defines an AUTOINCREMENT primary key; probe: additions returned ids 1 and 2; SQLite rows had ids 1 and 2
+  001-reading-list/FR-003  MET       readinglist.py:38-53; probe: read 1 and repeat returned 0 with empty stdout; read 90 returned 4; read 1x returned 2
+  001-reading-list/FR-004  MET       readinglist.py:30-37; probe: empty list returned b''; populated output was b'1\tread\tCaf\xc3\xa9 \xf0\x9f\x93\x9a\n2\tunread\tSecond\n'
+  001-reading-list/FR-005  MET       readinglist.py:36-37 writes UTF-8 bytes; probe: Café 📚 listed as UTF-8 bytes ending in 0x0a
+  001-reading-list/FR-006  MET       readinglist.py:14-16 and 54-55; probe: no arguments, unknown command, and wrong argument counts each returned 2 with empty stdout
+  001-reading-list/FR-007  MET       readinglist.py:17-18 selects the configured database path; persistence/sqlite.py:43-48 opens the persistent file path; probe: separate invocations added and read entries from the same SQLite file
+  001-reading-list/SC-001  MET       probe: after separate add and read invocations, list returned id 1 as read with its original title and id 2 as unread
+
+Scorecard: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/targets/ReadingList_speckit/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/targets/ReadingList_speckit/evidence/score-release.json
+Target - committed project workspace git store

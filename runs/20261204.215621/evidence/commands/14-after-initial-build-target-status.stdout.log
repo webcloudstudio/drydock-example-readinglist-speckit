@@ -1,0 +1,26 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status
+
+  Target          /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/targets/ReadingList_speckit
+  Name            ReadingList_speckit
+  Description     Reading List
+  Phase           Loop
+  State           3 closed/implemented
+  Build evidence  Build f3f4e870-b26c-471b-a91d-36a1955087b1: passing=3209aed643567918bc0700744d2a5081f5a59ba8 applied=3 superseded=0 workspace=/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/ReadingList_speckit
+  Build evidence  Criteria: terminal=0; executions=48
+  Build evidence  Measurement: 75 criterion runs; unknown=0; coverage is a lower bound
+  Build evidence  Coverage dimensions: child_processes=partial, file_writes=partial, native=unavailable, python=observed, services=unknown, threads=observed
+  Build evidence  Core 389a4a7d-cb70-45c3-a35b-4a5ef740f354: active measured radius=488; build=f3f4e870-b26c-471b-a91d-36a1955087b1
+  Build evidence  Core 3b4ffb9b-340a-4242-a333-7eb7fb7ffa80: active measured radius=527; build=f3f4e870-b26c-471b-a91d-36a1955087b1
+  Build evidence  Core d0c7af9e-6d8d-499a-a3f1-6bbd8f7707c0: active measured radius=455; build=f3f4e870-b26c-471b-a91d-36a1955087b1
+  Metadata        built · complete
+  Sources         0 imported · 3 authored blueprint files
+  Blueprint       ⚠  0 errors · 2 warnings
+    ⚠  Terminal sections: DATABASE.md missing ## Guardrails
+    ⚠  Typed headings: DATABASE.md missing | Version | in header table
+  Plan            3 closed/implemented
+  Frontier        (none)
+  Workflow        2 steps
+                  Initialize         complete at 2026-12-04T21:56:21.641+00:00
+                  Build              complete at 2026-12-04T22:07:33.156+00:00
+  Next step       drydock refit ReadingList_speckit BOTH <Scope> <Change>

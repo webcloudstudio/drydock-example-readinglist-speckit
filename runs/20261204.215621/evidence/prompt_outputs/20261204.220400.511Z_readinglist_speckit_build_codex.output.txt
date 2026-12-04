@@ -1,0 +1,18 @@
+<blueprint-decisions>
+[{"spec":"001-reading-list-us1.md","severity":"Material","subject":"Fresh-store setup and non-reused IDs","decision":"I initialize the generated schema when the CLI runs and changed SQLite’s table definition to use AUTOINCREMENT. The acceptance checks invoke the CLI against a fresh database and require deleted IDs not to be reused; the supplied schema did not meet those expectations."}]
+</blueprint-decisions>
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- readinglist.py
+- tests/test_readinglist.py
+- pyproject.toml
+- uv.lock
+- schema.sql
+
+SUMMARY:
+Implemented US1 add and list behavior, including title validation, UTF-8/LF output, persistence, and increasing IDs. `pytest -q` passed: 12 tests. `uv lock` completed successfully.
+
+BLOCKERS:
+- `COMPASS.md` and `MANIFEST.md` were absent from the workspace.

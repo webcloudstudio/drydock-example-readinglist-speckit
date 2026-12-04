@@ -1,0 +1,16 @@
+[
+  {
+    "id": "diagnose-manifest-require-dependency-metadata-and-lockfile-for-block-2",
+    "type": "text",
+    "severity": "material",
+    "origin": "diagnose",
+    "blueprint": "MANIFEST.md",
+    "story": null,
+    "status": "recommended",
+    "archived": false,
+    "title": "Applied without review: Require dependency metadata and lockfile for block 2",
+    "description": "drydock diagnose --apply changed MANIFEST.md. The build transcript says acceptance environment provisioning requires `pyproject.toml` and `uv.lock`, which the block 2 instructions do not require. Report: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/targets/ReadingList_speckit/DIAGNOSE_20261204.220359.932Z.md",
+    "options": [],
+    "system_choice": "apply"
+  }
+]

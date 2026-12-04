@@ -1,0 +1,11 @@
+RESULT: SUCCESS
+
+FILES CHANGED:
+- readinglist.py
+- tests/test_readinglist_us1.py
+
+SUMMARY:
+Added the CLI entry point with title validation, persistent insertion, id output, and the list behavior exercised by the US1 acceptance checks. Added pytest coverage for those behaviors and CLI argument errors. The acceptance-style smoke check passed. `pytest -q` could not run because the parent Drydock pytest configuration uses an unsupported `--maxprocesses` option; `python -m pytest -c /dev/null -q` could not run because pytest is unavailable in the current Python environment.
+
+BLOCKERS:
+- None

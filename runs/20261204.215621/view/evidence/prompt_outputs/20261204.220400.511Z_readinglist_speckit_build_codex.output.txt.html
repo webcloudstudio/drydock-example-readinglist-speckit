@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261204.220400.511Z_readinglist_speckit_build_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261204.220400.511Z_readinglist_speckit_build_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261204.220400.511Z_readinglist_speckit_build_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>&lt;blueprint-decisions&gt;
+[{&quot;spec&quot;:&quot;001-reading-list-us1.md&quot;,&quot;severity&quot;:&quot;Material&quot;,&quot;subject&quot;:&quot;Fresh-store setup and non-reused IDs&quot;,&quot;decision&quot;:&quot;I initialize the generated schema when the CLI runs and changed SQLite’s table definition to use AUTOINCREMENT. The acceptance checks invoke the CLI against a fresh database and require deleted IDs not to be reused; the supplied schema did not meet those expectations.&quot;}]
+&lt;/blueprint-decisions&gt;
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- readinglist.py
+- tests/test_readinglist.py
+- pyproject.toml
+- uv.lock
+- schema.sql
+
+SUMMARY:
+Implemented US1 add and list behavior, including title validation, UTF-8/LF output, persistence, and increasing IDs. `pytest -q` passed: 12 tests. `uv lock` completed successfully.
+
+BLOCKERS:
+- `COMPASS.md` and `MANIFEST.md` were absent from the workspace.</pre></article>
+</main>
+</body>
+</html>

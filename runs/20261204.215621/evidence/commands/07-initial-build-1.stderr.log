@@ -1,0 +1,13 @@
+========================================================================
+A MAJOR ERROR HAS OCCURRED — drydock build ReadingList_speckit --override --repair-attempts 6 has stopped.
+codex/gpt-6-luna is diagnosing. Standing off; this takes up to a minute.
+========================================================================
+CAUSE: The initial acceptance checks couldn’t find `readinglist.py` in the candidate build; the repair then failed earlier because dependency setup requires missing `pyproject.toml` and `uv.lock`.
+DO: Record the project dependencies in `pyproject.toml` and generate `uv.lock`.
+DO: Run `drydock build ReadingList_speckit --step block-2
+========================================================================
+error: build failed for ReadingList_speckit: 1 step(s)
+  Run Failed - Next Steps
+  Target   ReadingList_speckit
+  Failed   001-reading-list-us1 — closed/failed: acceptance environment provisioning failed
+  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace drydock diagnose ReadingList_speckit --no-apply

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/17-score-acceptance.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/17-score-acceptance.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/17-score-acceptance.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+
+Acceptance verification: ReadingList_speckit  (2026-12-04T22:07:34+00:00)
+  PASS 14   FAIL 0   UNVERIFIED 0   PREPASSED 5   (19 AC)
+  Recorded passing commit 3209aed64356 for Refit
+
+  ✓ PASS        240e12f5-d785-546f-b0d4-c9b4ab84d7d8  001-reading-list-us1  speckit/001-reading-list-us1.md
+  ✓ PASS        164b924b-7c84-5e3d-9b03-4ee071366ae4  001-reading-list-us1  speckit/001-reading-list-us1.md
+  ✓ PASS        529b7de0-8c13-5513-9a90-35506c9142cf  001-reading-list-us1  speckit/001-reading-list-us1.md
+  ✓ PASS        36157835-241b-584f-9631-4cefefb74020  001-reading-list-us1  speckit/001-reading-list-us1.md
+  ✓ PASS        d42f3e95-9530-5480-9d8d-2a32f2329dba  001-reading-list-us1  speckit/001-reading-list-us1.md
+  ✓ PASS        be316b72-982a-56f6-adf0-330862ab9741  001-reading-list-us1  speckit/001-reading-list-us1.md
+  ✓ PASS        1f9279a5-a1e7-5579-bf7c-fc8aae4ee296  001-reading-list-us1  speckit/001-reading-list-us1.md
+  ✓ PASS        de3450d6-631b-5b5b-8736-2a44a1a0e8e5  001-reading-list-us1  speckit/001-reading-list-us1.md
+  ✓ PASS        37be2419-8ddc-5d52-bcbb-110e8df20184  001-reading-list-us2  speckit/001-reading-list-us2.md
+  ~ PREPASSED   b5e03659-2eae-5b02-a8f0-8bd2e3cbf3f6  001-reading-list-us2  speckit/001-reading-list-us2.md
+  ✓ PASS        f4e9142a-b3fb-5593-be07-b5a7fc058e83  001-reading-list-us2  speckit/001-reading-list-us2.md
+  ~ PREPASSED   95cec0da-dc6b-5a33-9fcd-abbb4d0892c9  001-reading-list-us2  speckit/001-reading-list-us2.md
+  ✓ PASS        dc3235e1-c10f-552d-bc36-2db9b58c9bc7  001-reading-list-us2  speckit/001-reading-list-us2.md
+  ~ PREPASSED   a7106c79-42f2-59b4-951a-b396f453ac7c  001-reading-list-us2  speckit/001-reading-list-us2.md
+  ~ PREPASSED   aba2d4c7-6068-5cdb-8704-f11246e24c96  001-reading-list-us2  speckit/001-reading-list-us2.md
+  ~ PREPASSED   3988e3a7-9f65-5a53-b148-21e09efe83f3  001-reading-list-us2  speckit/001-reading-list-us2.md
+  ✓ PASS        d1faa661-47eb-5573-9763-bdc8abc94d1a  database              DATABASE.md
+  ✓ PASS        af8253d9-9c50-5f90-b906-65250d86f62e  database              DATABASE.md
+  ✓ PASS        231a1ffd-f6df-53e7-8098-d115eb0548a7  database              DATABASE.md
+
+  ~ PREPASSED   b5e03659-2eae-5b02-a8f0-8bd2e3cbf3f6
+        intent: &lt;Intent: Verify scenario `001-reading-list-us2-s2`: listing an empty store writes no output and exits successfully.&gt;
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   95cec0da-dc6b-5a33-9fcd-abbb4d0892c9
+        intent: &lt;Intent: Verify FR-003: a `read` ID that is not a base-10 integer exits 2 with empty standard output.&gt;
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   a7106c79-42f2-59b4-951a-b396f453ac7c
+        intent: &lt;Intent: Verify FR-004 and FR-005: listing orders entries by ascending ID and preserves UTF-8 title bytes with LF line endings.&gt;
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   aba2d4c7-6068-5cdb-8704-f11246e24c96
+        intent: &lt;Intent: Verify FR-006: an unknown subcommand and a wrong number of arguments exit 2 with empty standard output.&gt;
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  ~ PREPASSED   3988e3a7-9f65-5a53-b148-21e09efe83f3
+        intent: &lt;Intent: Verify FR-001: titles containing a tab or newline exit 3 with empty standard output and are not stored.&gt;
+        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+
+  Run `drydock score ac ReadingList_speckit --full` for untruncated output per failure.
+
+
+  Proof coverage: 14 of 19 criteria are proof — green here, and observed red before the work that turned them green.
+    5 are not. Each names a story whose acceptance did not test it.
+
+    PREPASSED  b5e03659-2eae-5b02-a8f0-8bd2e3cbf3f6  001-reading-list-us2  speckit/001-reading-list-us2.md
+               green before its block built
+    PREPASSED  95cec0da-dc6b-5a33-9fcd-abbb4d0892c9  001-reading-list-us2  speckit/001-reading-list-us2.md
+               green before its block built
+    PREPASSED  a7106c79-42f2-59b4-951a-b396f453ac7c  001-reading-list-us2  speckit/001-reading-list-us2.md
+               green before its block built
+    PREPASSED  aba2d4c7-6068-5cdb-8704-f11246e24c96  001-reading-list-us2  speckit/001-reading-list-us2.md
+               green before its block built
+    PREPASSED  3988e3a7-9f65-5a53-b148-21e09efe83f3  001-reading-list-us2  speckit/001-reading-list-us2.md
+               green before its block built
+
+Soundings: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/targets/ReadingList_speckit/SOUNDINGS.md
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

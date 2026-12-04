@@ -1,2 +1,0 @@
-error: Spec Kit data models could not be normalized into DATABASE.md:
-  DATABASE.md declares no CHECK constraints, but a Notes cell states one for `status`, `title`; a column declares only its type, NOT NULL, PK, UNIQUE, REFERENCES and DEFAULT. Remove the CHECK text and any criterion asserting the store rejects a value; the calling story enforces value rules

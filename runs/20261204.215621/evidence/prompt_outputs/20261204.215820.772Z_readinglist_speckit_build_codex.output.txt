@@ -1,0 +1,13 @@
+RESULT: FAILED
+
+FILES CHANGED:
+- None
+
+SUMMARY:
+Could not implement US1 because the required `COMPASS.md` write-authorization guardrail is missing. The build instructions make it the sole authority for paths this block may modify.
+
+BLOCKERS:
+- `COMPASS.md` was not present in the build directory or run directory. The available `MANIFEST.md` identifies this block but does not provide the required path authorization.
+
+FAILURE_SUMMARY: Required write-authorization file is missing
+FAILURE_DETAIL: No project files were modified because the build contract requires following `COMPASS.md` to determine authorized paths. Restore or provide that file, then rerun this block.

@@ -1,0 +1,8 @@
+
+
+--- stderr ---
+Traceback (most recent call last):
+  File "529b7de0-8c13-5513-9a90-35506c9142cf.py", line 22, in <module>
+    count = db.execute("SELECT COUNT(*) FROM entries").fetchone()[0]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such table: entries

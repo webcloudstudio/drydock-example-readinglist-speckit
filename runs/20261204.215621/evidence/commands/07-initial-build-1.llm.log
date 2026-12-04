@@ -1,0 +1,19 @@
+--- llm 1/4 · build · codex gpt-6-luna · 20261204.215820.772Z-f4062450 ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=21.6s   cached=80,512 (78% hit)   uncached=22,315   out=741   tps=34.3
+  tokens: cached=80,512 (78% hit) · uncached=22,315 · out=741
+
+--- llm 2/4 · build · codex gpt-6-luna · 20261204.215905.383Z-1560f166 ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=1m 21.4s   cached=327,552 (91% hit)   uncached=33,817   out=3,565   tps=43.8
+  tokens: cached=327,552 (91% hit) · uncached=33,817 · out=3,565
+
+--- llm 3/4 · build · codex gpt-6-luna · 20261204.220052.910Z-0136671b ---
+  Completed CODEX/gpt-6-luna (build)  rc=0
+    elapsed=2m 41.2s   cached=760,064 (94% hit)   uncached=45,786   out=7,155   tps=44.4
+  tokens: cached=760,064 (94% hit) · uncached=45,786 · out=7,155
+
+--- llm 4/4 · diagnose · codex gpt-6-luna · 20261204.220334.321Z-cd0accb0 ---
+2026-12-04 17:03:34 EST  Calling CODEX/gpt-6-luna (diagnose)...
+  Completed CODEX/gpt-6-luna (diagnose)  rc=0
+    elapsed=5.4s   cached=11,520 (61% hit)   uncached=7,314   out=82   tps=15.2

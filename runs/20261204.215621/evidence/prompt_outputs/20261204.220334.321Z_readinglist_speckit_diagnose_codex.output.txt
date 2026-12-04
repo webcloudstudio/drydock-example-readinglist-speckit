@@ -1,0 +1,3 @@
+CAUSE: The initial acceptance checks couldn’t find `readinglist.py` in the candidate build; the repair then failed earlier because dependency setup requires missing `pyproject.toml` and `uv.lock`.
+DO: Record the project dependencies in `pyproject.toml` and generate `uv.lock`.
+DO: Run `drydock build ReadingList_speckit --step block-2`

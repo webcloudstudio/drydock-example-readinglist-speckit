@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/ReadingList_speckit/readinglist.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/ReadingList_speckit/readinglist.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/ReadingList_speckit/readinglist.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Command line interface for a durable reading list.&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import os
+import re
+import sys
+from collections.abc import Sequence
+
+from persistence import initialize_database
+
+
+def _usage() -&gt; str:
+    return &quot;usage: readinglist.py add TITLE | read ID | list&quot;
+
+
+def main(argv: Sequence[str] | None = None) -&gt; int:
+    args = list(sys.argv[1:] if argv is None else argv)
+    if not args:
+        print(_usage(), file=sys.stderr)
+        return 2
+    command, *values = args
+    if command == &quot;add&quot; and len(values) == 1:
+        dsn = os.environ.get(&quot;DATABASE_URL&quot;) or os.environ.get(&quot;DATABASE_PATH&quot;) or &quot;data/app.db&quot;
+        db = initialize_database(dsn)
+        title = values[0].strip()
+        if not title or &quot;\t&quot; in title or &quot;\n&quot; in title or &quot;\r&quot; in title:
+            db.close()
+            print(&quot;title must be non-empty and contain no tabs or newlines&quot;, file=sys.stderr)
+            return 3
+        try:
+            entry = db.entries.create(title=title)
+        finally:
+            db.close()
+        sys.stdout.buffer.write(f&quot;{entry.id}\n&quot;.encode(&quot;ascii&quot;))
+        return 0
+    if command == &quot;list&quot; and not values:
+        dsn = os.environ.get(&quot;DATABASE_URL&quot;) or os.environ.get(&quot;DATABASE_PATH&quot;) or &quot;data/app.db&quot;
+        db = initialize_database(dsn)
+        try:
+            entries = db.entries.list()
+        finally:
+            db.close()
+        output = &quot;&quot;.join(f&quot;{row.id}\t{row.status}\t{row.title}\n&quot; for row in entries)
+        sys.stdout.buffer.write(output.encode(&quot;utf-8&quot;))
+        return 0
+    if command == &quot;read&quot; and len(values) == 1:
+        identifier = values[0]
+        if re.fullmatch(r&quot;[0-9]+&quot;, identifier) is None:
+            print(&quot;ID must be a base-10 integer&quot;, file=sys.stderr)
+            return 2
+        dsn = os.environ.get(&quot;DATABASE_URL&quot;) or os.environ.get(&quot;DATABASE_PATH&quot;) or &quot;data/app.db&quot;
+        db = initialize_database(dsn)
+        try:
+            entry = db.entries.update(id=int(identifier), status=&quot;read&quot;)
+        finally:
+            db.close()
+        if entry is None:
+            print(f&quot;entry {identifier} does not exist&quot;, file=sys.stderr)
+            return 4
+        return 0
+    print(_usage(), file=sys.stderr)
+    return 2
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())
+</pre></article>
+</main>
+</body>
+</html>

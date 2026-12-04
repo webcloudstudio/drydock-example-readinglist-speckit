@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/ReadingList_speckit/evidence/block-3.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/ReadingList_speckit/evidence/block-3.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/ReadingList_speckit/evidence/block-3.md">Raw file</a></div></header>
+<article class="doc"><h1>Evidence: Block 3 · Service (block-3)</h1>
+<ul><li>block type: block</li><li>date: 2026-12-04</li><li>resulting state: closed/verified</li><li>story points (combined assembled cost): 4396</li><li>execution id: 20261204.220612.114Z-a908c7df</li></ul>
+<h2>Stories built</h2>
+<ul><li>001-reading-list US2: Mark entries read and list them (001-reading-list-us2) [story]</li></ul>
+<h2>Missing context</h2>
+<ul><li>compass: COMPASS.md</li></ul>
+<h2>Stacked context</h2>
+<ul><li>stack: python_compact.md (SP 972)</li><li>implements: speckit/001-reading-list-us2.md (SP 2024)</li><li>context: specs/001-reading-list/spec.md (SP 793)</li><li>context: specs/001-reading-list/plan.md (SP 196)</li><li>context: specs/001-reading-list/data-model.md (SP 174)</li><li>context: .specify/memory/constitution.md (SP 168)</li></ul>
+<h2>Build directory changes</h2>
+<ul><li>data/app.db-shm</li><li>data/app.db-wal</li><li>readinglist.py</li><li>tests/test_readinglist.py</li></ul>
+<h2>Pre-build acceptance observation</h2>
+<ul><li>RED: 37be2419-8ddc-5d52-bcbb-110e8df20184 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify scenario <code>001-reading-list-us2-s1</code>: entries added in earlier invocations persist, <code>read 2</code> marks Emma read, and a later process lists both entries exactly.&gt; return code: 1 stderr: --- drydock: values at failure --- marked = CompletedProcess(args=[&#x27;/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python&#x27;, &#x27;/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b527144… (+134 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;37be2419-8ddc-5d52-bcbb-110e8df20184.py&quot;, line 21, in &lt;module&gt; assert marked.returncode == 0 ^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): b5e03659-2eae-5b02-a8f0-8bd2e3cbf3f6 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify scenario <code>001-reading-list-us2-s2</code>: listing an empty store writes no output and exits successfully.&gt; return code: 0</p>
+<ul><li>RED: f4e9142a-b3fb-5593-be07-b5a7fc058e83 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify scenario <code>001-reading-list-us2-s3</code> and FR-003: reading an ID with no entry exits 4 and writes no standard output.&gt; return code: 1 stderr: --- drydock: values at failure --- result = CompletedProcess(args=[&#x27;/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python&#x27;, &#x27;/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b527144… (+134 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;f4e9142a-b3fb-5593-be07-b5a7fc058e83.py&quot;, line 15, in &lt;module&gt; assert result.returncode == 4 ^^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): 95cec0da-dc6b-5a33-9fcd-abbb4d0892c9 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-003: a <code>read</code> ID that is not a base-10 integer exits 2 with empty standard output.&gt; return code: 0</p>
+<ul><li>RED: dc3235e1-c10f-552d-bc36-2db9b58c9bc7 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-003: marking an already-read entry read again succeeds and writes nothing.&gt; return code: 1 stderr: --- drydock: values at failure --- first = CompletedProcess(args=[&#x27;/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python&#x27;, &#x27;/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b527144… (+134 chars) --- drydock: end values --- Traceback (most recent call last): File &quot;dc3235e1-c10f-552d-bc36-2db9b58c9bc7.py&quot;, line 20, in &lt;module&gt; assert first.returncode == 0 ^^^^^^^^^^^^^^^^^^^^^ AssertionError</p>
+<ul><li>GREEN (prepassed): a7106c79-42f2-59b4-951a-b396f453ac7c (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-004 and FR-005: listing orders entries by ascending ID and preserves UTF-8 title bytes with LF line endings.&gt; return code: 0</p>
+<ul><li>GREEN (prepassed): aba2d4c7-6068-5cdb-8704-f11246e24c96 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-006: an unknown subcommand and a wrong number of arguments exit 2 with empty standard output.&gt; return code: 0</p>
+<ul><li>GREEN (prepassed): 3988e3a7-9f65-5a53-b148-21e09efe83f3 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-001: titles containing a tab or newline exit 3 with empty standard output and are not stored.&gt; return code: 0</p>
+<h2>Post-build programmatic acceptance</h2>
+<ul><li>PASS: 37be2419-8ddc-5d52-bcbb-110e8df20184 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify scenario <code>001-reading-list-us2-s1</code>: entries added in earlier invocations persist, <code>read 2</code> marks Emma read, and a later process lists both entries exactly.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: b5e03659-2eae-5b02-a8f0-8bd2e3cbf3f6 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify scenario <code>001-reading-list-us2-s2</code>: listing an empty store writes no output and exits successfully.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: f4e9142a-b3fb-5593-be07-b5a7fc058e83 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify scenario <code>001-reading-list-us2-s3</code> and FR-003: reading an ID with no entry exits 4 and writes no standard output.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 95cec0da-dc6b-5a33-9fcd-abbb4d0892c9 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-003: a <code>read</code> ID that is not a base-10 integer exits 2 with empty standard output.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: dc3235e1-c10f-552d-bc36-2db9b58c9bc7 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-003: marking an already-read entry read again succeeds and writes nothing.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: a7106c79-42f2-59b4-951a-b396f453ac7c (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-004 and FR-005: listing orders entries by ascending ID and preserves UTF-8 title bytes with LF line endings.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: aba2d4c7-6068-5cdb-8704-f11246e24c96 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-006: an unknown subcommand and a wrong number of arguments exit 2 with empty standard output.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<ul><li>PASS: 3988e3a7-9f65-5a53-b148-21e09efe83f3 (speckit/001-reading-list-us2.md)</li></ul>
+<p>intent: &lt;Intent: Verify FR-001: titles containing a tab or newline exit 3 with empty standard output and are not stored.&gt; target interpreter: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/2e391d4f-037f-4e7c-8470-b1b5271441fc/application/.venv/bin/python provisioning: not required return code: 0</p>
+<h2>Build summary</h2>
+<p>RESULT: SUCCESS</p>
+<p>FILES CHANGED:</p>
+<ul><li>readinglist.py</li><li>tests/test_readinglist.py</li></ul>
+<p>SUMMARY: Implemented <code>read ID</code> with base-10 ID validation, persistent status updates, success for repeated reads, and exit code 4 for missing entries. Added tests for read behavior and corrected an outdated test that treated <code>read 1</code> as an invalid command. <code>pytest -q</code> passed: 20 tests.</p>
+<p>BLOCKERS:</p>
+<ul><li>The referenced COMPASS.md was missing; the target MANIFEST identified the US2 implementation scope.</li></ul></article>
+</main>
+</body>
+</html>

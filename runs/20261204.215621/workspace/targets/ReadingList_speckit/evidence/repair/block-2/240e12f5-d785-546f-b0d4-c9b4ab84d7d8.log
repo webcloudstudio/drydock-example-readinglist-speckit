@@ -1,0 +1,11 @@
+
+
+--- stderr ---
+--- drydock: values at failure ---
+  result = CompletedProcess(args=['/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3', '/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/build/.drydock-candidates/f3f4e870-b26c-471b-a91d-36a1955087b1/e425711b-f8c3-4bb0-bcaf-2d3203c45e4a/application/readinglist.py', 'add', 'Dune'], returncode=1, stdout=b'', stderr=b'Traceback (most recent call last):\n  File "/home/barlo/proje… (+2188 chars)
+--- drydock: end values ---
+Traceback (most recent call last):
+  File "240e12f5-d785-546f-b0d4-c9b4ab84d7d8.py", line 18, in <module>
+    assert result.stdout == b"1\n"
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

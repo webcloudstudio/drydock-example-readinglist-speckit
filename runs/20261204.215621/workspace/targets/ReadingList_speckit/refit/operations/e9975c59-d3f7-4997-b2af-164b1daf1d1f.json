@@ -1,0 +1,221 @@
+{
+  "events": [
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "application_commit": "3bed3f1d2e142f412ae3d830eb4d7a3c56756f91",
+        "blueprint_id": "3b4ffb9b-340a-4242-a333-7eb7fb7ffa80",
+        "build_id": "f3f4e870-b26c-471b-a91d-36a1955087b1",
+        "build_operation_id": "2e391d4f-037f-4e7c-8470-b1b5271441fc",
+        "criterion_id": "37be2419-8ddc-5d52-bcbb-110e8df20184",
+        "environment_sha256": "d87d539a6cefe4e6225e9581e4d041763da1bc0242e95b416aeeedb1ea09ce45",
+        "event": "criterion",
+        "event_id": "35128603-72b4-4cdc-a02b-04d4cf072aca",
+        "execution_environment_sha256": "2f829aea6a43b4135ea00db8e8650df76dd7549417c4d4a451d61ea576a00b87",
+        "is_existing_behavior": false,
+        "kind": "existing_behavior",
+        "measurement_runs": [
+          "3783b085-b1f7-46c9-8a7b-cbd9fdbc3510"
+        ],
+        "operation_id": "e9975c59-d3f7-4997-b2af-164b1daf1d1f",
+        "outcome": "FAIL",
+        "recorded_at": "2026-12-04T22:06:11.809+00:00",
+        "revision_sha256": "32013beb7846d873212e9b64c83636874369d6439e08eab32ab082d7e883c73f",
+        "run_id": "834497b88bc14447ba38a67e360c5098",
+        "schema_version": 1,
+        "specification_revision": 1
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "application_commit": "3bed3f1d2e142f412ae3d830eb4d7a3c56756f91",
+        "blueprint_id": "3b4ffb9b-340a-4242-a333-7eb7fb7ffa80",
+        "build_id": "f3f4e870-b26c-471b-a91d-36a1955087b1",
+        "build_operation_id": "2e391d4f-037f-4e7c-8470-b1b5271441fc",
+        "criterion_id": "b5e03659-2eae-5b02-a8f0-8bd2e3cbf3f6",
+        "environment_sha256": "d87d539a6cefe4e6225e9581e4d041763da1bc0242e95b416aeeedb1ea09ce45",
+        "event": "criterion",
+        "event_id": "4475b213-e0a3-4888-897b-d0aef102104f",
+        "execution_environment_sha256": "2f829aea6a43b4135ea00db8e8650df76dd7549417c4d4a451d61ea576a00b87",
+        "is_existing_behavior": true,
+        "kind": "existing_behavior",
+        "measurement_runs": [
+          "b4a8fd37-261c-4461-add5-6cbd4d99a9a8"
+        ],
+        "operation_id": "e9975c59-d3f7-4997-b2af-164b1daf1d1f",
+        "outcome": "PASS",
+        "recorded_at": "2026-12-04T22:06:11.831+00:00",
+        "revision_sha256": "cd602e8be76a0fc238e89dbf541f22955b56e185be8cc3de01ed4c823dfc2dd3",
+        "run_id": "834497b88bc14447ba38a67e360c5098",
+        "schema_version": 1,
+        "specification_revision": 1
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "application_commit": "3bed3f1d2e142f412ae3d830eb4d7a3c56756f91",
+        "blueprint_id": "3b4ffb9b-340a-4242-a333-7eb7fb7ffa80",
+        "build_id": "f3f4e870-b26c-471b-a91d-36a1955087b1",
+        "build_operation_id": "2e391d4f-037f-4e7c-8470-b1b5271441fc",
+        "criterion_id": "f4e9142a-b3fb-5593-be07-b5a7fc058e83",
+        "environment_sha256": "d87d539a6cefe4e6225e9581e4d041763da1bc0242e95b416aeeedb1ea09ce45",
+        "event": "criterion",
+        "event_id": "c8f1c5f9-f10b-4496-9702-91387bfd7114",
+        "execution_environment_sha256": "2f829aea6a43b4135ea00db8e8650df76dd7549417c4d4a451d61ea576a00b87",
+        "is_existing_behavior": false,
+        "kind": "existing_behavior",
+        "measurement_runs": [
+          "b25147ed-d696-47e7-aebb-2ecae6f64f9e"
+        ],
+        "operation_id": "e9975c59-d3f7-4997-b2af-164b1daf1d1f",
+        "outcome": "FAIL",
+        "recorded_at": "2026-12-04T22:06:11.843+00:00",
+        "revision_sha256": "d35a33f5a5ccf8956bb23e956d48abc6b0ba69c258c19c0018d8fa2da008104b",
+        "run_id": "834497b88bc14447ba38a67e360c5098",
+        "schema_version": 1,
+        "specification_revision": 1
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "application_commit": "3bed3f1d2e142f412ae3d830eb4d7a3c56756f91",
+        "blueprint_id": "3b4ffb9b-340a-4242-a333-7eb7fb7ffa80",
+        "build_id": "f3f4e870-b26c-471b-a91d-36a1955087b1",
+        "build_operation_id": "2e391d4f-037f-4e7c-8470-b1b5271441fc",
+        "criterion_id": "95cec0da-dc6b-5a33-9fcd-abbb4d0892c9",
+        "environment_sha256": "d87d539a6cefe4e6225e9581e4d041763da1bc0242e95b416aeeedb1ea09ce45",
+        "event": "criterion",
+        "event_id": "3e3e287e-a8c8-4c17-8cc0-227f4ee333f6",
+        "execution_environment_sha256": "2f829aea6a43b4135ea00db8e8650df76dd7549417c4d4a451d61ea576a00b87",
+        "is_existing_behavior": true,
+        "kind": "existing_behavior",
+        "measurement_runs": [
+          "fb314299-747e-45ec-a319-0c00153a2215"
+        ],
+        "operation_id": "e9975c59-d3f7-4997-b2af-164b1daf1d1f",
+        "outcome": "PASS",
+        "recorded_at": "2026-12-04T22:06:11.853+00:00",
+        "revision_sha256": "fd7b90632f788a6195d2e346747bc7cd67a2de63e9942b81616c976e8151890b",
+        "run_id": "834497b88bc14447ba38a67e360c5098",
+        "schema_version": 1,
+        "specification_revision": 1
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "application_commit": "3bed3f1d2e142f412ae3d830eb4d7a3c56756f91",
+        "blueprint_id": "3b4ffb9b-340a-4242-a333-7eb7fb7ffa80",
+        "build_id": "f3f4e870-b26c-471b-a91d-36a1955087b1",
+        "build_operation_id": "2e391d4f-037f-4e7c-8470-b1b5271441fc",
+        "criterion_id": "dc3235e1-c10f-552d-bc36-2db9b58c9bc7",
+        "environment_sha256": "d87d539a6cefe4e6225e9581e4d041763da1bc0242e95b416aeeedb1ea09ce45",
+        "event": "criterion",
+        "event_id": "94cee5bd-3223-40f8-8fb8-9181f861e6da",
+        "execution_environment_sha256": "2f829aea6a43b4135ea00db8e8650df76dd7549417c4d4a451d61ea576a00b87",
+        "is_existing_behavior": false,
+        "kind": "existing_behavior",
+        "measurement_runs": [
+          "6755c03b-d9f2-4527-a419-0418be13ca2b"
+        ],
+        "operation_id": "e9975c59-d3f7-4997-b2af-164b1daf1d1f",
+        "outcome": "FAIL",
+        "recorded_at": "2026-12-04T22:06:11.865+00:00",
+        "revision_sha256": "d77c9f5622c3bb674ec91c6fc4aafba5521e174d6a937f04d4508a475380def5",
+        "run_id": "834497b88bc14447ba38a67e360c5098",
+        "schema_version": 1,
+        "specification_revision": 1
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "application_commit": "3bed3f1d2e142f412ae3d830eb4d7a3c56756f91",
+        "blueprint_id": "3b4ffb9b-340a-4242-a333-7eb7fb7ffa80",
+        "build_id": "f3f4e870-b26c-471b-a91d-36a1955087b1",
+        "build_operation_id": "2e391d4f-037f-4e7c-8470-b1b5271441fc",
+        "criterion_id": "a7106c79-42f2-59b4-951a-b396f453ac7c",
+        "environment_sha256": "d87d539a6cefe4e6225e9581e4d041763da1bc0242e95b416aeeedb1ea09ce45",
+        "event": "criterion",
+        "event_id": "94198c1d-5f71-4e39-9f4b-1fb7819bbfb0",
+        "execution_environment_sha256": "2f829aea6a43b4135ea00db8e8650df76dd7549417c4d4a451d61ea576a00b87",
+        "is_existing_behavior": true,
+        "kind": "existing_behavior",
+        "measurement_runs": [
+          "2ee55277-fbf2-4205-90f1-ce732ea020bb"
+        ],
+        "operation_id": "e9975c59-d3f7-4997-b2af-164b1daf1d1f",
+        "outcome": "PASS",
+        "recorded_at": "2026-12-04T22:06:11.880+00:00",
+        "revision_sha256": "209d74b2258578be2a6c09c2a2f8f7248b877686c5538948814d61e1d458a878",
+        "run_id": "834497b88bc14447ba38a67e360c5098",
+        "schema_version": 1,
+        "specification_revision": 1
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "application_commit": "3bed3f1d2e142f412ae3d830eb4d7a3c56756f91",
+        "blueprint_id": "3b4ffb9b-340a-4242-a333-7eb7fb7ffa80",
+        "build_id": "f3f4e870-b26c-471b-a91d-36a1955087b1",
+        "build_operation_id": "2e391d4f-037f-4e7c-8470-b1b5271441fc",
+        "criterion_id": "aba2d4c7-6068-5cdb-8704-f11246e24c96",
+        "environment_sha256": "d87d539a6cefe4e6225e9581e4d041763da1bc0242e95b416aeeedb1ea09ce45",
+        "event": "criterion",
+        "event_id": "bd1197f1-dd6c-4b2b-bc24-47b13f7c4fdb",
+        "execution_environment_sha256": "2f829aea6a43b4135ea00db8e8650df76dd7549417c4d4a451d61ea576a00b87",
+        "is_existing_behavior": true,
+        "kind": "existing_behavior",
+        "measurement_runs": [
+          "63d2058b-1396-451b-836a-465b1202e162"
+        ],
+        "operation_id": "e9975c59-d3f7-4997-b2af-164b1daf1d1f",
+        "outcome": "PASS",
+        "recorded_at": "2026-12-04T22:06:11.891+00:00",
+        "revision_sha256": "f6496a9a6aff8e4a665c10438842961f7721e83aba5a38f682a2d261ffc0ec61",
+        "run_id": "834497b88bc14447ba38a67e360c5098",
+        "schema_version": 1,
+        "specification_revision": 1
+      }
+    },
+    {
+      "file": "criteria.jsonl",
+      "record": {
+        "application_commit": "3bed3f1d2e142f412ae3d830eb4d7a3c56756f91",
+        "blueprint_id": "3b4ffb9b-340a-4242-a333-7eb7fb7ffa80",
+        "build_id": "f3f4e870-b26c-471b-a91d-36a1955087b1",
+        "build_operation_id": "2e391d4f-037f-4e7c-8470-b1b5271441fc",
+        "criterion_id": "3988e3a7-9f65-5a53-b148-21e09efe83f3",
+        "environment_sha256": "d87d539a6cefe4e6225e9581e4d041763da1bc0242e95b416aeeedb1ea09ce45",
+        "event": "criterion",
+        "event_id": "ac16bff6-a3fe-402e-be8e-ff466af24187",
+        "execution_environment_sha256": "2f829aea6a43b4135ea00db8e8650df76dd7549417c4d4a451d61ea576a00b87",
+        "is_existing_behavior": true,
+        "kind": "existing_behavior",
+        "measurement_runs": [
+          "315ac3a4-8287-4555-94e3-168cc2a683e3"
+        ],
+        "operation_id": "e9975c59-d3f7-4997-b2af-164b1daf1d1f",
+        "outcome": "PASS",
+        "recorded_at": "2026-12-04T22:06:11.902+00:00",
+        "revision_sha256": "8b0f009818a1fd6eaf2602f0fe1075c818d670eeafd61e4161c46b81cdd18870",
+        "run_id": "834497b88bc14447ba38a67e360c5098",
+        "schema_version": 1,
+        "specification_revision": 1
+      }
+    }
+  ],
+  "expected_head": "9243c21402a0497f71865aff48c365ef4b5ca8cd",
+  "kind": "build-criteria",
+  "message": "Record independent build criterion evidence",
+  "operation_id": "e9975c59-d3f7-4997-b2af-164b1daf1d1f",
+  "payload": {},
+  "phase": "complete",
+  "schema_version": 1,
+  "source_commit": "9243c21402a0497f71865aff48c365ef4b5ca8cd",
+  "writes": {}
+}

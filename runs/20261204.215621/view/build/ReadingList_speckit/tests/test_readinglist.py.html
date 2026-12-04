@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/ReadingList_speckit/tests/test_readinglist.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/ReadingList_speckit/tests/test_readinglist.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/ReadingList_speckit/tests/test_readinglist.py">Raw file</a></div></header>
+<article class="doc"><pre>import os
+import sqlite3
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+
+ENTRY = Path(__file__).resolve().parents[1] / &quot;readinglist.py&quot;
+
+
+def run_cli(database: Path, *args: str) -&gt; subprocess.CompletedProcess[bytes]:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = str(database)
+    env.pop(&quot;DATABASE_URL&quot;, None)
+    return subprocess.run(
+        [sys.executable, str(ENTRY), *args], capture_output=True, env=env, cwd=database.parent
+    )
+
+
+def test_add_returns_id_and_strips_title(tmp_path: Path) -&gt; None:
+    store = tmp_path / &quot;reading.db&quot;
+    assert run_cli(store, &quot;add&quot;, &quot;Dune&quot;).stdout == b&quot;1\n&quot;
+    second = run_cli(store, &quot;add&quot;, &quot;  Emma  &quot;)
+    assert (second.returncode, second.stdout, second.stderr) == (0, b&quot;2\n&quot;, b&quot;&quot;)
+    with sqlite3.connect(store) as db:
+        assert db.execute(&quot;SELECT title, status FROM entries ORDER BY id&quot;).fetchall() == [
+            (&quot;Dune&quot;, &quot;unread&quot;), (&quot;Emma&quot;, &quot;unread&quot;)
+        ]
+
+
+@pytest.mark.parametrize(&quot;title&quot;, [&quot;   &quot;, &quot;A\tB&quot;, &quot;A\nB&quot;, &quot;A\rB&quot;])
+def test_add_rejects_invalid_title_without_insert(tmp_path: Path, title: str) -&gt; None:
+    store = tmp_path / &quot;reading.db&quot;
+    result = run_cli(store, &quot;add&quot;, title)
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    with sqlite3.connect(store) as db:
+        assert db.execute(&quot;SELECT COUNT(*) FROM entries&quot;).fetchone() == (0,)
+
+
+def test_add_keeps_ids_after_deletion_and_list_is_utf8_lf(tmp_path: Path) -&gt; None:
+    store = tmp_path / &quot;reading.db&quot;
+    assert run_cli(store, &quot;add&quot;, &quot;first&quot;).stdout == b&quot;1\n&quot;
+    assert run_cli(store, &quot;add&quot;, &quot;second&quot;).stdout == b&quot;2\n&quot;
+    with sqlite3.connect(store) as db:
+        db.execute(&quot;DELETE FROM entries WHERE id = 2&quot;)
+    title = &quot;Café — 東京&quot;
+    assert run_cli(store, &quot;add&quot;, title).stdout == b&quot;3\n&quot;
+    listed = run_cli(store, &quot;list&quot;)
+    assert (listed.returncode, listed.stdout) == (
+        0, f&quot;1\tunread\tfirst\n3\tunread\t{title}\n&quot;.encode(&quot;utf-8&quot;)
+    )
+    assert b&quot;\r\n&quot; not in listed.stdout
+
+
+@pytest.mark.parametrize(
+    &quot;args&quot;, [(), (&quot;unknown&quot;,), (&quot;add&quot;,), (&quot;add&quot;, &quot;a&quot;, &quot;b&quot;), (&quot;read&quot;,), (&quot;read&quot;, &quot;1&quot;, &quot;extra&quot;)]
+)
+def test_invalid_command_or_arity_exits_two(tmp_path: Path, args: tuple[str, ...]) -&gt; None:
+    result = run_cli(tmp_path / &quot;reading.db&quot;, *args)
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+    assert result.stderr
+
+
+def test_list_empty_store_is_empty_output(tmp_path: Path) -&gt; None:
+    result = run_cli(tmp_path / &quot;reading.db&quot;, &quot;list&quot;)
+    assert (result.returncode, result.stdout) == (0, b&quot;&quot;)
+
+
+def test_read_marks_existing_entry_and_persists_for_list(tmp_path: Path) -&gt; None:
+    store = tmp_path / &quot;reading.db&quot;
+    assert run_cli(store, &quot;add&quot;, &quot;Dune&quot;).returncode == 0
+    assert run_cli(store, &quot;add&quot;, &quot;Emma&quot;).returncode == 0
+    marked = run_cli(store, &quot;read&quot;, &quot;2&quot;)
+    assert (marked.returncode, marked.stdout, marked.stderr) == (0, b&quot;&quot;, b&quot;&quot;)
+    listed = run_cli(store, &quot;list&quot;)
+    assert (listed.returncode, listed.stdout) == (
+        0, b&quot;1\tunread\tDune\n2\tread\tEmma\n&quot;
+    )
+
+
+def test_read_missing_entry_returns_four_without_output(tmp_path: Path) -&gt; None:
+    result = run_cli(tmp_path / &quot;reading.db&quot;, &quot;read&quot;, &quot;9&quot;)
+    assert result.returncode == 4
+    assert result.stdout == b&quot;&quot;
+
+
+@pytest.mark.parametrize(&quot;identifier&quot;, [&quot;1x&quot;, &quot;1_0&quot;, &quot;+1&quot;, &quot; 1&quot;])
+def test_read_invalid_id_returns_two_without_output(tmp_path: Path, identifier: str) -&gt; None:
+    result = run_cli(tmp_path / &quot;reading.db&quot;, &quot;read&quot;, identifier)
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+
+
+def test_read_already_read_entry_is_idempotent(tmp_path: Path) -&gt; None:
+    store = tmp_path / &quot;reading.db&quot;
+    assert run_cli(store, &quot;add&quot;, &quot;Emma&quot;).returncode == 0
+    assert run_cli(store, &quot;read&quot;, &quot;1&quot;).returncode == 0
+    repeated = run_cli(store, &quot;read&quot;, &quot;1&quot;)
+    assert (repeated.returncode, repeated.stdout) == (0, b&quot;&quot;)
+    assert run_cli(store, &quot;list&quot;).stdout == b&quot;1\tread\tEmma\n&quot;
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/07-initial-build-1.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/07-initial-build-1.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/07-initial-build-1.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Build: ReadingList_speckit
+scope: entire project
+frontier: database
+git: baseline application 70aa63a8eb08
+git: baseline ReadingList_speckit aeed0eacb2f8
+
+  DONE  story=database  state=closed/implemented  elapsed=0.7s
+git: block-1 | python.md, DATABASE.md | step_completed | app=unchanged target=11f384c09de5
+
+BLOCK block-2  name=&quot;Block 2 · Service&quot;  calls_max=7
+  story=001-reading-list-us1  &quot;001-reading-list US1: Add titles to the reading list&quot;
+
+  [call 1/7]  kind=initial  llm=codex/gpt-6-luna
+git: block-2 | speckit/001-reading-list-us1.md | call=1 | app=unchanged target=0d80800a9a52
+    result=ok  rc=0  execution=20261204.215820.772Z-f4062450
+    status  0/8 checks passed
+      story=001-reading-list-us1  0/8 checks passed
+        check=240e12f5-d785-546f-b0d4-c9b4ab84d7d8  FAIL
+        check=164b924b-7c84-5e3d-9b03-4ee071366ae4  FAIL
+        check=529b7de0-8c13-5513-9a90-35506c9142cf  FAIL
+        check=36157835-241b-584f-9631-4cefefb74020  FAIL
+        check=d42f3e95-9530-5480-9d8d-2a32f2329dba  FAIL
+        check=be316b72-982a-56f6-adf0-330862ab9741  FAIL
+        check=1f9279a5-a1e7-5579-bf7c-fc8aae4ee296  FAIL
+        check=de3450d6-631b-5b5b-8736-2a44a1a0e8e5  FAIL
+git: block-2 | speckit/001-reading-list-us1.md | call=1 | app=unchanged target=cab8dd1e8f77
+
+  [call 2/7]  kind=repair(1/6)  llm=codex/gpt-6-luna
+git: block-2 | speckit/001-reading-list-us1.md | call=2 | app=ee2e4811e774 target=c06a96ae396b
+    result=ok  rc=0  execution=20261204.215905.383Z-1560f166
+    status  0/8 checks passed
+      story=001-reading-list-us1  0/8 checks passed
+        check=240e12f5-d785-546f-b0d4-c9b4ab84d7d8  FAIL
+        check=164b924b-7c84-5e3d-9b03-4ee071366ae4  FAIL
+        check=529b7de0-8c13-5513-9a90-35506c9142cf  FAIL
+        check=36157835-241b-584f-9631-4cefefb74020  FAIL
+        check=d42f3e95-9530-5480-9d8d-2a32f2329dba  FAIL
+        check=be316b72-982a-56f6-adf0-330862ab9741  FAIL
+        check=1f9279a5-a1e7-5579-bf7c-fc8aae4ee296  FAIL
+        check=de3450d6-631b-5b5b-8736-2a44a1a0e8e5  FAIL
+git: block-2 | speckit/001-reading-list-us1.md | call=2 | app=unchanged target=065476c4b65e
+
+  [call 3/7]  kind=repair(2/6)  llm=codex/gpt-6-luna
+git: block-2 | speckit/001-reading-list-us1.md | call=3 | app=26fd8ea789b4 target=5f2fcf76a3e7
+    result=ok  rc=0  execution=20261204.220052.910Z-0136671b
+    status  0/0 checks passed
+    status  not measured — acceptance environment provisioning failed
+git: block-2 | speckit/001-reading-list-us1.md | call=3 | app=unchanged target=477466d4cb43
+
+  FAILED  block=block-2  state=closed/failed  execution=20261204.220052.910Z-0136671b  elapsed=5m32s
+git: block-2 | speckit/001-reading-list-us1.md | step_completed | app=unchanged target=e75301276e59
+cleanup: removed 1 temporary build working copy
+
+result: 1 built, 1 failed, 0 unchanged
+elapsed: 5 minutes 33 seconds
+time: agent 4m24s (3 calls) · checks 1m08s (9 runs, 57 checks) · other 1s
+
+========================================================================
+BUILD FAILED: ReadingList_speckit  (1 step)
+========================================================================
+
+  Failure
+    Provenance
+      Target: ReadingList_speckit
+      Block: Block 2 · Service [block-2]
+      Story: 001-reading-list US1: Add titles to the reading list [001-reading-list-us1]
+    Cause: acceptance environment provisioning failed
+    agent blockers:
+      - None
+    Dependency environment requires pyproject.toml and uv.lock; record dependencies before building
+    execution: 20261204.220052.910Z-0136671b
+    evidence: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace/targets/ReadingList_speckit/evidence/block-2.md
+
+  Next
+    rerun drydock build to continue this step (repairs in place);
+    add --reset to discard its work and rebuild from scratch
+========================================================================
+
+========================================================================
+POST-LLM FAILURE  ·  build  ·  acceptance environment provisioning failed
+========================================================================
+
+  Dependency environment requires pyproject.toml and uv.lock; record
+  dependencies before building
+
+  Recovery
+    Inspect the execution evidence, correct the execution issue,
+    then run: drydock build ReadingList_speckit --step block-2
+
+========================================================================
+2026-12-04 17:03:34 EST  Calling CODEX/gpt-6-luna (diagnose)...
+  Completed CODEX/gpt-6-luna (diagnose)  rc=0
+Run Failed - Next Steps
+  Target   ReadingList_speckit
+  Failed   001-reading-list-us1 — closed/failed: acceptance environment provisioning failed
+  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace drydock diagnose ReadingList_speckit --no-apply
+</pre></article>
+</main>
+</body>
+</html>

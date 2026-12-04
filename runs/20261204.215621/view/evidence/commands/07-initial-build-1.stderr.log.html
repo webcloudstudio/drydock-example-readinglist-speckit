@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/07-initial-build-1.stderr.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/07-initial-build-1.stderr.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/07-initial-build-1.stderr.log">Raw file</a></div></header>
+<article class="doc"><pre>========================================================================
+A MAJOR ERROR HAS OCCURRED — drydock build ReadingList_speckit --override --repair-attempts 6 has stopped.
+codex/gpt-6-luna is diagnosing. Standing off; this takes up to a minute.
+========================================================================
+CAUSE: The initial acceptance checks couldn’t find `readinglist.py` in the candidate build; the repair then failed earlier because dependency setup requires missing `pyproject.toml` and `uv.lock`.
+DO: Record the project dependencies in `pyproject.toml` and generate `uv.lock`.
+DO: Run `drydock build ReadingList_speckit --step block-2
+========================================================================
+error: build failed for ReadingList_speckit: 1 step(s)
+  Run Failed - Next Steps
+  Target   ReadingList_speckit
+  Failed   001-reading-list-us1 — closed/failed: acceptance environment provisioning failed
+  Next     DRYDOCK_WORKSPACE=/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.215621/workspace drydock diagnose ReadingList_speckit --no-apply
+</pre></article>
+</main>
+</body>
+</html>
