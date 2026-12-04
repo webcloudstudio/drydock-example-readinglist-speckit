@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/console.log</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/console.log</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../evidence/console.log">Raw file</a></div></header>
+<article class="doc"><pre class="console full">
+<span class="c34">── DRYDOCK INIT READINGLIST_SPECKIT ──────────────────────────────────────────────── 16:42:15 ──</span>
+<span class="d">   drydock init ReadingList_speckit
+</span><span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace/targets/ReadingList_speckit
+<span class="d"> │ </span>  CREATED  METADATA.md
+<span class="d"> │ </span>  CREATED  QuarterDeck/console.yaml
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace/.claude/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace/.agents/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="c32">── DRYDOCK INIT READINGLIST_SPECKIT ─────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SPECKIT READINGLIST_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/RUNS/20261204.214215/SPECKIT ─ 16:42:15 ──</span>
+<span class="d">   drydock speckit ReadingList_speckit /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/speckit
+</span><span class="d"> │ </span>speckit: normalizing data models into DATABASE.md
+<span class="d"> │ </span>2026-12-04 16:42:16 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="d"> │ </span>speckit: DATABASE.md [READING-003]: missing &#x27;=== END AC READING-003 ===&#x27; inserted; the model omitted the terminator
+<span class="d"> │ </span>speckit: normalizing data models into DATABASE.md
+<span class="d"> │ </span>2026-12-04 16:42:31 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="c31"> ! </span>error: Spec Kit data models could not be normalized into DATABASE.md:
+<span class="c31"> ! </span>  DATABASE.md declares no CHECK constraints, but a Notes cell states one for `status`, `title`; a column declares only its type, NOT NULL, PK, UNIQUE, REFERENCES and DEFAULT. Remove the CHECK text and any criterion asserting the store rejects a value; the calling story enforces value rules
+<span class="c31">╭─ STEP ERROR: DRYDOCK SPECKIT READINGLIST_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/RUNS/20261204.214215/SPECKIT ─╮</span>
+<span class="c31">│ Command exited 1 | 31.8s                                                             │</span>
+<span class="c31">│ error: Spec Kit data models could not be normalized into DATABASE.md:                │</span>
+<span class="c31">│ DATABASE.md declares no CHECK constraints, but a Notes cell states one for `status`, │</span>
+<span class="c31">│ `title`; a column declares only its type, NOT NULL, PK, UNIQUE, REFERENCES and       │</span>
+<span class="c31">│ DEFAULT. Remove the CHECK text and any criterion asserting the store rejects a       │</span>
+<span class="c31">│ value; the calling story enforces value rules                                        │</span>
+<span class="c31">╰──────────────────────────────────────────────────────────────────────────────────────╯</span>
+
+<span class="c31">╭─ UAT FAILED: ReadingList_speckit ────────────────────────────────────────────────────────────────╮</span>
+<span class="c31">│ Run: 20261204.214215 | Execution: ERROR | Acceptance: NOT_RUN                                    │</span>
+<span class="c31">│ Verdict: expected PASSED, observed ERROR                                                         │</span>
+<span class="c31">│ Last failed command: step 2: speckit (exit 1)                                                    │</span>
+<span class="c31">│ drydock speckit ReadingList_speckit                                                              │</span>
+<span class="c31">│ /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/speckit                │</span>
+<span class="c31">│ error: Spec Kit data models could not be normalized into DATABASE.md:                            │</span>
+<span class="c31">│ DATABASE.md declares no CHECK constraints, but a Notes cell states one for `status`, `title`; a  │</span>
+<span class="c31">│ column declares only its type, NOT NULL, PK, UNIQUE, REFERENCES and DEFAULT. Remove the CHECK    │</span>
+<span class="c31">│ text and any criterion asserting the store rejects a value; the calling story enforces value     │</span>
+<span class="c31">│ rules                                                                                            │</span>
+<span class="c31">│ Error: ReadingList_speckit: speckit exited 1                                                     │</span>
+<span class="c31">╰──────────────────────────────────────────────────────────────────────────────────────────────────╯</span>
+
+<span class="c34">== resumed 2026-12-04 16:54:03 ==</span>
+
+<span class="c34">── DRYDOCK SPECKIT READINGLIST_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/RUNS/20261204.214215/SPECKIT ─ 16:54:03 ──</span>
+<span class="d">   drydock speckit ReadingList_speckit /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/speckit
+</span><span class="d"> │ </span>speckit: normalizing data models into DATABASE.md
+<span class="d"> │ </span>2026-12-04 16:54:03 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="d"> │ </span>speckit: normalizing data models into DATABASE.md
+<span class="d"> │ </span>2026-12-04 16:54:17 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="d"> │ </span>speckit: authoring acceptance for 001-reading-list-us1
+<span class="d"> │ </span>2026-12-04 16:54:32 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="d"> │ </span>speckit: authoring acceptance for 001-reading-list-us2
+<span class="d"> │ </span>2026-12-04 16:54:53 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="d"> │ </span>speckit: authoring acceptance for 001-reading-list-us1
+<span class="d"> │ </span>2026-12-04 16:55:19 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="d"> │ </span>speckit: authoring acceptance for 001-reading-list-us2
+<span class="d"> │ </span>2026-12-04 16:55:47 EST  Calling CODEX/gpt-6-luna (speckit)...
+<span class="d"> │ </span>  Completed CODEX/gpt-6-luna (speckit)  rc=0
+<span class="d"> │ </span>Spec Kit integrated: 3 node(s), 2 acceptance file(s)
+<span class="d"> │ </span>  manifest:  /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace/targets/ReadingList_speckit/MANIFEST.md
+<span class="d"> │ </span>  index:     /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace/targets/ReadingList_speckit/SPECKIT.json
+<span class="d"> │ </span>  coverage:  /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace/targets/ReadingList_speckit/SPECKIT_COVERAGE.md
+<span class="c32">── DRYDOCK SPECKIT READINGLIST_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/RUNS/20261204.214215/SPECKIT ─ OK   2m 17.9s ──</span>
+
+<span class="c31">╭─ UAT DEGRADED: ReadingList_speckit ──────────────────────────╮</span>
+<span class="c31">│ Run: 20261204.214215 | Execution: PASS | Acceptance: NOT_RUN │</span>
+<span class="c31">│ Verdict: expected PASSED, observed ERROR                     │</span>
+<span class="c31">│ Error: execution PASS, acceptance NOT_RUN                    │</span>
+<span class="c31">╰──────────────────────────────────────────────────────────────╯</span>
+</pre></article>
+</main>
+</body>
+</html>

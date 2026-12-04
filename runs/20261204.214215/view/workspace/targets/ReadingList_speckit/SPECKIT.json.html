@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/ReadingList_speckit/SPECKIT.json</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/ReadingList_speckit/SPECKIT.json</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../workspace/targets/ReadingList_speckit/SPECKIT.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;schema_version&quot;: 1,
+  &quot;format&quot;: &quot;spec-kit&quot;,
+  &quot;root&quot;: &quot;/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/speckit&quot;,
+  &quot;code&quot;: null,
+  &quot;pinned_at&quot;: &quot;2026-12-04T21:56:21+00:00&quot;,
+  &quot;digests&quot;: {
+    &quot;.specify/memory/constitution.md&quot;: &quot;4187aca25955d29caeda3936e83946d43a0dd75aabb50a166fd610222b098b29&quot;,
+    &quot;specs/001-reading-list/data-model.md&quot;: &quot;5160057f120685427361fa6c8f647164aad7ca17dcc3eb36565f3f6a4096e3be&quot;,
+    &quot;specs/001-reading-list/plan.md&quot;: &quot;fdba15cc882921749b795599883b6cf81fa229f151bf4d4c6db4994957fe5e06&quot;,
+    &quot;specs/001-reading-list/spec.md&quot;: &quot;ed8fef09f8944acd3c22efacf959042c43cc8c6f8373d1e67349e1bda218a0e4&quot;
+  },
+  &quot;stack&quot;: {
+    &quot;language&quot;: &quot;python&quot;,
+    &quot;storage&quot;: &quot;sqlite&quot;,
+    &quot;source&quot;: &quot;plan.md&quot;
+  },
+  &quot;features&quot;: [
+    {
+      &quot;id&quot;: &quot;001-reading-list&quot;,
+      &quot;directory&quot;: &quot;001-reading-list&quot;,
+      &quot;files&quot;: [
+        &quot;specs/001-reading-list/spec.md&quot;,
+        &quot;specs/001-reading-list/plan.md&quot;,
+        &quot;specs/001-reading-list/data-model.md&quot;
+      ],
+      &quot;stories&quot;: [
+        {
+          &quot;number&quot;: 1,
+          &quot;title&quot;: &quot;Add titles to the reading list&quot;,
+          &quot;priority&quot;: &quot;P1&quot;
+        },
+        {
+          &quot;number&quot;: 2,
+          &quot;title&quot;: &quot;Mark entries read and list them&quot;,
+          &quot;priority&quot;: &quot;P2&quot;
+        }
+      ],
+      &quot;tasks&quot;: [],
+      &quot;prerequisites&quot;: []
+    }
+  ],
+  &quot;nodes&quot;: [
+    {
+      &quot;id&quot;: &quot;database&quot;,
+      &quot;kind&quot;: &quot;database&quot;,
+      &quot;feature&quot;: null,
+      &quot;story&quot;: null,
+      &quot;implements&quot;: &quot;DATABASE.md&quot;,
+      &quot;context&quot;: [],
+      &quot;source_tasks&quot;: [],
+      &quot;depends&quot;: []
+    },
+    {
+      &quot;id&quot;: &quot;001-reading-list-us1&quot;,
+      &quot;kind&quot;: &quot;story&quot;,
+      &quot;feature&quot;: &quot;001-reading-list&quot;,
+      &quot;story&quot;: 1,
+      &quot;implements&quot;: &quot;speckit/001-reading-list-us1.md&quot;,
+      &quot;context&quot;: [
+        &quot;specs/001-reading-list/spec.md&quot;,
+        &quot;specs/001-reading-list/plan.md&quot;,
+        &quot;specs/001-reading-list/data-model.md&quot;,
+        &quot;.specify/memory/constitution.md&quot;
+      ],
+      &quot;source_tasks&quot;: [],
+      &quot;depends&quot;: [
+        &quot;database&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-reading-list-us2&quot;,
+      &quot;kind&quot;: &quot;story&quot;,
+      &quot;feature&quot;: &quot;001-reading-list&quot;,
+      &quot;story&quot;: 2,
+      &quot;implements&quot;: &quot;speckit/001-reading-list-us2.md&quot;,
+      &quot;context&quot;: [
+        &quot;specs/001-reading-list/spec.md&quot;,
+        &quot;specs/001-reading-list/plan.md&quot;,
+        &quot;specs/001-reading-list/data-model.md&quot;,
+        &quot;.specify/memory/constitution.md&quot;
+      ],
+      &quot;source_tasks&quot;: [],
+      &quot;depends&quot;: [
+        &quot;database&quot;
+      ]
+    }
+  ],
+  &quot;ledger&quot;: {
+    &quot;001-reading-list&quot;: {
+      &quot;provides&quot;: [],
+      &quot;consumes&quot;: [],
+      &quot;routes&quot;: [],
+      &quot;description&quot;: &quot;Feature Specification: Reading List&quot;,
+      &quot;existing&quot;: {},
+      &quot;source&quot;: &quot;unresolved&quot;
+    }
+  },
+  &quot;obligations&quot;: [
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/FR-001&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;`add TITLE` stores a new `unread` entry whose title is TITLE stripped of leading and trailing whitespace and writes its id followed by a newline. A title that is empty after stripping, or that contains a tab or newline, exits 3 with empty standard output and stores nothing.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us1#001-reading-list-us1-s1&quot;,
+        &quot;001-reading-list-us1#001-reading-list-us1-s2&quot;,
+        &quot;001-reading-list-us1#001-reading-list-us1-s3&quot;,
+        &quot;001-reading-list-us1#001-reading-list-us1-boundary&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;,
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/FR-002&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;Entry ids are assigned ascending from 1 in insertion order and are never reused or renumbered.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us2#001-reading-list-us2-db-create-persist&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;,
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/FR-003&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;`read ID` marks the entry `read`, writes nothing and exits 0. Marking a `read` entry again also exits 0. An ID with no entry exits 4 with empty standard output. An ID that is not a base-10 integer exits 2.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us2#001-reading-list-us2-s3&quot;,
+        &quot;001-reading-list-us2#001-reading-list-us2-read-id-boundary&quot;,
+        &quot;001-reading-list-us2#001-reading-list-us2-read-idempotent&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;,
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/FR-004&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;`list` writes one line per entry, ordered by id ascending: id, a tab, `unread` or `read`, a tab, the title, then a newline. An empty store writes nothing. The exit code is 0.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us2#001-reading-list-us2-s2&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;,
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/FR-005&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;Output is UTF-8 with LF line endings. Titles round-trip byte-exactly as UTF-8.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us1#001-reading-list-us1-encoding&quot;,
+        &quot;001-reading-list-us2#001-reading-list-us2-utf8-lf&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;,
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/FR-006&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;A missing or unknown subcommand, or a wrong number of arguments, exits 2 with empty standard output. Diagnostics go to standard error.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us1#001-reading-list-us1-usage&quot;,
+        &quot;001-reading-list-us2#001-reading-list-us2-cli-errors&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;,
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/FR-007&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;Entries persist in the SQLite database file between invocations and across application rebuilds.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us2#001-reading-list-us2-db-create-persist&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;,
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/SC-001&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;Every entry added by an earlier invocation appears in a later `list` with its original id, status and title.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us2#001-reading-list-us2-s1&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;,
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/US1-S1&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** an empty store, **When** the user runs `python readinglist.py add Dune`, **Then** standard output is exactly `1` followed by a newline, standard error is empty and the exit code is 0.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us1#001-reading-list-us1-s1&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/US1-S2&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** a store holding entry 1, **When** the user runs `python readinglist.py add \&quot;  Emma  \&quot;`, **Then** standard output is exactly `2` followed by a newline and the stored title is `Emma`.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us1#001-reading-list-us1-s2&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/US1-S3&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** any store, **When** the user runs `python readinglist.py add \&quot;   \&quot;`, **Then** the exit code is 3, standard output is empty and nothing is stored.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us1#001-reading-list-us1-s3&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us1&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/US2-S1&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** entries `1 Dune` and `2 Emma` added by earlier invocations, **When** the user runs `python readinglist.py read 2` and then, in a new process, `python readinglist.py list`, **Then** the second command writes exactly `1&lt;TAB&gt;unread&lt;TAB&gt;Dune` and `2&lt;TAB&gt;read&lt;TAB&gt;Emma`, each followed by a newline, and exits 0.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us2#001-reading-list-us2-s1&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/US2-S2&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** an empty store, **When** the user runs `python readinglist.py list`, **Then** standard output is empty and the exit code is 0.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us2#001-reading-list-us2-s2&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    },
+    {
+      &quot;obligation&quot;: &quot;001-reading-list/US2-S3&quot;,
+      &quot;source&quot;: &quot;specs/001-reading-list/spec.md&quot;,
+      &quot;text&quot;: &quot;**Given** a store without entry 9, **When** the user runs `python readinglist.py read 9`, **Then** the exit code is 4 and standard output is empty.&quot;,
+      &quot;disposition&quot;: &quot;automated&quot;,
+      &quot;criteria&quot;: [
+        &quot;001-reading-list-us2#001-reading-list-us2-s3&quot;
+      ],
+      &quot;nodes&quot;: [
+        &quot;001-reading-list-us2&quot;
+      ],
+      &quot;questions&quot;: []
+    }
+  ],
+  &quot;questions&quot;: [],
+  &quot;revision_binding&quot;: {
+    &quot;source_id&quot;: &quot;a4d37d49202613922509520a27cbebc47fff27ad5d0099b181bad206c58b2c88&quot;,
+    &quot;shared&quot;: &quot;e7d2e3f7c41475d166ab3db50675e47160ab5f7652420d89cf66e90c6bf67ea8&quot;,
+    &quot;owners&quot;: [
+      {
+        &quot;node&quot;: &quot;database&quot;,
+        &quot;path&quot;: &quot;blueprint/DATABASE.md&quot;,
+        &quot;identity&quot;: &quot;2c8c1e1c-8639-4734-8be9-a6837f698250&quot;,
+        &quot;revision&quot;: 1,
+        &quot;fingerprint&quot;: &quot;f1aad431c93acf08520202e01e9e0553171abc81b575a9c6110270f63a78697b&quot;,
+        &quot;artifact&quot;: &quot;906f1ed7b36f58134aba0b51f3db02357fe20ec14aa006092ad105b2815813db&quot;
+      },
+      {
+        &quot;node&quot;: &quot;001-reading-list-us1&quot;,
+        &quot;path&quot;: &quot;blueprint/speckit/001-reading-list-us1.md&quot;,
+        &quot;identity&quot;: &quot;a795b255-2292-4eba-ae01-320023ddfa1c&quot;,
+        &quot;revision&quot;: 1,
+        &quot;fingerprint&quot;: &quot;0f87f524a6e10bd1ff79687438c19228f7e173467fb654d6a26c036961564f2f&quot;,
+        &quot;artifact&quot;: &quot;9a73c2ca9cf2d6fdbac6c1af18513401c1f1a1fa7fe94b4b249e3ba1664b937c&quot;
+      },
+      {
+        &quot;node&quot;: &quot;001-reading-list-us2&quot;,
+        &quot;path&quot;: &quot;blueprint/speckit/001-reading-list-us2.md&quot;,
+        &quot;identity&quot;: &quot;afcb4dac-1607-4e67-8ee3-2008b34f9d2c&quot;,
+        &quot;revision&quot;: 1,
+        &quot;fingerprint&quot;: &quot;5146af928c901c13d119ec222e35ba165e158c92e682a3ba1090ca55a6108d04&quot;,
+        &quot;artifact&quot;: &quot;b87f0ac388943741f170241c0668f8cc70d4c652780dd4cd6a668ee44a3647d3&quot;
+      }
+    ],
+    &quot;raw_id&quot;: &quot;24f22bd0216e4d180a4821ed24af9aea9ce4ba1fc85c69ba6c599828dd1dc7e1&quot;
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261204.215547.338Z_readinglist_speckit_speckit_codex.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261204.215547.338Z_readinglist_speckit_speckit_codex.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261204.215547.338Z_readinglist_speckit_speckit_codex.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>## Programmatic Acceptance
+
+### 001-reading-list-us2-s1
+&lt;Intent: Measures scenario `001-reading-list-us2-s1` and `SC-001` by confirming a read status and original entry data persist across separate invocations.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as root:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(root, &quot;app.db&quot;)
+    for args in ([&quot;add&quot;, &quot;Dune&quot;], [&quot;add&quot;, &quot;Emma&quot;]):
+        result = subprocess.run([sys.executable, entry, *args], env=env, capture_output=True)
+        assert result.returncode == 0
+    marked = subprocess.run([sys.executable, entry, &quot;read&quot;, &quot;2&quot;], env=env, capture_output=True)
+    assert marked.returncode == 0
+    assert marked.stdout == b&quot;&quot;
+    listed = subprocess.run([sys.executable, entry, &quot;list&quot;], env=env, capture_output=True)
+    assert listed.returncode == 0
+    assert listed.stdout == b&quot;1\tunread\tDune\n2\tread\tEmma\n&quot;
+```
+
+### 001-reading-list-us2-s2
+&lt;Intent: Measures scenario `001-reading-list-us2-s2` and `FR-004` by confirming an empty store lists successfully with no output.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as root:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(root, &quot;app.db&quot;)
+    result = subprocess.run([sys.executable, entry, &quot;list&quot;], env=env, capture_output=True)
+    assert result.returncode == 0
+    assert result.stdout == b&quot;&quot;
+```
+
+### 001-reading-list-us2-s3
+&lt;Intent: Measures scenario `001-reading-list-us2-s3` and `FR-003` by confirming a missing entry exits 4 with empty standard output.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as root:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(root, &quot;app.db&quot;)
+    result = subprocess.run([sys.executable, entry, &quot;read&quot;, &quot;9&quot;], env=env, capture_output=True)
+    assert result.returncode == 4
+    assert result.stdout == b&quot;&quot;
+```
+
+### 001-reading-list-us2-db-create-persist
+&lt;Intent: Measures `FR-002` and `FR-007` by confirming deleted ids are not reused and entries remain available in a later invocation.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as root:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(root, &quot;app.db&quot;)
+    first = subprocess.run([sys.executable, entry, &quot;add&quot;, &quot;First&quot;], env=env, capture_output=True)
+    assert first.returncode == 0
+    assert first.stdout == b&quot;1\n&quot;
+
+    import sqlite3
+    with sqlite3.connect(env[&quot;DATABASE_PATH&quot;]) as db:
+        db.execute(&quot;DELETE FROM entries WHERE id = 1&quot;)
+
+    second = subprocess.run([sys.executable, entry, &quot;add&quot;, &quot;Second&quot;], env=env, capture_output=True)
+    assert second.returncode == 0
+    assert second.stdout == b&quot;2\n&quot;
+
+    listed = subprocess.run([sys.executable, entry, &quot;list&quot;], env=env, capture_output=True)
+    assert listed.returncode == 0
+    assert listed.stdout == b&quot;2\tunread\tSecond\n&quot;
+```
+
+### 001-reading-list-us2-read-id-boundary
+&lt;Intent: Measures `FR-003` by confirming an ID outside the base-10 integer set is rejected with usage exit 2.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as root:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(root, &quot;app.db&quot;)
+    result = subprocess.run([sys.executable, entry, &quot;read&quot;, &quot;1.5&quot;], env=env, capture_output=True)
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+```
+
+### 001-reading-list-us2-read-idempotent
+&lt;Intent: Measures `FR-003` by confirming marking an already-read entry again succeeds with no output.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as root:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(root, &quot;app.db&quot;)
+    added = subprocess.run([sys.executable, entry, &quot;add&quot;, &quot;Already read&quot;], env=env, capture_output=True)
+    assert added.returncode == 0
+    marked = subprocess.run([sys.executable, entry, &quot;read&quot;, &quot;1&quot;], env=env, capture_output=True)
+    assert marked.returncode == 0
+    again = subprocess.run([sys.executable, entry, &quot;read&quot;, &quot;1&quot;], env=env, capture_output=True)
+    assert again.returncode == 0
+    assert again.stdout == b&quot;&quot;
+```
+
+### 001-reading-list-us2-utf8-lf
+&lt;Intent: Measures `FR-005` by confirming a non-ASCII title round-trips byte-exactly as UTF-8 and listing output uses LF line endings.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as root:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(root, &quot;app.db&quot;)
+    title = &quot;Café 雪&quot;
+    added = subprocess.run([sys.executable, entry, &quot;add&quot;, title], env=env, capture_output=True)
+    assert added.returncode == 0
+    assert added.stdout == b&quot;1\n&quot;
+
+    listed = subprocess.run([sys.executable, entry, &quot;list&quot;], env=env, capture_output=True)
+    assert listed.returncode == 0
+    assert listed.stdout == (&quot;1\tunread\t&quot; + title + &quot;\n&quot;).encode(&quot;utf-8&quot;)
+    assert b&quot;\r&quot; not in listed.stdout
+```
+
+### 001-reading-list-us2-cli-errors
+&lt;Intent: Measures `FR-006` by confirming missing and unknown subcommands and incorrect argument counts exit 2 with empty standard output and diagnostics on standard error.&gt;
+
+```python
+import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as root:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(root, &quot;app.db&quot;)
+    for args in ([], [&quot;unknown&quot;], [&quot;list&quot;, &quot;extra&quot;], [&quot;read&quot;]):
+        result = subprocess.run([sys.executable, entry, *args], env=env, capture_output=True)
+        assert result.returncode == 2
+        assert result.stdout == b&quot;&quot;
+        assert result.stderr != b&quot;&quot;
+```
+
+### 001-reading-list-us2-database-interfaces
+
+- `FEATURE-READING-002` — write: `entries.update` - supplies: `id`, `status` - returns: `id`, `title`, `status`
+- `FEATURE-READING-003` — read: `entries.list` - supplies: none - returns: `id`, `title`, `status`</pre></article>
+</main>
+</body>
+</html>

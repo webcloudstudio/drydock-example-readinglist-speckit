@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/ReadingList_speckit/blueprint/speckit/001-reading-list-us1.md</title>
+<link rel="stylesheet" href="../../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/ReadingList_speckit/blueprint/speckit/001-reading-list-us1.md</h1><div class="filenav"><a href="../../../../../../index.html">&larr; Report</a><a href="../../../../../../workspace/targets/ReadingList_speckit/blueprint/speckit/001-reading-list-us1.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: a795b255-2292-4eba-ae01-320023ddfa1c drydock_core_id: a795b255-2292-4eba-ae01-320023ddfa1c</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: a4d37d49202613922509520a27cbebc47fff27ad5d0099b181bad206c58b2c88 --&gt;</p>
+<h1>ACCEPTANCE: 001-reading-list US1: Add titles to the reading list</h1>
+<p>&lt;!-- Drydock-managed acceptance companion. Edit the original Spec Kit source. --&gt;</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Node</td><td><code>001-reading-list-us1</code></td></tr><tr><td>Kind</td><td>story</td></tr><tr><td>Feature</td><td><code>001-reading-list</code></td></tr></tbody></table></div>
+<h2>Sources</h2>
+<ul><li><code>specs/001-reading-list/spec.md</code> sha256 <code>ed8fef09f8944acd</code></li><li><code>specs/001-reading-list/plan.md</code> sha256 <code>fdba15cc88292174</code></li><li><code>specs/001-reading-list/data-model.md</code> sha256 <code>5160057f12068542</code></li><li><code>.specify/memory/constitution.md</code> sha256 <code>4187aca25955d29c</code></li></ul>
+<h2>Source Scenarios</h2>
+<ul><li><code>001-reading-list-us1-s1</code> — <strong>Given</strong> an empty store, <strong>When</strong> the user runs <code>python readinglist.py add Dune</code>, <strong>Then</strong> standard output is exactly <code>1</code> followed by a newline, standard error is empty and the exit code is 0.</li><li><code>001-reading-list-us1-s2</code> — <strong>Given</strong> a store holding entry 1, <strong>When</strong> the user runs <code>python readinglist.py add &quot;  Emma  &quot;</code>, <strong>Then</strong> standard output is exactly <code>2</code> followed by a newline and the stored title is <code>Emma</code>.</li><li><code>001-reading-list-us1-s3</code> — <strong>Given</strong> any store, <strong>When</strong> the user runs <code>python readinglist.py add &quot;   &quot;</code>, <strong>Then</strong> the exit code is 3, standard output is empty and nothing is stored.</li></ul>
+<h2>Database Interface</h2>
+<ul><li><code>FEATURE-READING-001</code> — write: <code>entries.create</code> - supplies: <code>title</code> - returns: <code>id</code></li><li><code>FEATURE-READING-003</code> — read: <code>entries.list</code> - supplies: none - returns: <code>id</code>, <code>title</code>, <code>status</code></li></ul>
+<h2>Programmatic Acceptance</h2>
+<h3>001-reading-list-us1-s1</h3>
+<p>&lt;Intent: Measures scenario <code>001-reading-list-us1-s1</code> and <code>FR-001</code>: adding a title to an empty store prints its new id, with no diagnostics.&gt;</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(tmp, &quot;app.db&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;add&quot;, &quot;Dune&quot;],
+        cwd=tmp,
+        env=env,
+        capture_output=True,
+    )
+    assert result.stdout == b&quot;1\n&quot;
+    assert result.stderr == b&quot;&quot;
+    assert result.returncode == 0</code></pre>
+<h3>001-reading-list-us1-s2</h3>
+<p>&lt;Intent: Measures scenario <code>001-reading-list-us1-s2</code> and <code>FR-001</code>: adding a trimmed title after entry 1 returns id 2 and stores <code>Emma</code>.&gt;</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(tmp, &quot;app.db&quot;)
+    first = subprocess.run(
+        [sys.executable, entry, &quot;add&quot;, &quot;Dune&quot;],
+        cwd=tmp,
+        env=env,
+        capture_output=True,
+    )
+    assert first.returncode == 0
+
+    result = subprocess.run(
+        [sys.executable, entry, &quot;add&quot;, &quot;  Emma  &quot;],
+        cwd=tmp,
+        env=env,
+        capture_output=True,
+    )
+    assert result.stdout == b&quot;2\n&quot;
+    assert result.returncode == 0
+
+    listed = subprocess.run(
+        [sys.executable, entry, &quot;list&quot;],
+        cwd=tmp,
+        env=env,
+        capture_output=True,
+    )
+    assert listed.stdout == b&quot;1\tunread\tDune\n2\tunread\tEmma\n&quot;
+    assert listed.returncode == 0</code></pre>
+<h3>001-reading-list-us1-s3</h3>
+<p>&lt;Intent: Measures scenario <code>001-reading-list-us1-s3</code> and <code>FR-001</code>: a whitespace-only title exits 3, prints nothing, and creates no entry.&gt;</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(tmp, &quot;app.db&quot;)
+    result = subprocess.run(
+        [sys.executable, entry, &quot;add&quot;, &quot;   &quot;],
+        cwd=tmp,
+        env=env,
+        capture_output=True,
+    )
+    assert result.stdout == b&quot;&quot;
+    assert result.returncode == 3
+
+    listed = subprocess.run(
+        [sys.executable, entry, &quot;list&quot;],
+        cwd=tmp,
+        env=env,
+        capture_output=True,
+    )
+    assert listed.stdout == b&quot;&quot;
+    assert listed.returncode == 0</code></pre>
+<h3>001-reading-list-us1-boundary</h3>
+<p>&lt;Intent: Measures the rejected tab and newline title cases in <code>FR-001</code>, ensuring invalid titles print nothing and are not stored.&gt;</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(tmp, &quot;app.db&quot;)
+
+    for title in (&quot;has\ttab&quot;, &quot;has\nnewline&quot;):
+        result = subprocess.run(
+            [sys.executable, entry, &quot;add&quot;, title],
+            cwd=tmp,
+            env=env,
+            capture_output=True,
+        )
+        assert result.stdout == b&quot;&quot;
+        assert result.returncode == 3
+
+    listed = subprocess.run(
+        [sys.executable, entry, &quot;list&quot;],
+        cwd=tmp,
+        env=env,
+        capture_output=True,
+    )
+    assert listed.stdout == b&quot;&quot;
+    assert listed.returncode == 0</code></pre>
+<h3>001-reading-list-us1-encoding</h3>
+<p>&lt;Intent: Measures <code>FR-005</code> by checking UTF-8 output with LF line endings and byte-exact round-tripping of a non-ASCII title.&gt;</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(tmp, &quot;app.db&quot;)
+    title = &quot;Café 東京&quot;
+    added = subprocess.run(
+        [sys.executable, entry, &quot;add&quot;, title],
+        cwd=tmp,
+        env=env,
+        capture_output=True,
+    )
+    assert added.returncode == 0
+    assert added.stdout == b&quot;1\n&quot;
+    listed = subprocess.run(
+        [sys.executable, entry, &quot;list&quot;],
+        cwd=tmp,
+        env=env,
+        capture_output=True,
+    )
+    assert listed.returncode == 0
+    assert listed.stdout == b&quot;1\tunread\t&quot; + title.encode(&quot;utf-8&quot;) + b&quot;\n&quot;
+    assert b&quot;\r&quot; not in listed.stdout</code></pre>
+<h3>001-reading-list-us1-usage</h3>
+<p>&lt;Intent: Measures <code>FR-006</code> by checking that missing and unknown subcommands and a wrong argument count exit 2, print no standard output, and send diagnostics to standard error.&gt;</p>
+<pre><code>import os
+import subprocess
+import sys
+import tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry)
+
+with tempfile.TemporaryDirectory() as tmp:
+    env = os.environ.copy()
+    env[&quot;DATABASE_PATH&quot;] = os.path.join(tmp, &quot;app.db&quot;)
+
+    for args in ([], [&quot;unknown&quot;], [&quot;add&quot;]):
+        result = subprocess.run(
+            [sys.executable, entry, *args],
+            cwd=tmp,
+            env=env,
+            capture_output=True,
+        )
+        assert result.returncode == 2
+        assert result.stdout == b&quot;&quot;
+        assert result.stderr != b&quot;&quot;</code></pre></article>
+</main>
+</body>
+</html>

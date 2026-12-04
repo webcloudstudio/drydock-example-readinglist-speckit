@@ -3,8 +3,8 @@
 The manifest records relative paths, byte counts, and SHA-256 hashes for the preserved evidence.
 
 - Commands: 2 (stdout and stderr captured separately)
-- Prompts: 2
-- Prompt outputs: 2
-- Provider raw transcripts: 2
-- LLM activity logs: 2
+- Prompts: 8
+- Prompt outputs: 8
+- Provider raw transcripts: 8
+- LLM activity logs: 8
 - Machine index: `manifest.json`

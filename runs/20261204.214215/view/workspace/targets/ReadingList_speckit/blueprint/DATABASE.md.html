@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/ReadingList_speckit/blueprint/DATABASE.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/ReadingList_speckit/blueprint/DATABASE.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/ReadingList_speckit/blueprint/DATABASE.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: 2c8c1e1c-8639-4734-8be9-a6837f698250 drydock_core_id: 2c8c1e1c-8639-4734-8be9-a6837f698250</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: a4d37d49202613922509520a27cbebc47fff27ad5d0099b181bad206c58b2c88 --&gt;</p>
+<h1>DATABASE: Reading List</h1>
+<h2><code>entries</code></h2>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td>id</td><td>INTEGER PK</td><td>Assigned ascending from 1 in insertion order; never reused or renumbered.</td></tr><tr><td>title</td><td>TEXT NOT NULL</td><td></td></tr><tr><td>status</td><td>TEXT NOT NULL DEFAULT &#x27;unread&#x27;</td><td></td></tr></tbody></table></div>
+<h2>Access Patterns</h2>
+<h3>FEATURE-READING-001 — Create an entry</h3>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Owner</td><td>DATABASE.md</td></tr><tr><td>Access</td><td>write</td></tr><tr><td>Repository operation</td><td><code>entries.create</code></td></tr><tr><td>Compatibility</td><td>rebuild</td></tr></tbody></table></div>
+<p>Input: Entry</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td>title</td><td>TEXT</td><td>yes</td></tr></tbody></table></div>
+<p>Output: Entry</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>id</td><td>INTEGER</td></tr></tbody></table></div>
+<h3>FEATURE-READING-002 — Mark an entry read</h3>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Owner</td><td>DATABASE.md</td></tr><tr><td>Access</td><td>write</td></tr><tr><td>Repository operation</td><td><code>entries.update</code></td></tr><tr><td>Compatibility</td><td>rebuild</td></tr><tr><td>Match</td><td><code>id</code></td></tr></tbody></table></div>
+<p>Input: EntryReadUpdate</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td>id</td><td>INTEGER</td><td>yes</td></tr><tr><td>status</td><td>TEXT</td><td>yes</td></tr></tbody></table></div>
+<p>Output: EntriesUpdateOutput</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>id</td><td>INTEGER</td></tr><tr><td>title</td><td>TEXT</td></tr><tr><td>status</td><td>TEXT</td></tr></tbody></table></div>
+<h3>FEATURE-READING-003 — List entries</h3>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Owner</td><td>DATABASE.md</td></tr><tr><td>Access</td><td>read</td></tr><tr><td>Repository operation</td><td><code>entries.list</code></td></tr><tr><td>Compatibility</td><td>rebuild</td></tr><tr><td>Order</td><td><code>id</code> asc</td></tr></tbody></table></div>
+<p>Input: EntryList</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td>None</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>Output: EntriesListOutput</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>id</td><td>INTEGER</td></tr><tr><td>title</td><td>TEXT</td></tr><tr><td>status</td><td>TEXT</td></tr></tbody></table></div>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC READING-001 ===<br>Intent: Create an entry and return its assigned id.</p>
+<p>from persistence.testing import db_session</p>
+<p>with db_session() as db: created = db.entries.create(title=&quot;Example title&quot;) assert isinstance(created.id, int) assert created.id &gt;= 1 === END AC READING-001 ===</p>
+<p>=== AC READING-002 ===<br>Intent: Mark an entry read by id and confirm the stored fields.</p>
+<p>from persistence.testing import db_session</p>
+<p>with db_session() as db: created = db.entries.create(title=&quot;Example title&quot;) updated = db.entries.update(id=created.id, status=&quot;read&quot;) assert updated.id == created.id assert updated.title == &quot;Example title&quot; assert updated.status == &quot;read&quot; === END AC READING-002 ===</p>
+<p>=== AC READING-003 ===<br>Intent: List entries in ascending id order.</p>
+<p>from persistence.testing import db_session</p>
+<p>with db_session() as db: first = db.entries.create(title=&quot;First title&quot;) second = db.entries.create(title=&quot;Second title&quot;) entries = db.entries.list() assert [entry.id for entry in entries] == [first.id, second.id] === END AC READING-003 ===</p></article>
+</main>
+</body>
+</html>

@@ -43,3 +43,37 @@
 [31m│ rules                                                                                            │[0m
 [31m│ Error: ReadingList_speckit: speckit exited 1                                                     │[0m
 [31m╰──────────────────────────────────────────────────────────────────────────────────────────────────╯[0m
+
+[34m== resumed 2026-12-04 16:54:03 ==[0m
+
+[34m── DRYDOCK SPECKIT READINGLIST_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/RUNS/20261204.214215/SPECKIT ─ 16:54:03 ──[0m
+[2m   drydock speckit ReadingList_speckit /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/speckit
+[0m[2m │ [0mspeckit: normalizing data models into DATABASE.md
+[2m │ [0m2026-12-04 16:54:03 EST  Calling CODEX/gpt-6-luna (speckit)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (speckit)  rc=0
+[2m │ [0mspeckit: normalizing data models into DATABASE.md
+[2m │ [0m2026-12-04 16:54:17 EST  Calling CODEX/gpt-6-luna (speckit)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (speckit)  rc=0
+[2m │ [0mspeckit: authoring acceptance for 001-reading-list-us1
+[2m │ [0m2026-12-04 16:54:32 EST  Calling CODEX/gpt-6-luna (speckit)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (speckit)  rc=0
+[2m │ [0mspeckit: authoring acceptance for 001-reading-list-us2
+[2m │ [0m2026-12-04 16:54:53 EST  Calling CODEX/gpt-6-luna (speckit)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (speckit)  rc=0
+[2m │ [0mspeckit: authoring acceptance for 001-reading-list-us1
+[2m │ [0m2026-12-04 16:55:19 EST  Calling CODEX/gpt-6-luna (speckit)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (speckit)  rc=0
+[2m │ [0mspeckit: authoring acceptance for 001-reading-list-us2
+[2m │ [0m2026-12-04 16:55:47 EST  Calling CODEX/gpt-6-luna (speckit)...
+[2m │ [0m  Completed CODEX/gpt-6-luna (speckit)  rc=0
+[2m │ [0mSpec Kit integrated: 3 node(s), 2 acceptance file(s)
+[2m │ [0m  manifest:  /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace/targets/ReadingList_speckit/MANIFEST.md
+[2m │ [0m  index:     /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace/targets/ReadingList_speckit/SPECKIT.json
+[2m │ [0m  coverage:  /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace/targets/ReadingList_speckit/SPECKIT_COVERAGE.md
+[32m── DRYDOCK SPECKIT READINGLIST_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/RUNS/20261204.214215/SPECKIT ─ OK   2m 17.9s ──[0m
+
+[31m╭─ UAT DEGRADED: ReadingList_speckit ──────────────────────────╮[0m
+[31m│ Run: 20261204.214215 | Execution: PASS | Acceptance: NOT_RUN │[0m
+[31m│ Verdict: expected PASSED, observed ERROR                     │[0m
+[31m│ Error: execution PASS, acceptance NOT_RUN                    │[0m
+[31m╰──────────────────────────────────────────────────────────────╯[0m

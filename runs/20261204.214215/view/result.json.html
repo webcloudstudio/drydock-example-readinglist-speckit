@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>result.json</title>
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>result.json</h1><div class="filenav"><a href="../index.html">&larr; Report</a><a href="../result.json">Raw file</a></div></header>
+<article class="doc"><pre>{
+  &quot;acceptance_status&quot;: &quot;NOT_RUN&quot;,
+  &quot;assertions&quot;: {
+    &quot;defect_ownership_undetermined&quot;: 0,
+    &quot;failed&quot;: 0,
+    &quot;passed&quot;: 0,
+    &quot;unverified&quot;: 0
+  },
+  &quot;attestations&quot;: [],
+  &quot;build_passes&quot;: 0,
+  &quot;commands&quot;: [
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;init&quot;,
+        &quot;ReadingList_speckit&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 78,
+      &quot;label&quot;: &quot;01-init&quot;,
+      &quot;llm_executions&quot;: [],
+      &quot;purpose&quot;: &quot;&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/01-init.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/01-init.stdout.log&quot;
+    },
+    {
+      &quot;argv&quot;: [
+        &quot;/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3&quot;,
+        &quot;-m&quot;,
+        &quot;drydock&quot;,
+        &quot;speckit&quot;,
+        &quot;ReadingList_speckit&quot;,
+        &quot;speckit&quot;
+      ],
+      &quot;cwd&quot;: &quot;workspace&quot;,
+      &quot;elapsed_ms&quot;: 137885,
+      &quot;label&quot;: &quot;02-speckit&quot;,
+      &quot;llm_executions&quot;: [
+        &quot;20261204.215403.534Z-8ece02d4&quot;,
+        &quot;20261204.215417.806Z-1c55b338&quot;,
+        &quot;20261204.215432.437Z-540e6140&quot;,
+        &quot;20261204.215453.285Z-3f017d35&quot;,
+        &quot;20261204.215519.333Z-dd8f49db&quot;,
+        &quot;20261204.215547.338Z-429e72a5&quot;
+      ],
+      &quot;purpose&quot;: &quot;&quot;,
+      &quot;returncode&quot;: 0,
+      &quot;stderr_path&quot;: &quot;evidence/commands/02-speckit.stderr.log&quot;,
+      &quot;stdout_path&quot;: &quot;evidence/commands/02-speckit.stdout.log&quot;
+    }
+  ],
+  &quot;degraded&quot;: [],
+  &quot;elapsed_ms&quot;: 137892,
+  &quot;environment&quot;: {
+    &quot;drydock_version&quot;: &quot;0.9.0&quot;,
+    &quot;effort&quot;: &quot;&quot;,
+    &quot;finished_at&quot;: &quot;2026-12-04T21:56:21.333803Z&quot;,
+    &quot;git_commit&quot;: &quot;4be84009f0e5b856a2c954ee3454e74d9f652168&quot;,
+    &quot;kit_revision&quot;: &quot;0e71876fe8ed630ecb7589212ee7437d10714480039d99e686b66f445ba0280d&quot;,
+    &quot;model&quot;: &quot;gpt-6-luna&quot;,
+    &quot;plan_model&quot;: &quot;&quot;,
+    &quot;platform&quot;: &quot;Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35&quot;,
+    &quot;provider&quot;: &quot;codex&quot;,
+    &quot;python_version&quot;: &quot;3.12.13&quot;,
+    &quot;requested_model&quot;: &quot;gpt-6-luna&quot;,
+    &quot;started_at&quot;: &quot;2026-12-04T21:54:03.438831Z&quot;
+  },
+  &quot;error&quot;: &quot;execution PASS, acceptance NOT_RUN&quot;,
+  &quot;evidence_dir&quot;: &quot;evidence&quot;,
+  &quot;execution_status&quot;: &quot;PASS&quot;,
+  &quot;expected_verdict&quot;: &quot;PASSED&quot;,
+  &quot;fixture&quot;: &quot;ReadingList_speckit&quot;,
+  &quot;observed_verdict&quot;: &quot;ERROR&quot;,
+  &quot;output_dir&quot;: &quot;.&quot;,
+  &quot;release_verdict&quot;: &quot;&quot;,
+  &quot;resumed_from&quot;: &quot;import&quot;,
+  &quot;run_id&quot;: &quot;20261204.214215&quot;,
+  &quot;score_exit_codes&quot;: {},
+  &quot;status&quot;: &quot;degraded&quot;,
+  &quot;stopped_at_step&quot;: 2,
+  &quot;target&quot;: &quot;ReadingList_speckit&quot;,
+  &quot;usage&quot;: {
+    &quot;cached_input_tokens&quot;: 92160,
+    &quot;calls&quot;: 8,
+    &quot;fresh_input_tokens&quot;: 55251,
+    &quot;input_tokens&quot;: 147411,
+    &quot;invalid_records&quot;: 0,
+    &quot;llm_elapsed_ms&quot;: 169210,
+    &quot;output_tokens&quot;: 8085
+  }
+}
+</pre></article>
+</main>
+</body>
+</html>

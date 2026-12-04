@@ -33,28 +33,32 @@
         "drydock",
         "speckit",
         "ReadingList_speckit",
-        "/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/speckit"
+        "speckit"
       ],
       "cwd": "workspace",
-      "elapsed_ms": 31777,
+      "elapsed_ms": 137885,
       "label": "02-speckit",
       "llm_executions": [
-        "20261204.214216.039Z-db29f6a6",
-        "20261204.214231.845Z-a0c8e83c"
+        "20261204.215403.534Z-8ece02d4",
+        "20261204.215417.806Z-1c55b338",
+        "20261204.215432.437Z-540e6140",
+        "20261204.215453.285Z-3f017d35",
+        "20261204.215519.333Z-dd8f49db",
+        "20261204.215547.338Z-429e72a5"
       ],
       "purpose": "",
-      "returncode": 1,
+      "returncode": 0,
       "stderr_path": "evidence/commands/02-speckit.stderr.log",
       "stdout_path": "evidence/commands/02-speckit.stdout.log"
     }
   ],
   "degraded": [],
-  "elapsed_ms": 31865,
+  "elapsed_ms": 137892,
   "environment": {
     "drydock_version": "0.9.0",
     "effort": "",
-    "finished_at": "2026-12-04T21:42:47.738650Z",
-    "git_commit": "d98700c7d8c335478f889dce8d79c4fb17032547",
+    "finished_at": "2026-12-04T21:56:21.333803Z",
+    "git_commit": "4be84009f0e5b856a2c954ee3454e74d9f652168",
     "kit_revision": "0e71876fe8ed630ecb7589212ee7437d10714480039d99e686b66f445ba0280d",
     "model": "gpt-6-luna",
     "plan_model": "",
@@ -62,29 +66,29 @@
     "provider": "codex",
     "python_version": "3.12.13",
     "requested_model": "gpt-6-luna",
-    "started_at": "2026-12-04T21:42:15.870458Z"
+    "started_at": "2026-12-04T21:54:03.438831Z"
   },
-  "error": "ReadingList_speckit: speckit exited 1",
+  "error": "execution PASS, acceptance NOT_RUN",
   "evidence_dir": "evidence",
-  "execution_status": "ERROR",
+  "execution_status": "PASS",
   "expected_verdict": "PASSED",
   "fixture": "ReadingList_speckit",
   "observed_verdict": "ERROR",
   "output_dir": ".",
   "release_verdict": "",
-  "resumed_from": "",
+  "resumed_from": "import",
   "run_id": "20261204.214215",
   "score_exit_codes": {},
-  "status": "failed",
-  "stopped_at_step": 0,
+  "status": "degraded",
+  "stopped_at_step": 2,
   "target": "ReadingList_speckit",
   "usage": {
-    "cached_input_tokens": 23040,
-    "calls": 2,
-    "fresh_input_tokens": 11539,
-    "input_tokens": 34579,
+    "cached_input_tokens": 92160,
+    "calls": 8,
+    "fresh_input_tokens": 55251,
+    "input_tokens": 147411,
     "invalid_records": 0,
-    "llm_elapsed_ms": 31663,
-    "output_tokens": 1404
+    "llm_elapsed_ms": 169210,
+    "output_tokens": 8085
   }
 }
