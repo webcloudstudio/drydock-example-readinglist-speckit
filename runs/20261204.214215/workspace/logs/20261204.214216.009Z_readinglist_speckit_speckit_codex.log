@@ -1,0 +1,8 @@
+Drydock 0.9.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+speckit: normalizing data models into DATABASE.md
+2026-12-04 16:42:16 EST  Calling CODEX/gpt-6-luna (speckit)...
+  Completed CODEX/gpt-6-luna (speckit)  rc=0
+speckit: DATABASE.md [READING-003]: missing '=== END AC READING-003 ===' inserted; the model omitted the terminator
+speckit: normalizing data models into DATABASE.md
+2026-12-04 16:42:31 EST  Calling CODEX/gpt-6-luna (speckit)...
+  Completed CODEX/gpt-6-luna (speckit)  rc=0

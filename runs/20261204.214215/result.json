@@ -1,0 +1,90 @@
+{
+  "acceptance_status": "NOT_RUN",
+  "assertions": {
+    "defect_ownership_undetermined": 0,
+    "failed": 0,
+    "passed": 0,
+    "unverified": 0
+  },
+  "attestations": [],
+  "build_passes": 0,
+  "commands": [
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "init",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 78,
+      "label": "01-init",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/01-init.stderr.log",
+      "stdout_path": "evidence/commands/01-init.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "speckit",
+        "ReadingList_speckit",
+        "/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 31777,
+      "label": "02-speckit",
+      "llm_executions": [
+        "20261204.214216.039Z-db29f6a6",
+        "20261204.214231.845Z-a0c8e83c"
+      ],
+      "purpose": "",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/02-speckit.stderr.log",
+      "stdout_path": "evidence/commands/02-speckit.stdout.log"
+    }
+  ],
+  "degraded": [],
+  "elapsed_ms": 31865,
+  "environment": {
+    "drydock_version": "0.9.0",
+    "effort": "",
+    "finished_at": "2026-12-04T21:42:47.738650Z",
+    "git_commit": "d98700c7d8c335478f889dce8d79c4fb17032547",
+    "kit_revision": "0e71876fe8ed630ecb7589212ee7437d10714480039d99e686b66f445ba0280d",
+    "model": "gpt-6-luna",
+    "plan_model": "",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "provider": "codex",
+    "python_version": "3.12.13",
+    "requested_model": "gpt-6-luna",
+    "started_at": "2026-12-04T21:42:15.870458Z"
+  },
+  "error": "ReadingList_speckit: speckit exited 1",
+  "evidence_dir": "evidence",
+  "execution_status": "ERROR",
+  "expected_verdict": "PASSED",
+  "fixture": "ReadingList_speckit",
+  "observed_verdict": "ERROR",
+  "output_dir": ".",
+  "release_verdict": "",
+  "resumed_from": "",
+  "run_id": "20261204.214215",
+  "score_exit_codes": {},
+  "status": "failed",
+  "stopped_at_step": 0,
+  "target": "ReadingList_speckit",
+  "usage": {
+    "cached_input_tokens": 23040,
+    "calls": 2,
+    "fresh_input_tokens": 11539,
+    "input_tokens": 34579,
+    "invalid_records": 0,
+    "llm_elapsed_ms": 31663,
+    "output_tokens": 1404
+  }
+}

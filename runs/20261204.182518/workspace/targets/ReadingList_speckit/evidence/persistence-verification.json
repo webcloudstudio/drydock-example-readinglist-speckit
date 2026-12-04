@@ -1,1 +1,0 @@
-[{"name": "foreign-key-enforcement", "observed": 1}, {"name": "entries:table", "observed": 1}, {"name": "entries:rows", "observed": 0}, {"name": "entries.id:column", "observed": 1}, {"name": "entries.title:column", "observed": 1}, {"name": "entries.status:column", "observed": 1}]

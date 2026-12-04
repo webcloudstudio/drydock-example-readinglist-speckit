@@ -1,0 +1,110 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "init",
+        "ReadingList_speckit"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace",
+      "elapsed_ms": 78,
+      "label": "01-init",
+      "returncode": 0,
+      "sequence": 1,
+      "stderr": {
+        "bytes": 0,
+        "path": "evidence/commands/01-init.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 602,
+        "path": "evidence/commands/01-init.stdout.log",
+        "sha256": "a4e94b55c6d50b004d7fea3d06efa0eefcbc6c66d84ac757681536a6182ae540"
+      }
+    },
+    {
+      "argv": [
+        "/home/barlo/.local/share/uv/tools/drydock-sdd/bin/python3",
+        "-m",
+        "drydock",
+        "speckit",
+        "ReadingList_speckit",
+        "/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/speckit"
+      ],
+      "cwd": "/home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261204.214215/workspace",
+      "elapsed_ms": 31777,
+      "label": "02-speckit",
+      "returncode": 1,
+      "sequence": 2,
+      "stderr": {
+        "bytes": 361,
+        "path": "evidence/commands/02-speckit.stderr.log",
+        "sha256": "17869092c926b94c77b872b12752ac4e17fd65be355cb3feca9608bb246e11bf"
+      },
+      "stdout": {
+        "bytes": 505,
+        "path": "evidence/commands/02-speckit.stdout.log",
+        "sha256": "d06486af92fc68687a20417a4b26b46cfb5d4b88c18099000a1a27a32738967a"
+      }
+    }
+  ],
+  "llm_artifacts": [
+    {
+      "bytes": 5731,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261204.214216.039Z_readinglist_speckit_speckit_codex.prompt.md",
+      "sha256": "5c25b57a954f90bb7df945c471f2d1f60d4807ca8328edaa7eabe567fc5ee6d1"
+    },
+    {
+      "bytes": 9934,
+      "kind": "prompt",
+      "path": "evidence/prompts/20261204.214231.845Z_readinglist_speckit_speckit_codex.prompt.md",
+      "sha256": "58c761ac288ff7c0ac97ec9371c8fcd1cf93da39ff54f8b62750d7031321e2ea"
+    },
+    {
+      "bytes": 2778,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261204.214216.039Z_readinglist_speckit_speckit_codex.output.txt",
+      "sha256": "9dc04e55c91bb53984fb5097636e56958c21d75dfbb66cdec4d364708e4c14a8"
+    },
+    {
+      "bytes": 2830,
+      "kind": "prompt_output",
+      "path": "evidence/prompt_outputs/20261204.214231.845Z_readinglist_speckit_speckit_codex.output.txt",
+      "sha256": "c5b3b1bca264dc7492be878f3942136d2af1810b2f7acf37b5611456cad9e190"
+    },
+    {
+      "bytes": 3256,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261204.214216.039Z_readinglist_speckit_speckit_codex.raw.jsonl",
+      "sha256": "eb2d2986e1a53a25d0c530449e72254edadcb69ec1e1d5a737625e676be4d9a7"
+    },
+    {
+      "bytes": 3308,
+      "kind": "provider_raw",
+      "path": "evidence/provider_raw/20261204.214231.845Z_readinglist_speckit_speckit_codex.raw.jsonl",
+      "sha256": "bea23d02b4ab65d0f847925bd4deac2a8007b4d6b484c450e0289181d73e7a12"
+    },
+    {
+      "bytes": 190,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261204.214216.039Z_readinglist_speckit_speckit_codex.llm.log",
+      "sha256": "183469825023eefff9a0e11c9b635fcd876674e323a5469ff9a3ff17c2dd01c0"
+    },
+    {
+      "bytes": 190,
+      "kind": "llm_log",
+      "path": "evidence/llm_logs/20261204.214231.845Z_readinglist_speckit_speckit_codex.llm.log",
+      "sha256": "51ca9d2e77063ee8aca4a58b46badec5ff9f92f4e4a68d054a31bb8df7f3db6a"
+    },
+    {
+      "bytes": 5086,
+      "kind": "llm_execution_records",
+      "path": "evidence/llm.jsonl",
+      "sha256": "766b29864c528f026b35ee9670ff36f579b9cf0b2617e49998383b967d8b64a2"
+    }
+  ],
+  "schema_version": 1
+}

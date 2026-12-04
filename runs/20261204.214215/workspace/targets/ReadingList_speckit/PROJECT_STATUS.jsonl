@@ -1,0 +1,2 @@
+{"label": "INITIALIZED", "result": "pass", "at": "2026-12-04T21:42:15.924+00:00", "detail": "", "command": "drydock init ReadingList_speckit", "attempts": 1}
+{"state": "INITIALIZED", "result": "pass", "at": "2026-12-04T21:42:15.924+00:00", "attempts": 1}
