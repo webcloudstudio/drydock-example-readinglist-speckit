@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README.md</title>
+<link rel="stylesheet" href="../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Project document</div><h1>README.md</h1><div class="filenav"><a href="../index.html">&larr; Report</a><a href="../README.md">Raw file</a></div></header>
+<article class="doc"><h1>ReadingList_speckit</h1>
+<p>Spec Kit UAT kit. Target <code>ReadingList_speckit</code>. Python 3.11 standard library with greenfield SQLite. Exercises the Spec Kit SQLite path: data-model normalization, a populated published store, and a Refit that must leave stored rows untouched.</p>
+<h2>Layout</h2>
+<div class="scroll"><table><thead><tr><th>Path</th><th>Role</th><th>Admitted as build input</th></tr></thead><tbody><tr><td><code>speckit/</code></td><td>Baseline Spec Kit root: constitution, <code>specs/001-reading-list/{spec,plan,data-model}.md</code></td><td>Yes</td></tr><tr><td><code>changes/R01/</code></td><td>Overlay applied to the run-local Spec Kit copy for R01</td><td>Only after R01 is applied</td></tr><tr><td><code>grader/baseline.py</code>, <code>grader/delta.py</code></td><td>Independent black-box graders (private stores)</td><td>No</td></tr><tr><td><code>grader/persist.py</code></td><td>Seeds and verifies rows in the published store</td><td>No</td></tr><tr><td><code>grader/cases.py</code>, <code>grader/harness.py</code></td><td>Case definitions and expected bytes</td><td>No</td></tr><tr><td><code>grader/controls/</code></td><td>Baseline, revised and regressed control implementations</td><td>No</td></tr><tr><td><code>grader/selftest.py</code></td><td>Authoring self-test</td><td>No</td></tr><tr><td><code>bin/apply_change.py</code>, <code>bin/scenario.py</code></td><td>R01 overlay and Manifest assertions</td><td>No</td></tr></tbody></table></div>
+<h2>Manual component checks</h2>
+<pre><code>K=/home/barlo/projects/drydock/uat/ReadingList_speckit
+T=&quot;$DRYDOCK_WORKSPACE/targets/ReadingList_speckit&quot;
+W=$(mktemp -d); cp -r &quot;$K/speckit&quot; &quot;$W/speckit&quot;
+drydock init ReadingList_speckit
+drydock speckit ReadingList_speckit &quot;$W/speckit&quot;
+drydock build ReadingList_speckit
+APP=&quot;${DRYDOCK_BUILD_DIRECTORY:?Set the build directory}/ReadingList_speckit&quot;
+python3 &quot;$K/grader/baseline.py&quot; &quot;$APP&quot;
+python3 &quot;$K/grader/persist.py&quot; seed &quot;$APP&quot; &quot;$W/persist.json&quot;
+python3 &quot;$K/grader/delta.py&quot; --against-baseline &quot;$APP&quot;
+python3 &quot;$K/bin/apply_change.py&quot; R01 &quot;$W/speckit&quot;
+drydock refit ReadingList_speckit
+python3 &quot;$K/bin/scenario.py&quot; --target-dir &quot;$T&quot; scheduled 001-reading-list-us3 &#x27;001-reading-list-us2?&#x27; &#x27;001-reading-list-us1?&#x27;
+drydock build ReadingList_speckit
+python3 &quot;$K/grader/baseline.py&quot; &quot;$APP&quot; &amp;&amp; python3 &quot;$K/grader/delta.py&quot; &quot;$APP&quot;
+python3 &quot;$K/grader/persist.py&quot; verify &quot;$APP&quot; &quot;$W/persist.json&quot;
+drydock refit ReadingList_speckit
+python3 &quot;$K/bin/scenario.py&quot; --target-dir &quot;$T&quot; nothing-owed</code></pre>
+<p>The runner binds a private copy of <code>speckit/</code>. The first invocation grades the baseline. The R01 invocation selects that passing run with <code>--original-run</code> and grades the copied application before changing the bound sources. The <a href="../../design/plans/speckit/uat-handoff.md">operator packet</a> contains both commands and the receipt paths.</p>
+<p>Grader exits are <code>0</code> for pass, <code>1</code> for a failed case and <code>2</code> for usage or an absent entry point. For each new R01 case, <code>delta.py --against-baseline</code> requires usage exit 2 and empty stdout. Preserved cases must pass. Run <code>python3 grader/selftest.py</code> for the offline controls.</p>
+<h2>Cases</h2>
+<p>Invocation is <code>python readinglist.py ARGS</code>. B and D cases run in private temporary directories with <code>DATABASE_PATH=&lt;scratch&gt;/store/app.db</code> (parent created by the application). Cases in one table share that store and run in ID order. Success requires exact stdout bytes, the exit code and empty stderr. Failure requires the exit code and empty stdout. <code>⇥</code> is a tab; every line ends in LF.</p>
+<h3>Baseline (US1 add, US2 read and list)</h3>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Story</th><th>Args</th><th>Exit</th><th>Expected stdout</th></tr></thead><tbody><tr><td>B01</td><td>US2</td><td><code>list</code> (fresh store)</td><td>0</td><td>empty</td></tr><tr><td>B02</td><td>US1</td><td><code>add Dune</code></td><td>0</td><td><code>1\n</code></td></tr><tr><td>B03</td><td>US1</td><td><code>add &quot;  Emma  &quot;</code></td><td>0</td><td><code>2\n</code></td></tr><tr><td>B04</td><td>US2</td><td><code>read 2</code></td><td>0</td><td>empty</td></tr><tr><td>B05</td><td>US2, reopen</td><td><code>list</code> (new process)</td><td>0</td><td><code>1⇥unread⇥Dune\n2⇥read⇥Emma\n</code></td></tr><tr><td>B06</td><td>US2</td><td><code>read 9</code></td><td>4</td><td>empty</td></tr><tr><td>B07</td><td>US1</td><td><code>add &quot;   &quot;</code></td><td>3</td><td>empty</td></tr><tr><td>B08</td><td>FR-006</td><td>none</td><td>2</td><td>empty</td></tr><tr><td>B09</td><td>US1, UTF-8</td><td><code>add &quot;Café ☕&quot;</code></td><td>0</td><td><code>3\n</code></td></tr><tr><td>B10</td><td>US2, UTF-8</td><td><code>list</code></td><td>0</td><td>B05 lines + <code>3⇥unread⇥Café ☕\n</code> (UTF-8 bytes)</td></tr></tbody></table></div>
+<h3>R01: status filter (adds US3, FR-008, SC-002)</h3>
+<p>Setup (unasserted): <code>add A</code>, <code>add B</code>, <code>add C</code>, <code>read 2</code>. D03 uses a second store holding one unread entry.</p>
+<div class="scroll"><table><thead><tr><th>ID</th><th>Kind</th><th>Args</th><th>Exit</th><th>Expected stdout</th></tr></thead><tbody><tr><td>D01</td><td>new, read selection</td><td><code>list --status read</code></td><td>0</td><td><code>2⇥read⇥B\n</code></td></tr><tr><td>D02</td><td>new, unread selection</td><td><code>list --status unread</code></td><td>0</td><td><code>1⇥unread⇥A\n3⇥unread⇥C\n</code></td></tr><tr><td>D03</td><td>new, empty selection</td><td><code>list --status read</code></td><td>0</td><td>empty</td></tr><tr><td>D04</td><td>preserved unfiltered</td><td><code>list</code></td><td>0</td><td><code>1⇥unread⇥A\n2⇥read⇥B\n3⇥unread⇥C\n</code></td></tr><tr><td>D05</td><td>preserved, invalid status</td><td><code>list --status done</code></td><td>2</td><td>empty</td></tr></tbody></table></div>
+<h3>Persistent rows in the published store</h3>
+<p><code>persist.py</code> runs in the application root without <code>DATABASE_PATH</code>, so it uses <code>data/app.db</code>.</p>
+<div class="scroll"><table><thead><tr><th>ID</th><th>When</th><th>Assertion</th></tr></thead><tbody><tr><td>P01</td><td>Before R01 Refit</td><td><code>add</code> Persist Alpha/Beta/Gamma, <code>read</code> Beta. <code>list</code> shows the three rows in id order. Ids, statuses and titles are recorded in the state file.</td></tr><tr><td>P02</td><td>After R01 rebuild</td><td><code>list</code> still contains the recorded lines byte-exact and in the same order.</td></tr><tr><td>P03</td><td>After R01 rebuild</td><td><code>list --status read</code> contains Beta; <code>list --status unread</code> contains Alpha and Gamma, not Beta.</td></tr></tbody></table></div>
+<p>Affected story: R01 adds <code>001-reading-list-us3</code>. Preserved behavior: B01–B10, D04, D05 and the seeded rows. After the R01 Refit the Manifest schedules exactly <code>001-reading-list-us3</code>, optionally US1/US2. The <code>database</code> node must not be scheduled: R01 changes no stored data. The unchanged second Refit schedules nothing. Evidence: oracle stdout in the run&#x27;s command logs, <code>&lt;run&gt;/evidence/readinglist-persist.json</code>, and the Target&#x27;s <code>refit/</code> records and <code>evidence/managed-state/</code> snapshots.</p>
+<h2>Provenance</h2>
+<p>Hand-authored in Spec Kit form; not generated by an upstream release. The <code>DATABASE_PATH</code> / <code>data/app.db</code> convention matches Drydock&#x27;s SQLite contract. Graders, controls and expected outputs stay outside <code>speckit/</code>.</p></article>
+</main>
+</body>
+</html>
