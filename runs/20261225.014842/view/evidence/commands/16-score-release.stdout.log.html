@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/commands/16-score-release.stdout.log</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/commands/16-score-release.stdout.log</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/commands/16-score-release.stdout.log">Raw file</a></div></header>
+<article class="doc"><pre>Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+2026-12-24 20:54:44 EST  Calling CLAUDE/haiku (score release)...
+[output] json wrapper discarded: &#x27;earlier-turn text&#x27;
+[output] json wrapper discarded: &#x27;All 26 probe checks passed. Every criterion is observed, so none needs `MANUAL`. The verdict is JSON only.&#x27;
+[output] json wrapper discarded: &#x27;JSON code fence&#x27;
+  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+
+ReadingList_speckit: PASSED — 8 of 8
+
+  001-reading-list/FR-001  MET       readinglist.py: normalize_title strips input and returns None for empty or tab/CR/LF titles; add_title returns EXIT_INVALID_TITLE (3) before opening the store; probe: add &#x27;  Dune  &#x27; -&gt; rc=0 stdout b&#x27;1\n&#x27;; probe: add &#x27;&#x27;, &#x27;   &#x27;, &#x27;A\tB&#x27;, &#x27;A\nB&#x27; -&gt; rc=3, stdout b&#x27;&#x27;; probe: list after the rejects showed only &#x27;1\tunread\tDune&#x27; (nothing stored)
+  001-reading-list/FR-002  MET       schema.sql: id INTEGER PRIMARY KEY (rowid assignment, no reuse of deleted ids; no delete operation exists in persistence/schema.py); probe: add &#x27;Emma&#x27; -&gt; b&#x27;2\n&#x27;; add &#x27;Persuasion&#x27; after read 1 -&gt; b&#x27;3\n&#x27;; probe: add after rejected titles -&gt; b&#x27;1\n&#x27; on fresh store, no gap
+  001-reading-list/FR-003  MET       readinglist.py: mark_read returns EXIT_NOT_FOUND (4) when the update yields None; parse_entry_id raises ArgumentTypeError for non-base-10 input (argparse exit 2); persistence/schema.py: mark_read is an &#x27;update&#x27; operation matched on id, status=&#x27;read&#x27;; probe: read 1 twice -&gt; rc=0, stdout b&#x27;&#x27;; probe: read 999 -&gt; rc=4, stdout b&#x27;&#x27;; probe: read &#x27;abc&#x27; and read &#x27;1.5&#x27; -&gt; rc=2
+  001-reading-list/FR-004  MET       readinglist.py: list_entries formats f&quot;{entry.id}\t{entry.status}\t{entry.title}\n&quot;; schema.py list operation has order=((&#x27;id&#x27;,&#x27;asc&#x27;),); probe: list -&gt; b&#x27;1\tread\tDune\n2\tunread\tEmma\n3\tunread\tPersuasion\n&#x27; rc=0; probe: list on a nonexistent store path -&gt; rc=0, stdout b&#x27;&#x27;
+  001-reading-list/FR-005  MET       readinglist.py: _write_stdout writes text.encode(&#x27;utf-8&#x27;) to sys.stdout.buffer; probe: add &#x27;Ärger ☃ 日本語&#x27; -&gt; id 4; list contained b&#x27;4\tunread\t\xc3\x84rger \xe2\x98\x83 \xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e\n&#x27; and no b&#x27;\r&#x27;
+  001-reading-list/FR-006  MET       readinglist.py: build_parser uses argparse with required=True subcommands and fixed positional arguments; argparse errors exit 2 to stderr; probe: () , (&#x27;bogus&#x27;,), (&#x27;add&#x27;,), (&#x27;add&#x27;,&#x27;a&#x27;,&#x27;b&#x27;), (&#x27;list&#x27;,&#x27;x&#x27;), (&#x27;read&#x27;,), (&#x27;read&#x27;,&#x27;1&#x27;,&#x27;2&#x27;) -&gt; rc=2, stdout b&#x27;&#x27;, non-empty stderr
+  001-reading-list/FR-007  MET       readinglist.py: _open_store calls persistence.initialize_database on every command (path from DATABASE_PATH); persistence/__init__.py: initialize_database runs CREATE TABLE IF NOT EXISTS via schema.sql and its docstring states existing data is preserved; sqlite.py: connection to a file path with WAL journal mode; probe: entries 1-4 created in earlier invocations were still listed after add of &#x27;Survives&#x27; and &#x27;After reinit&#x27;
+  001-reading-list/SC-001  MET       probe: after adds in separate subprocess invocations, list returned &#x27;2\tunread\tEmma&#x27;, &#x27;3\tunread\tPersuasion&#x27;, &#x27;4\tunread\tÄrger…&#x27; with ids and status unchanged, and &#x27;1\tread\tDune&#x27; after its read; probe: final list of 6 entries matched the earlier ids, statuses and titles
+
+Scorecard: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/SCORECARD.md
+Evidence: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/evidence/score-release.json
+Target - committed project workspace git store
+</pre></article>
+</main>
+</body>
+</html>

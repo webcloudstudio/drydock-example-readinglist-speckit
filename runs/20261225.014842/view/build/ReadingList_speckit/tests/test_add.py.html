@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/ReadingList_speckit/tests/test_add.py</title>
+<link rel="stylesheet" href="../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/ReadingList_speckit/tests/test_add.py</h1><div class="filenav"><a href="../../../../index.html">&larr; Report</a><a href="../../../../build/ReadingList_speckit/tests/test_add.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;User Story 1: add titles to the reading list.
+
+Each test acts through the command line, then reads the stored state back from the database file.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import os
+import sqlite3
+import subprocess
+import sys
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
+
+from conftest import ENTRY, Run
+
+
+# --- Acceptance scenarios (001-reading-list-us1-s1 .. s3) -------------------------------------
+
+def test_first_add_to_empty_store_writes_id_one(run: Callable[..., Run]) -&gt; None:
+    result = run(&quot;add&quot;, &quot;Dune&quot;)
+
+    assert result.stdout == b&quot;1\n&quot;
+    assert result.stderr == b&quot;&quot;
+    assert result.returncode == 0
+
+
+def test_add_strips_surrounding_whitespace_and_writes_next_id(
+    run: Callable[..., Run], read_rows: Callable[[], list]
+) -&gt; None:
+    run(&quot;add&quot;, &quot;Dune&quot;)
+
+    result = run(&quot;add&quot;, &quot;  Emma  &quot;)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;2\n&quot;
+    assert read_rows() == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+def test_whitespace_only_title_exits_3_and_stores_nothing(
+    run: Callable[..., Run], read_rows: Callable[[], list]
+) -&gt; None:
+    run(&quot;add&quot;, &quot;Dune&quot;)
+
+    result = run(&quot;add&quot;, &quot;   &quot;)
+
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+    assert read_rows() == [(1, &quot;Dune&quot;, &quot;unread&quot;)]
+
+
+# --- Title rules (FR-001) ----------------------------------------------------------------------
+
+@pytest.mark.parametrize(&quot;bad&quot;, [&quot;Dune\tMessiah&quot;, &quot;Dune\nMessiah&quot;, &quot;Dune\rMessiah&quot;])
+def test_title_with_interior_control_character_is_rejected_without_output(
+    run: Callable[..., Run], bad: str
+) -&gt; None:
+    result = run(&quot;add&quot;, bad)
+
+    assert result.returncode == 3
+    assert result.stdout == b&quot;&quot;
+
+
+def test_rejected_titles_consume_no_id(
+    run: Callable[..., Run], read_rows: Callable[[], list]
+) -&gt; None:
+    for bad in (&quot;Dune\tMessiah&quot;, &quot;Dune\nMessiah&quot;, &quot;   &quot;):
+        assert run(&quot;add&quot;, bad).returncode == 3
+
+    result = run(&quot;add&quot;, &quot;Dune&quot;)
+
+    assert result.stdout == b&quot;1\n&quot;
+    assert read_rows() == [(1, &quot;Dune&quot;, &quot;unread&quot;)]
+
+
+def test_rejected_title_does_not_create_the_store(run: Callable[..., Run], store: Path) -&gt; None:
+    result = run(&quot;add&quot;, &quot;&quot;)
+
+    assert result.returncode == 3
+    assert not store.exists()
+
+
+def test_interior_whitespace_is_kept(run: Callable[..., Run], read_rows: Callable[[], list]) -&gt; None:
+    result = run(&quot;add&quot;, &quot;  Dune  Messiah  &quot;)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;1\n&quot;
+    assert read_rows() == [(1, &quot;Dune  Messiah&quot;, &quot;unread&quot;)]
+
+
+def test_non_ascii_title_round_trips_as_exact_utf8_bytes(
+    run: Callable[..., Run], store: Path
+) -&gt; None:
+    title = &quot;Caf\u00e9 \u8aad\u66f8&quot;
+
+    result = run(&quot;add&quot;, title)
+
+    assert result.returncode == 0
+    assert result.stdout == b&quot;1\n&quot;
+    connection = sqlite3.connect(str(store))
+    try:
+        stored = connection.execute(&quot;SELECT CAST(title AS BLOB) FROM entries WHERE id = 1&quot;).fetchone()[0]
+    finally:
+        connection.close()
+    assert stored == title.encode(&quot;utf-8&quot;)
+
+
+def test_add_output_uses_lf_line_endings(run: Callable[..., Run]) -&gt; None:
+    result = run(&quot;add&quot;, &quot;Dune&quot;)
+
+    assert result.stdout == b&quot;1\n&quot;
+    assert b&quot;\r&quot; not in result.stdout
+
+
+# --- Identity and status (FR-002, data-model) --------------------------------------------------
+
+def test_ids_ascend_from_one_in_insertion_order(
+    run: Callable[..., Run], read_rows: Callable[[], list]
+) -&gt; None:
+    titles = [&quot;Dune&quot;, &quot;Emma&quot;, &quot;Ulysses&quot;]
+
+    outputs = [run(&quot;add&quot;, title).stdout for title in titles]
+
+    assert outputs == [b&quot;1\n&quot;, b&quot;2\n&quot;, b&quot;3\n&quot;]
+    assert read_rows() == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;), (3, &quot;Ulysses&quot;, &quot;unread&quot;)]
+
+
+def test_new_entry_has_unread_status(run: Callable[..., Run], read_rows: Callable[[], list]) -&gt; None:
+    run(&quot;add&quot;, &quot;Dune&quot;)
+
+    assert read_rows() == [(1, &quot;Dune&quot;, &quot;unread&quot;)]
+
+
+def test_title_of_exactly_one_character_is_accepted(
+    run: Callable[..., Run], read_rows: Callable[[], list]
+) -&gt; None:
+    result = run(&quot;add&quot;, &quot;x&quot;)
+
+    assert result.returncode == 0
+    assert read_rows() == [(1, &quot;x&quot;, &quot;unread&quot;)]
+
+
+# --- Persistence across invocations (FR-007) ---------------------------------------------------
+
+def test_entry_added_by_one_process_is_visible_to_the_next(
+    run: Callable[..., Run], read_rows: Callable[[], list]
+) -&gt; None:
+    run(&quot;add&quot;, &quot;Dune&quot;)
+
+    result = run(&quot;add&quot;, &quot;Emma&quot;)
+
+    assert result.stdout == b&quot;2\n&quot;
+    assert read_rows() == [(1, &quot;Dune&quot;, &quot;unread&quot;), (2, &quot;Emma&quot;, &quot;unread&quot;)]
+
+
+def test_missing_parent_directories_of_database_path_are_created(
+    run: Callable[..., Run], tmp_path: Path, read_rows: Callable[..., list]
+) -&gt; None:
+    database = tmp_path / &quot;nested&quot; / &quot;dir&quot; / &quot;app.db&quot;
+
+    result = run(&quot;add&quot;, &quot;Dune&quot;, database=database)
+
+    assert result.returncode == 0
+    assert database.is_file()
+    assert read_rows(database) == [(1, &quot;Dune&quot;, &quot;unread&quot;)]
+
+
+# --- Store location (plan) ---------------------------------------------------------------------
+
+def test_without_database_path_the_store_is_data_app_db_under_cwd(tmp_path: Path) -&gt; None:
+    env = {key: value for key, value in os.environ.items() if key not in (&quot;DATABASE_PATH&quot;, &quot;DATABASE_URL&quot;)}
+
+    completed = subprocess.run(
+        [sys.executable, str(ENTRY), &quot;add&quot;, &quot;Dune&quot;],
+        cwd=str(tmp_path),
+        env=env,
+        capture_output=True,
+        timeout=60,
+    )
+
+    assert completed.returncode == 0
+    assert completed.stdout == b&quot;1\n&quot;
+    assert (tmp_path / &quot;data&quot; / &quot;app.db&quot;).is_file()
+
+
+# --- Usage errors (FR-006) ---------------------------------------------------------------------
+
+@pytest.mark.parametrize(
+    &quot;args&quot;,
+    [
+        [],
+        [&quot;add&quot;],
+        [&quot;add&quot;, &quot;a&quot;, &quot;b&quot;],
+        [&quot;bogus&quot;, &quot;Dune&quot;],
+    ],
+    ids=[&quot;no-command&quot;, &quot;add-without-title&quot;, &quot;add-with-extra-argument&quot;, &quot;unknown-command&quot;],
+)
+def test_usage_errors_exit_2_with_empty_stdout(run: Callable[..., Run], args: list[str]) -&gt; None:
+    result = run(*args)
+
+    assert result.returncode == 2
+    assert result.stdout == b&quot;&quot;
+
+
+def test_usage_error_stores_nothing(run: Callable[..., Run], store: Path) -&gt; None:
+    assert run(&quot;add&quot;).returncode == 2
+
+    assert not store.exists()
+</pre></article>
+</main>
+</body>
+</html>

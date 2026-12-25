@@ -1,0 +1,15 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status — workspace
+
+Target: ReadingList_speckit
+   Phase:     Loop
+   State:     3 closed/implemented
+   Detail:    0 imported · 3 authored · metadata built
+   Plan:      3 closed/implemented
+   Next Step: drydock refit ReadingList_speckit BOTH <Scope> <Change>
+   12-25:     ✓   drydock build status ReadingList_speckit
+   12-25:     ✓   drydock build ReadingList_speckit --override --repair-attempts 6
+   12-25:     ✓   drydock build status ReadingList_speckit
+   12-25:     ✓   drydock speckit ReadingList_speckit /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/speckit
+   12-25:     ✓   drydock init ReadingList_speckit
+

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/console.log</title>
+<link rel="stylesheet" href="../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/console.log</h1><div class="filenav"><a href="../../index.html">&larr; Report</a><a href="../../evidence/console.log">Raw file</a></div></header>
+<article class="doc"><pre class="console full">
+<span class="c34">── DRYDOCK INIT READINGLIST_SPECKIT ──────────────────────────────────────────────── 20:48:42 ──</span>
+<span class="d">   drydock init ReadingList_speckit
+</span><span class="d"> │ </span>Target: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit
+<span class="d"> │ </span>  CREATED  METADATA.md
+<span class="d"> │ </span>  CREATED  QuarterDeck/console.yaml
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/.claude/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="d"> │ </span>Skills: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/.agents/skills
+<span class="d"> │ </span>  INSTALLED  ddk-refit
+<span class="c32">── DRYDOCK INIT READINGLIST_SPECKIT ─────────────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SPECKIT READINGLIST_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/RUNS/20261225.014842/SPECKIT ─ 20:48:42 ──</span>
+<span class="d">   drydock speckit ReadingList_speckit /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/speckit
+</span><span class="d"> │ </span>speckit: normalizing data models into DATABASE.md
+<span class="d"> │ </span>2026-12-24 20:48:42 EST  Calling CLAUDE/haiku (speckit)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+<span class="d"> │ </span>speckit: normalizing data models into DATABASE.md
+<span class="d"> │ </span>2026-12-24 20:49:06 EST  Calling CLAUDE/haiku (speckit)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+<span class="d"> │ </span>speckit: authoring acceptance for 001-reading-list-us1
+<span class="d"> │ </span>2026-12-24 20:49:18 EST  Calling CLAUDE/haiku (speckit)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+<span class="d"> │ </span>speckit: authoring acceptance for 001-reading-list-us2
+<span class="d"> │ </span>2026-12-24 20:50:07 EST  Calling CLAUDE/haiku (speckit)...
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+<span class="d"> │ </span>Spec Kit integrated: 3 node(s), 2 acceptance file(s)
+<span class="d"> │ </span>  manifest:  /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/MANIFEST.md
+<span class="d"> │ </span>  index:     /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/SPECKIT.json
+<span class="d"> │ </span>  coverage:  /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/SPECKIT_COVERAGE.md
+<span class="c32">── DRYDOCK SPECKIT READINGLIST_SPECKIT /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/RUNS/20261225.014842/SPECKIT ─ OK   2m 1.5s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS READINGLIST_SPECKIT ──────────────────────────────────────── 20:50:44 ──</span>
+<span class="d">   drydock build status ReadingList_speckit
+</span><span class="d"> │ </span>  <span class="d">· pending</span> story  Database  [database]  &lt;- next
+<span class="d"> │ </span>  <span class="d">· pending</span> story  001-reading-list US1: Add titles to the reading list  [001-reading-list-us1]
+<span class="d"> │ </span>  <span class="d">· pending</span> story  001-reading-list US2: Mark entries read and list them  [001-reading-list-us2]
+<span class="d"> │ </span>Steps: 3 total — 0 done, 0 built (await verify), 0 in review, 3 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: block-1
+<span class="c32">── DRYDOCK BUILD STATUS READINGLIST_SPECKIT ─────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS READINGLIST_SPECKIT ────────────────────────────────────────────── 20:50:44 ──</span>
+<span class="d">   drydock status ReadingList_speckit --ready
+</span><span class="d"> │ </span>READY TO BUILD: ReadingList_speckit  (frontier: block-1)
+<span class="c32">── DRYDOCK STATUS READINGLIST_SPECKIT ───────────────────────────────── READY TO BUILD   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD READINGLIST_SPECKIT ─────────────────────────────────────────────── 20:50:44 ──</span>
+<span class="d">   drydock build ReadingList_speckit --override --repair-attempts 6
+</span><span class="d"> │ </span>Build: ReadingList_speckit
+<span class="d"> │ </span>scope: entire project
+<span class="d"> │ </span>frontier: database
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=database  state=closed/implemented  elapsed=0.6s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-2  name=&quot;Block 2 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=001-reading-list-us1  &quot;001-reading-list US1: Add titles to the reading list&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261225.015105.807Z-b798883e
+<span class="d"> │ </span>    status  8/8 checks passed
+<span class="d"> │ </span>      story=001-reading-list-us1  8/8 checks passed
+<span class="d"> │ </span>        check=d064b1a7-ccc3-5b1f-91de-e7d84603eb55  PASS
+<span class="d"> │ </span>        check=403cc70b-ec9e-5720-83f4-1862194ec5b0  PASS
+<span class="d"> │ </span>        check=b248a09a-2753-5b31-95d0-3e318942ca92  PASS
+<span class="d"> │ </span>        check=efe8ce3e-4f0f-50a2-9d46-98440ad832f9  PASS
+<span class="d"> │ </span>        check=d94f747f-abaa-5553-9e38-234d3d9981a7  PASS
+<span class="d"> │ </span>        check=c4155923-c770-58bd-9def-6feb21929652  PASS
+<span class="d"> │ </span>        check=abf1b792-a15c-5e57-8d87-f5a91a0f848a  PASS
+<span class="d"> │ </span>        check=c68159ce-7bcc-56ae-8cf2-aa8f91212b1d  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=001-reading-list-us1  state=closed/implemented  execution=20261225.015105.807Z-b798883e  elapsed=1m56s
+<span class="d"> │ </span>
+<span class="d"> │ </span>BLOCK block-3  name=&quot;Block 3 · Service&quot;  calls_max=7
+<span class="d"> │ </span>  story=001-reading-list-us2  &quot;001-reading-list US2: Mark entries read and list them&quot;
+<span class="d"> │ </span>
+<span class="d"> │ </span>  [call 1/7]  kind=initial  llm=claude/haiku
+<span class="d"> │ </span>    result=ok  rc=0  execution=20261225.015304.566Z-053eb8a6
+<span class="d"> │ </span>    status  9/9 checks passed
+<span class="d"> │ </span>      story=001-reading-list-us2  9/9 checks passed
+<span class="d"> │ </span>        check=01fac52d-90e6-508d-827b-bd87bc465b71  PASS
+<span class="d"> │ </span>        check=4118b7fb-57fa-52c8-a8ec-265b78d85f3f  PASS
+<span class="d"> │ </span>        check=0154153f-3561-5c95-87c1-dc72ee92eaea  PASS
+<span class="d"> │ </span>        check=24e90547-4f3d-57d1-8940-4311a2ad9f74  PASS
+<span class="d"> │ </span>        check=7a01522c-ab19-5483-b313-be44076ad04d  PASS
+<span class="d"> │ </span>        check=ad098230-94e2-566a-9165-76c074540c18  PASS
+<span class="d"> │ </span>        check=afe577dc-f80b-5ae6-98b6-d44366002987  PASS
+<span class="d"> │ </span>        check=c758315b-63e3-5e8a-bc0c-c8f882fd32d4  PASS
+<span class="d"> │ </span>        check=debd2445-1fbd-5228-9939-b50a12efbfd6  PASS
+<span class="d"> │ </span>
+<span class="d"> │ </span>  DONE  story=001-reading-list-us2  state=closed/implemented  execution=20261225.015304.566Z-053eb8a6  elapsed=1m45s
+<span class="d"> │ </span>cleanup: removed 1 temporary build working copy
+<span class="d"> │ </span>
+<span class="d"> │ </span>result: 3 built, 0 failed, 0 unchanged
+<span class="d"> │ </span>elapsed: 3 minutes 50 seconds
+<span class="d"> │ </span>time: agent 2m49s (2 calls) · checks 59s (10 runs, 69 checks) · other 2s
+<span class="c32">── DRYDOCK BUILD READINGLIST_SPECKIT ────────────────────────────────────────── OK   3m 50.2s ──</span>
+
+<span class="c34">── DRYDOCK STATUS READINGLIST_SPECKIT [2] ────────────────────────────────────────── 20:54:34 ──</span>
+<span class="d">   drydock status ReadingList_speckit --ready
+</span><span class="d"> │ </span>NOT READY: ReadingList_speckit  (no buildable frontier)
+<span class="c32">── DRYDOCK STATUS READINGLIST_SPECKIT [2] ────────────────────────────────── NOT READY   0.1s ──</span>
+
+<span class="c34">── DRYDOCK STATUS READINGLIST_SPECKIT [3] ────────────────────────────────────────── 20:54:34 ──</span>
+<span class="d">   drydock status ReadingList_speckit --check
+</span><span class="d"> │ </span>INCOMPLETE: ReadingList_speckit  (3 closed/implemented)
+<span class="c32">── DRYDOCK STATUS READINGLIST_SPECKIT [3] ───────────────────────────────── INCOMPLETE   0.1s ──</span>
+
+<span class="c34">── DRYDOCK BUILD STATUS READINGLIST_SPECKIT [2] ──────────────────────────────────── 20:54:35 ──</span>
+<span class="d">   drydock build status ReadingList_speckit
+</span><span class="d"> │ </span>Block: Build Block 1 · Foundational  [block-1]   — <span class="c32">✓ built</span> story Database  [database] — complete
+<span class="d"> │ </span>Block: Build Block 2 · Service  [block-2]   — <span class="c32">✓ built</span> story 001-reading-list US1: Add titles to the reading list  [001-reading-list-us1] — complete
+<span class="d"> │ </span>Block: Build Block 3 · Service  [block-3]   — <span class="c32">✓ built</span> story 001-reading-list US2: Mark entries read and list them  [001-reading-list-us2] — complete
+<span class="d"> │ </span>Steps: 3 total — 0 done, 3 built (await verify), 0 in review, 0 pending, 0 blocked by questions, 0 failed (0% complete)
+<span class="d"> │ </span>Buildable now: (none)
+<span class="c32">── DRYDOCK BUILD STATUS READINGLIST_SPECKIT [2] ─────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── PYTHON3 /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/GRADER/BASELINE.PY . ─ 20:54:35 ──</span>
+<span class="d">   python3 /home/barlo/projects/drydock/uat/ReadingList_speckit/grader/baseline.py .
+</span><span class="d"> │ </span>PASS B01
+<span class="d"> │ </span>PASS B02
+<span class="d"> │ </span>PASS B03
+<span class="d"> │ </span>PASS B04
+<span class="d"> │ </span>PASS B05
+<span class="d"> │ </span>PASS B06
+<span class="d"> │ </span>PASS B07
+<span class="d"> │ </span>PASS B08
+<span class="d"> │ </span>PASS B09
+<span class="d"> │ </span>PASS B10
+<span class="d"> │ </span>10 passed, 0 failed
+<span class="c32">── PYTHON3 /HOME/BARLO/PROJECTS/DRYDOCK/UAT/READINGLIST_SPECKIT/GRADER/BASELINE.PY . ─ OK   0.3s ──</span>
+
+<span class="c34">── DRYDOCK SCORE AC READINGLIST_SPECKIT ──────────────────────────────────────────── 20:54:35 ──</span>
+<span class="d">   drydock score ac ReadingList_speckit
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Acceptance verification: ReadingList_speckit  (2026-12-25T01:54:35+00:00)
+<span class="d"> │ </span>  PASS 19   FAIL 0   UNVERIFIED 0   PREPASSED 1   (20 AC)
+<span class="d"> │ </span>  Recorded passing commit 4442bc04a7ca for Refit
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ✓ PASS        d064b1a7-ccc3-5b1f-91de-e7d84603eb55  001-reading-list-us1  speckit/001-reading-list-us1.md
+<span class="d"> │ </span>  ✓ PASS        403cc70b-ec9e-5720-83f4-1862194ec5b0  001-reading-list-us1  speckit/001-reading-list-us1.md
+<span class="d"> │ </span>  ✓ PASS        b248a09a-2753-5b31-95d0-3e318942ca92  001-reading-list-us1  speckit/001-reading-list-us1.md
+<span class="d"> │ </span>  ✓ PASS        efe8ce3e-4f0f-50a2-9d46-98440ad832f9  001-reading-list-us1  speckit/001-reading-list-us1.md
+<span class="d"> │ </span>  ✓ PASS        d94f747f-abaa-5553-9e38-234d3d9981a7  001-reading-list-us1  speckit/001-reading-list-us1.md
+<span class="d"> │ </span>  ✓ PASS        c4155923-c770-58bd-9def-6feb21929652  001-reading-list-us1  speckit/001-reading-list-us1.md
+<span class="d"> │ </span>  ✓ PASS        abf1b792-a15c-5e57-8d87-f5a91a0f848a  001-reading-list-us1  speckit/001-reading-list-us1.md
+<span class="d"> │ </span>  ✓ PASS        c68159ce-7bcc-56ae-8cf2-aa8f91212b1d  001-reading-list-us1  speckit/001-reading-list-us1.md
+<span class="d"> │ </span>  ✓ PASS        01fac52d-90e6-508d-827b-bd87bc465b71  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>  ✓ PASS        4118b7fb-57fa-52c8-a8ec-265b78d85f3f  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>  ✓ PASS        0154153f-3561-5c95-87c1-dc72ee92eaea  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>  ✓ PASS        24e90547-4f3d-57d1-8940-4311a2ad9f74  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>  ✓ PASS        7a01522c-ab19-5483-b313-be44076ad04d  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>  ✓ PASS        ad098230-94e2-566a-9165-76c074540c18  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>  ✓ PASS        afe577dc-f80b-5ae6-98b6-d44366002987  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>  ✓ PASS        c758315b-63e3-5e8a-bc0c-c8f882fd32d4  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>  ~ PREPASSED   debd2445-1fbd-5228-9939-b50a12efbfd6  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>  ✓ PASS        115c25a4-d138-53e6-889f-98c72709f7d4  database              DATABASE.md
+<span class="d"> │ </span>  ✓ PASS        58e2bae3-b4da-50eb-84db-325fe4b67924  database              DATABASE.md
+<span class="d"> │ </span>  ✓ PASS        339214c4-2d8c-5d12-9f9f-3720a97a24a6  database              DATABASE.md
+<span class="d"> │ </span>
+<span class="d"> │ </span>  ~ PREPASSED   debd2445-1fbd-5228-9939-b50a12efbfd6
+<span class="d"> │ </span>        intent: Intent: `FR-006` requires a missing or unknown subcommand, or a wrong argument count for `read` and `list`, to exit 2 with empty standard output.
+<span class="d"> │ </span>        green at this block&#x27;s baseline too, before its code existed — confirm the criterion exercises the story&#x27;s work
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Run `drydock score ac ReadingList_speckit --full` for untruncated output per failure.
+<span class="d"> │ </span>
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Proof coverage: 19 of 20 criteria are proof — green here, and observed red before the work that turned them green.
+<span class="d"> │ </span>    1 are not. Each names a story whose acceptance did not test it.
+<span class="d"> │ </span>
+<span class="d"> │ </span>    PREPASSED  debd2445-1fbd-5228-9939-b50a12efbfd6  001-reading-list-us2  speckit/001-reading-list-us2.md
+<span class="d"> │ </span>               green before its block built
+<span class="d"> │ </span>
+<span class="d"> │ </span>Soundings: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/SOUNDINGS.md
+<span class="c32">── DRYDOCK SCORE AC READINGLIST_SPECKIT ─────────────────────────────────────────── OK   8.2s ──</span>
+
+<span class="c34">── DRYDOCK SCORE BUILD READINGLIST_SPECKIT ───────────────────────────────────────── 20:54:43 ──</span>
+<span class="d">   drydock score build ReadingList_speckit
+</span><span class="d"> │ </span>
+<span class="d"> │ </span>Build report: ReadingList_speckit
+<span class="d"> │ </span>  evidence: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/evidence
+<span class="d"> │ </span>  usage:    /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/logs/llm.jsonl
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blueprint acceptance (last `score ac`): PASS 19  FAIL 0  UNVERIFIED 0  PREPASSED 1  (20 AC)
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Block                     Build AC  Calls     Cached  Uncached     Hit  Output    Time
+<span class="d"> │ </span>  ──────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  ✓ Block 1 · Foundational       3/3      1          0         0       —       0      0s
+<span class="d"> │ </span>  ✓ Block 2 · Service            8/8      1    532,036        30  100.0%  21,575  1m 32s
+<span class="d"> │ </span>  ✓ Block 3 · Service            9/9      1    518,066        30  100.0%  16,303  1m 16s
+<span class="d"> │ </span>  ──────────────────────────────────────────────────────────────────────────────────────
+<span class="d"> │ </span>  TOTAL                        20/20      3  1,050,102        60  100.0%  37,878  2m 49s
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Blocks: 3/3 verified · 3 on first call · 0 repaired
+<span class="d"> │ </span>  Model:  haiku
+<span class="d"> │ </span>  Tokens: 1,050,102 cached · 60 uncached · 37,878 out
+<span class="d"> │ </span>
+<span class="d"> │ </span>  Note: 1 execution(s) have no usage record; their tokens read as zero.
+<span class="d"> │ </span>
+<span class="c32">── DRYDOCK SCORE BUILD READINGLIST_SPECKIT ──────────────────────────────────────── OK   0.1s ──</span>
+
+<span class="c34">── DRYDOCK SCORE RELEASE READINGLIST_SPECKIT ─────────────────────────────────────── 20:54:43 ──</span>
+<span class="d">   drydock score release ReadingList_speckit
+</span><span class="d"> │ </span>2026-12-24 20:54:44 EST  Calling CLAUDE/haiku (score release)...
+<span class="d"> │ </span>[output] json wrapper discarded: &#x27;earlier-turn text&#x27;
+<span class="d"> │ </span>[output] json wrapper discarded: &#x27;All 26 probe checks passed. Every criterion is observed, so none needs `MANUAL`. The verdict is JSON only.&#x27;
+<span class="d"> │ </span>[output] json wrapper discarded: &#x27;JSON code fence&#x27;
+<span class="d"> │ </span>  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+<span class="d"> │ </span>
+<span class="d"> │ </span>ReadingList_speckit: PASSED — 8 of 8
+<span class="d"> │ </span>
+<span class="d"> │ </span>  001-reading-list/FR-001  MET       readinglist.py: normalize_title strips input and returns None for empty or tab/CR/LF titles; add_title returns EXIT_INVALID_TITLE (3) before opening the store; probe: add &#x27;  Dune  &#x27; -&gt; rc=0 stdout b&#x27;1\n&#x27;; probe: add &#x27;&#x27;, &#x27;   &#x27;, &#x27;A\tB&#x27;, &#x27;A\nB&#x27; -&gt; rc=3, stdout b&#x27;&#x27;; probe: list after the rejects showed only &#x27;1\tunread\tDune&#x27; (nothing stored)
+<span class="d"> │ </span>  001-reading-list/FR-002  MET       schema.sql: id INTEGER PRIMARY KEY (rowid assignment, no reuse of deleted ids; no delete operation exists in persistence/schema.py); probe: add &#x27;Emma&#x27; -&gt; b&#x27;2\n&#x27;; add &#x27;Persuasion&#x27; after read 1 -&gt; b&#x27;3\n&#x27;; probe: add after rejected titles -&gt; b&#x27;1\n&#x27; on fresh store, no gap
+<span class="d"> │ </span>  001-reading-list/FR-003  MET       readinglist.py: mark_read returns EXIT_NOT_FOUND (4) when the update yields None; parse_entry_id raises ArgumentTypeError for non-base-10 input (argparse exit 2); persistence/schema.py: mark_read is an &#x27;update&#x27; operation matched on id, status=&#x27;read&#x27;; probe: read 1 twice -&gt; rc=0, stdout b&#x27;&#x27;; probe: read 999 -&gt; rc=4, stdout b&#x27;&#x27;; probe: read &#x27;abc&#x27; and read &#x27;1.5&#x27; -&gt; rc=2
+<span class="d"> │ </span>  001-reading-list/FR-004  MET       readinglist.py: list_entries formats f&quot;{entry.id}\t{entry.status}\t{entry.title}\n&quot;; schema.py list operation has order=((&#x27;id&#x27;,&#x27;asc&#x27;),); probe: list -&gt; b&#x27;1\tread\tDune\n2\tunread\tEmma\n3\tunread\tPersuasion\n&#x27; rc=0; probe: list on a nonexistent store path -&gt; rc=0, stdout b&#x27;&#x27;
+<span class="d"> │ </span>  001-reading-list/FR-005  MET       readinglist.py: _write_stdout writes text.encode(&#x27;utf-8&#x27;) to sys.stdout.buffer; probe: add &#x27;Ärger ☃ 日本語&#x27; -&gt; id 4; list contained b&#x27;4\tunread\t\xc3\x84rger \xe2\x98\x83 \xe6\x97\xa5\xe6\x9c\xac\xe8\xaa\x9e\n&#x27; and no b&#x27;\r&#x27;
+<span class="d"> │ </span>  001-reading-list/FR-006  MET       readinglist.py: build_parser uses argparse with required=True subcommands and fixed positional arguments; argparse errors exit 2 to stderr; probe: () , (&#x27;bogus&#x27;,), (&#x27;add&#x27;,), (&#x27;add&#x27;,&#x27;a&#x27;,&#x27;b&#x27;), (&#x27;list&#x27;,&#x27;x&#x27;), (&#x27;read&#x27;,), (&#x27;read&#x27;,&#x27;1&#x27;,&#x27;2&#x27;) -&gt; rc=2, stdout b&#x27;&#x27;, non-empty stderr
+<span class="d"> │ </span>  001-reading-list/FR-007  MET       readinglist.py: _open_store calls persistence.initialize_database on every command (path from DATABASE_PATH); persistence/__init__.py: initialize_database runs CREATE TABLE IF NOT EXISTS via schema.sql and its docstring states existing data is preserved; sqlite.py: connection to a file path with WAL journal mode; probe: entries 1-4 created in earlier invocations were still listed after add of &#x27;Survives&#x27; and &#x27;After reinit&#x27;
+<span class="d"> │ </span>  001-reading-list/SC-001  MET       probe: after adds in separate subprocess invocations, list returned &#x27;2\tunread\tEmma&#x27;, &#x27;3\tunread\tPersuasion&#x27;, &#x27;4\tunread\tÄrger…&#x27; with ids and status unchanged, and &#x27;1\tread\tDune&#x27; after its read; probe: final list of 6 entries matched the earlier ids, statuses and titles
+<span class="d"> │ </span>
+<span class="d"> │ </span>Scorecard: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/SCORECARD.md
+<span class="d"> │ </span>Evidence: /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/evidence/score-release.json
+<span class="c32">── DRYDOCK SCORE RELEASE READINGLIST_SPECKIT ───────────────────────────────────── OK   40.7s ──</span>
+
+<span class="c32">╭─ UAT PASSED: ReadingList_speckit ─────────────────────────╮</span>
+<span class="c32">│ Run: 20261225.014842 | Execution: PASS | Acceptance: PASS │</span>
+<span class="c32">│ Verdict: expected PASSED, observed PASSED                 │</span>
+<span class="c32">╰───────────────────────────────────────────────────────────╯</span>
+</pre></article>
+</main>
+</body>
+</html>

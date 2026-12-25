@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261225.014906.970Z_readinglist_speckit_speckit_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261225.014906.970Z_readinglist_speckit_speckit_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261225.014906.970Z_readinglist_speckit_speckit_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre># DATABASE: ReadingList
+
+## `entries`
+
+| Field | Type | Notes |
+|---|---|---|
+| id | INTEGER PK | Assigned ascending from 1 in insertion order. Never reused or renumbered. The application never deletes rows. |
+| title | TEXT NOT NULL | Required. The application strips surrounding whitespace and rejects an empty title or one containing a tab or newline before insert. The store saves the value exactly as given. No CHECK constraint. |
+| status | TEXT DEFAULT &#x27;unread&#x27; | `unread` or `read`, written only by the application. New entries are `unread` (column default). Nullability is not stated in the sources, so NOT NULL is omitted (least constraining). |
+
+## Access Patterns
+
+### FEATURE-ENTRY-001 — Insert an entry and return its id
+
+| Field | Value |
+|---|---|
+| Owner | DATABASE.md |
+| Access | write |
+| Repository operation | `entries.create` |
+| Compatibility | rebuild |
+
+Input: CreateEntry
+
+| Field | Type | Required |
+|---|---|---|
+| title | TEXT | yes |
+
+Output: EntryId
+
+| Field | Type |
+|---|---|
+| id | INTEGER |
+
+### FEATURE-ENTRY-002 — Mark one entry read by id
+
+| Field | Value |
+|---|---|
+| Owner | DATABASE.md |
+| Access | write |
+| Repository operation | `entries.mark_read` |
+| Kind | update |
+| Match | `id` |
+| Compatibility | rebuild |
+
+Input: MarkRead
+
+| Field | Type | Required |
+|---|---|---|
+| id | INTEGER | yes |
+| status | TEXT | yes |
+
+Output: Entry
+
+| Field | Type |
+|---|---|
+| id | INTEGER |
+| title | TEXT |
+| status | TEXT |
+
+### FEATURE-ENTRY-003 — List all entries ordered by id ascending
+
+| Field | Value |
+|---|---|
+| Owner | DATABASE.md |
+| Access | read |
+| Repository operation | `entries.list` |
+| Order | `id` asc |
+| Compatibility | rebuild |
+
+Input: ListEntries
+
+| Field | Type | Required |
+|---|---|---|
+
+No filters. All rows are returned.
+
+Output: Entry
+
+| Field | Type |
+|---|---|
+| id | INTEGER |
+| title | TEXT |
+| status | TEXT |
+
+## Programmatic Acceptance
+
+=== AC AC-001 ===
+Intent: Inserting an entry returns its integer id.
+from persistence.testing import db_session
+
+with db_session() as db:
+    created = db.entries.create(title=&quot;Dune&quot;)
+    assert isinstance(created.id, int)
+=== END AC AC-001 ===
+
+=== AC AC-002 ===
+Intent: Marking an entry read by id returns the updated row with status &quot;read&quot; and unchanged id and title.
+from persistence.testing import db_session
+
+with db_session() as db:
+    created = db.entries.create(title=&quot;Emma&quot;)
+    updated = db.entries.mark_read(id=created.id, status=&quot;read&quot;)
+    assert isinstance(updated.id, int)
+    assert updated.id == created.id
+    assert updated.title == &quot;Emma&quot;
+    assert updated.status == &quot;read&quot;
+=== END AC AC-002 ===
+
+=== AC AC-003 ===
+Intent: Listing entries returns a list of rows that includes the inserted entry, ordered by id ascending.
+from persistence.testing import db_session
+
+with db_session() as db:
+    created = db.entries.create(title=&quot;Ulysses&quot;)
+    rows = db.entries.list()
+    assert isinstance(rows, list)
+    ids = [row.id for row in rows]
+    assert created.id in ids
+    assert ids == sorted(ids)
+    assert all(row.status in (&quot;unread&quot;, &quot;read&quot;) for row in rows)
+=== END AC AC-003 ===</pre></article>
+</main>
+</body>
+</html>

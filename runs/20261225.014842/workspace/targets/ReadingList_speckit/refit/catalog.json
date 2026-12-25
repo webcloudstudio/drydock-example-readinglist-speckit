@@ -1,0 +1,58 @@
+{
+  "blueprints": {
+    "0531048e-6800-4a0b-9d63-ee4dee15ef77": {
+      "core_id": "0531048e-6800-4a0b-9d63-ee4dee15ef77",
+      "lifecycle": "Active",
+      "path": "blueprint/speckit/001-reading-list-us1.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "4c63f67edb1a33b7ff8142367cebd1cf578dea83569b73885ffd34c9576cc228"
+    },
+    "2ea1cbce-a7a4-43d3-ac43-4a5eb82e3c20": {
+      "core_id": "2ea1cbce-a7a4-43d3-ac43-4a5eb82e3c20",
+      "lifecycle": "Active",
+      "path": "blueprint/speckit/001-reading-list-us2.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "29e3b798d8a35161cc6b5f5d172d22ed09a0b1c8cf18f7f7af35f8989a6540ed"
+    },
+    "f78387b4-ef30-4743-b9f8-ab4a407759e2": {
+      "core_id": "f78387b4-ef30-4743-b9f8-ab4a407759e2",
+      "lifecycle": "Active",
+      "path": "blueprint/DATABASE.md",
+      "readiness": "",
+      "revision": 1,
+      "role": "core",
+      "source_sha256": "dad69319dc2ab290b8c16be07b799338685f15bc40f18576023aa00429de5472"
+    }
+  },
+  "ownership": {
+    "0531048e-6800-4a0b-9d63-ee4dee15ef77": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/speckit/001-reading-list-us1.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "2ea1cbce-a7a4-43d3-ac43-4a5eb82e3c20": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/speckit/001-reading-list-us2.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    },
+    "f78387b4-ef30-4743-b9f8-ab4a407759e2": {
+      "consumes": [],
+      "description": "",
+      "path": "blueprint/DATABASE.md",
+      "provides": [],
+      "revision": 1,
+      "routes": []
+    }
+  },
+  "schema_version": 1
+}

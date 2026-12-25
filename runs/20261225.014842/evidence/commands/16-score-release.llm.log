@@ -1,0 +1,4 @@
+--- llm 1/1 · score release · claude claude-haiku-5-5 · 20261225.015444.475Z-d9c314a9 ---
+2026-12-24 20:54:44 EST  Calling CLAUDE/haiku (score release)...
+  Completed CLAUDE/claude-haiku-5-5 (score release)  rc=0
+    elapsed=40.2s   provider=39.8s   turns=10   cached=146,741 (100% hit)   uncached=16   write 24,375   out=8,988   cost=$0.0108   tps=223.7

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>build/ReadingList_speckit/readinglist.py</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>build/ReadingList_speckit/readinglist.py</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../build/ReadingList_speckit/readinglist.py">Raw file</a></div></header>
+<article class="doc"><pre>&quot;&quot;&quot;Reading list command-line tool.
+
+User Story 1: ``add TITLE`` stores a new unread entry and writes its id.
+User Story 2: ``read ID`` marks an entry read; ``list`` writes every entry in id order.
+
+Run as ``python readinglist.py``. The database file is the value of ``DATABASE_PATH`` when set,
+otherwise ``data/app.db`` relative to the current working directory.
+
+Exit codes: 0 success, 1 storage failure, 2 usage error (argparse), 3 rejected title,
+4 no entry with the given id.
+&quot;&quot;&quot;
+
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import sys
+from collections.abc import Sequence
+
+from check_environment import require_environment
+
+EXIT_OK = 0
+EXIT_STORAGE = 1
+EXIT_USAGE = 2
+EXIT_INVALID_TITLE = 3
+EXIT_NOT_FOUND = 4
+
+DEFAULT_DATABASE_PATH = &quot;data/app.db&quot;
+FORBIDDEN_TITLE_CHARACTERS = (&quot;\t&quot;, &quot;\n&quot;, &quot;\r&quot;)
+ENTRY_ID_PATTERN = re.compile(r&quot;[+-]?[0-9]+&quot;)
+# Ids are assigned from 1 and stored as SQLite INTEGER (signed 64-bit); anything outside
+# this range cannot name a stored entry.
+MIN_ENTRY_ID = 1
+MAX_ENTRY_ID = 2**63 - 1
+
+
+def database_path() -&gt; str:
+    &quot;&quot;&quot;Return the configured store path: ``DATABASE_PATH`` when set, else the default.&quot;&quot;&quot;
+    return os.environ.get(&quot;DATABASE_PATH&quot;) or DEFAULT_DATABASE_PATH
+
+
+def normalize_title(raw: str) -&gt; str | None:
+    &quot;&quot;&quot;Strip surrounding whitespace; return None when the title is empty or has a tab or line break.&quot;&quot;&quot;
+    title = raw.strip()
+    if not title:
+        return None
+    if any(character in title for character in FORBIDDEN_TITLE_CHARACTERS):
+        return None
+    return title
+
+
+def parse_entry_id(raw: str) -&gt; int:
+    &quot;&quot;&quot;Parse a base-10 integer id (FR-003); anything else is a usage error.&quot;&quot;&quot;
+    if not ENTRY_ID_PATTERN.fullmatch(raw):
+        raise argparse.ArgumentTypeError(f&quot;entry ID must be a base-10 integer, not {raw!r}&quot;)
+    return int(raw)
+
+
+def _write_stdout(text: str) -&gt; None:
+    # Bytes, not text mode: output is UTF-8 with LF line endings on every platform (FR-005).
+    sys.stdout.buffer.write(text.encode(&quot;utf-8&quot;))
+    sys.stdout.buffer.flush()
+
+
+def _error(message: str) -&gt; None:
+    print(message, file=sys.stderr)
+
+
+def build_parser() -&gt; argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog=&quot;readinglist.py&quot;, description=&quot;Manage a reading list.&quot;)
+    commands = parser.add_subparsers(dest=&quot;command&quot;, metavar=&quot;COMMAND&quot;, required=True)
+    add = commands.add_parser(&quot;add&quot;, help=&quot;add a title as an unread entry&quot;)
+    add.add_argument(&quot;title&quot;, help=&quot;book title to add&quot;)
+    read = commands.add_parser(&quot;read&quot;, help=&quot;mark an entry read&quot;)
+    read.add_argument(&quot;id&quot;, type=parse_entry_id, help=&quot;id of the entry to mark read&quot;)
+    commands.add_parser(&quot;list&quot;, help=&quot;list every entry in id order&quot;)
+    return parser
+
+
+def _open_store():
+    &quot;&quot;&quot;Open the configured store, creating any missing table; None after reporting a failure.&quot;&quot;&quot;
+    # Imported after the environment check so a broken interpreter reports its own diagnostic.
+    from persistence import PersistenceError, initialize_database
+
+    try:
+        return initialize_database(database_path())
+    except (PersistenceError, OSError) as exc:
+        _error(f&quot;error: cannot open reading list store: {exc}&quot;)
+        return None
+
+
+def add_title(raw_title: str) -&gt; int:
+    &quot;&quot;&quot;Validate and store one title; return the exit code.&quot;&quot;&quot;
+    title = normalize_title(raw_title)
+    if title is None:
+        _error(&quot;error: title must not be empty and must not contain a tab or line break&quot;)
+        return EXIT_INVALID_TITLE
+
+    from persistence import PersistenceError
+
+    db = _open_store()
+    if db is None:
+        return EXIT_STORAGE
+    try:
+        entry = db.entries.create(title=title)
+    except (PersistenceError, OSError) as exc:
+        _error(f&quot;error: cannot store title: {exc}&quot;)
+        return EXIT_STORAGE
+    finally:
+        db.close()
+
+    _write_stdout(f&quot;{entry.id}\n&quot;)
+    return EXIT_OK
+
+
+def mark_read(entry_id: int) -&gt; int:
+    &quot;&quot;&quot;Mark one entry read; return the exit code. Writes nothing to standard output.&quot;&quot;&quot;
+    if not MIN_ENTRY_ID &lt;= entry_id &lt;= MAX_ENTRY_ID:
+        _error(f&quot;error: no entry with id {entry_id}&quot;)
+        return EXIT_NOT_FOUND
+
+    from persistence import PersistenceError
+
+    db = _open_store()
+    if db is None:
+        return EXIT_STORAGE
+    try:
+        entry = db.entries.mark_read(id=entry_id, status=&quot;read&quot;)
+    except (PersistenceError, OSError) as exc:
+        _error(f&quot;error: cannot update entry {entry_id}: {exc}&quot;)
+        return EXIT_STORAGE
+    finally:
+        db.close()
+
+    if entry is None:
+        _error(f&quot;error: no entry with id {entry_id}&quot;)
+        return EXIT_NOT_FOUND
+    return EXIT_OK
+
+
+def list_entries() -&gt; int:
+    &quot;&quot;&quot;Write every entry as ``id&lt;TAB&gt;status&lt;TAB&gt;title`` ordered by id; return the exit code.&quot;&quot;&quot;
+    from persistence import PersistenceError
+
+    db = _open_store()
+    if db is None:
+        return EXIT_STORAGE
+    try:
+        entries = db.entries.list()
+    except (PersistenceError, OSError) as exc:
+        _error(f&quot;error: cannot read reading list: {exc}&quot;)
+        return EXIT_STORAGE
+    finally:
+        db.close()
+
+    _write_stdout(&quot;&quot;.join(f&quot;{entry.id}\t{entry.status}\t{entry.title}\n&quot; for entry in entries))
+    return EXIT_OK
+
+
+def main(argv: Sequence[str] | None = None) -&gt; int:
+    if not require_environment():
+        return EXIT_STORAGE
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command == &quot;add&quot;:
+        return add_title(args.title)
+    if args.command == &quot;read&quot;:
+        return mark_read(args.id)
+    if args.command == &quot;list&quot;:
+        return list_entries()
+    parser.error(f&quot;unknown command {args.command!r}&quot;)  # pragma: no cover - argparse rejects these
+    return EXIT_USAGE  # pragma: no cover
+
+
+if __name__ == &quot;__main__&quot;:
+    sys.exit(main())
+</pre></article>
+</main>
+</body>
+</html>

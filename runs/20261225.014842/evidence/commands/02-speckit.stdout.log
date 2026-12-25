@@ -1,0 +1,18 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+speckit: normalizing data models into DATABASE.md
+2026-12-24 20:48:42 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+speckit: normalizing data models into DATABASE.md
+2026-12-24 20:49:06 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+speckit: authoring acceptance for 001-reading-list-us1
+2026-12-24 20:49:18 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+speckit: authoring acceptance for 001-reading-list-us2
+2026-12-24 20:50:07 EST  Calling CLAUDE/haiku (speckit)...
+  Completed CLAUDE/claude-haiku-5-5 (speckit)  rc=0
+Spec Kit integrated: 3 node(s), 2 acceptance file(s)
+  manifest:  /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/MANIFEST.md
+  index:     /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/SPECKIT.json
+  coverage:  /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/workspace/targets/ReadingList_speckit/SPECKIT_COVERAGE.md
+Next: drydock build ReadingList_speckit

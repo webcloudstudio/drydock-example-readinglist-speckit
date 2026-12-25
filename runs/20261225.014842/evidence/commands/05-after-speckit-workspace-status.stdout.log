@@ -1,0 +1,13 @@
+Drydock 1.0.0  Copyright (c) 2026 Web Cloud Studio. All rights reserved.
+Drydock status — workspace
+
+Target: ReadingList_speckit
+   Phase:     Implement
+   State:     3 pending
+   Detail:    0 imported · 3 authored · metadata init
+   Plan:      3 pending
+   Next Step: drydock build ReadingList_speckit  (frontier: Database)
+   12-25:     ✓   drydock build status ReadingList_speckit
+   12-25:     ✓   drydock speckit ReadingList_speckit /home/barlo/projects/drydock/uat/ReadingList_speckit/runs/20261225.014842/speckit
+   12-25:     ✓   drydock init ReadingList_speckit
+

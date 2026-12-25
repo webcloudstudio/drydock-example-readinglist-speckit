@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>workspace/targets/ReadingList_speckit/blueprint/DATABASE.md</title>
+<link rel="stylesheet" href="../../../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>workspace/targets/ReadingList_speckit/blueprint/DATABASE.md</h1><div class="filenav"><a href="../../../../../index.html">&larr; Report</a><a href="../../../../../workspace/targets/ReadingList_speckit/blueprint/DATABASE.md">Raw file</a></div></header>
+<article class="doc"><hr>
+<p>drydock_blueprint_id: f78387b4-ef30-4743-b9f8-ab4a407759e2 drydock_core_id: f78387b4-ef30-4743-b9f8-ab4a407759e2</p>
+<hr>
+<p>&lt;!-- Spec Kit work source: a4d37d49202613922509520a27cbebc47fff27ad5d0099b181bad206c58b2c88 --&gt;</p>
+<h1>DATABASE: ReadingList</h1>
+<h2><code>entries</code></h2>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Notes</th></tr></thead><tbody><tr><td>id</td><td>INTEGER PK</td><td>Assigned ascending from 1 in insertion order. Never reused or renumbered. The application never deletes rows.</td></tr><tr><td>title</td><td>TEXT NOT NULL</td><td>Required. The application strips surrounding whitespace and rejects an empty title or one containing a tab or newline before insert. The store saves the value exactly as given. No CHECK constraint.</td></tr><tr><td>status</td><td>TEXT DEFAULT &#x27;unread&#x27;</td><td><code>unread</code> or <code>read</code>, written only by the application. New entries are <code>unread</code> (column default). Nullability is not stated in the sources, so NOT NULL is omitted (least constraining).</td></tr></tbody></table></div>
+<h2>Access Patterns</h2>
+<h3>FEATURE-ENTRY-001 — Insert an entry and return its id</h3>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Owner</td><td>DATABASE.md</td></tr><tr><td>Access</td><td>write</td></tr><tr><td>Repository operation</td><td><code>entries.create</code></td></tr><tr><td>Compatibility</td><td>rebuild</td></tr></tbody></table></div>
+<p>Input: CreateEntry</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td>title</td><td>TEXT</td><td>yes</td></tr></tbody></table></div>
+<p>Output: EntryId</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>id</td><td>INTEGER</td></tr></tbody></table></div>
+<h3>FEATURE-ENTRY-002 — Mark one entry read by id</h3>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Owner</td><td>DATABASE.md</td></tr><tr><td>Access</td><td>write</td></tr><tr><td>Repository operation</td><td><code>entries.mark_read</code></td></tr><tr><td>Kind</td><td>update</td></tr><tr><td>Match</td><td><code>id</code></td></tr><tr><td>Compatibility</td><td>rebuild</td></tr></tbody></table></div>
+<p>Input: MarkRead</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody><tr><td>id</td><td>INTEGER</td><td>yes</td></tr><tr><td>status</td><td>TEXT</td><td>yes</td></tr></tbody></table></div>
+<p>Output: Entry</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>id</td><td>INTEGER</td></tr><tr><td>title</td><td>TEXT</td></tr><tr><td>status</td><td>TEXT</td></tr></tbody></table></div>
+<h3>FEATURE-ENTRY-003 — List all entries ordered by id ascending</h3>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Value</th></tr></thead><tbody><tr><td>Owner</td><td>DATABASE.md</td></tr><tr><td>Access</td><td>read</td></tr><tr><td>Repository operation</td><td><code>entries.list</code></td></tr><tr><td>Order</td><td><code>id</code> asc</td></tr><tr><td>Compatibility</td><td>rebuild</td></tr></tbody></table></div>
+<p>Input: ListEntries</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th><th>Required</th></tr></thead><tbody></tbody></table></div>
+<p>No filters. All rows are returned.</p>
+<p>Output: Entry</p>
+<div class="scroll"><table><thead><tr><th>Field</th><th>Type</th></tr></thead><tbody><tr><td>id</td><td>INTEGER</td></tr><tr><td>title</td><td>TEXT</td></tr><tr><td>status</td><td>TEXT</td></tr></tbody></table></div>
+<h2>Programmatic Acceptance</h2>
+<p>=== AC AC-001 ===<br>Intent: Inserting an entry returns its integer id. from persistence.testing import db_session</p>
+<p>with db_session() as db: created = db.entries.create(title=&quot;Dune&quot;) assert isinstance(created.id, int) === END AC AC-001 ===</p>
+<p>=== AC AC-002 ===<br>Intent: Marking an entry read by id returns the updated row with status &quot;read&quot; and unchanged id and title. from persistence.testing import db_session</p>
+<p>with db_session() as db: created = db.entries.create(title=&quot;Emma&quot;) updated = db.entries.mark_read(id=created.id, status=&quot;read&quot;) assert isinstance(updated.id, int) assert updated.id == created.id assert updated.title == &quot;Emma&quot; assert updated.status == &quot;read&quot; === END AC AC-002 ===</p>
+<p>=== AC AC-003 ===<br>Intent: Listing entries returns a list of rows that includes the inserted entry, ordered by id ascending. from persistence.testing import db_session</p>
+<p>with db_session() as db: created = db.entries.create(title=&quot;Ulysses&quot;) rows = db.entries.list() assert isinstance(rows, list) ids = [row.id for row in rows] assert created.id in ids assert ids == sorted(ids) assert all(row.status in (&quot;unread&quot;, &quot;read&quot;) for row in rows) === END AC AC-003 ===</p></article>
+</main>
+</body>
+</html>

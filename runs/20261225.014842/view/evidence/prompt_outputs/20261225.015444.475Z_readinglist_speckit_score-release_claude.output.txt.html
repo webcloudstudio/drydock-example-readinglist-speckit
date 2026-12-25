@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261225.015444.475Z_readinglist_speckit_score-release_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261225.015444.475Z_readinglist_speckit_score-release_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261225.015444.475Z_readinglist_speckit_score-release_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>I&#x27;ll start by looking at the tree and the spec the criteria come from.The `persistence/schema.py` file the layer needs is not in the tracked files. I&#x27;ll check whether it exists on disk and look at the package init and the tests.The tree has a complete persistence layer, including `schema.py`. Next I&#x27;ll confirm the store API the CLI calls exists, then run the CLI against a throwaway store, not the project&#x27;s `data/app.db`.The store API the CLI calls is present, so the probe can run end to end. I&#x27;ll write it under `.drydock-probe` and point it at a fresh temp store, leaving `data/app.db` alone.All 26 probe checks passed. Every criterion is observed, so none needs `MANUAL`. The verdict is JSON only.
+
+```json
+{
+  &quot;criteria&quot;: [
+    {
+      &quot;id&quot;: &quot;001-reading-list/FR-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`add` strips surrounding whitespace, writes the id and a newline, and rejects empty, whitespace-only, tab-containing and newline-containing titles with exit 3, empty stdout, and nothing stored.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py: normalize_title strips input and returns None for empty or tab/CR/LF titles; add_title returns EXIT_INVALID_TITLE (3) before opening the store&quot;,
+        &quot;probe: add &#x27;  Dune  &#x27; -&gt; rc=0 stdout b&#x27;1\\n&#x27;&quot;,
+        &quot;probe: add &#x27;&#x27;, &#x27;   &#x27;, &#x27;A\\tB&#x27;, &#x27;A\\nB&#x27; -&gt; rc=3, stdout b&#x27;&#x27;&quot;,
+        &quot;probe: list after the rejects showed only &#x27;1\\tunread\\tDune&#x27; (nothing stored)&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-reading-list/FR-002&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Ids come from SQLite INTEGER PRIMARY KEY in insertion order; ids 1, 2, 3 were issued in sequence, id 3 was not reused after marking id 1 read, and rejected adds consumed no id.&quot;,
+      &quot;evidence&quot;: [
+        &quot;schema.sql: id INTEGER PRIMARY KEY (rowid assignment, no reuse of deleted ids; no delete operation exists in persistence/schema.py)&quot;,
+        &quot;probe: add &#x27;Emma&#x27; -&gt; b&#x27;2\\n&#x27;; add &#x27;Persuasion&#x27; after read 1 -&gt; b&#x27;3\\n&#x27;&quot;,
+        &quot;probe: add after rejected titles -&gt; b&#x27;1\\n&#x27; on fresh store, no gap&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-reading-list/FR-003&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`read` on an existing id exits 0 with no stdout, is idempotent, exits 4 with empty stdout for unknown ids, and exits 2 for non-integer ids.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py: mark_read returns EXIT_NOT_FOUND (4) when the update yields None; parse_entry_id raises ArgumentTypeError for non-base-10 input (argparse exit 2)&quot;,
+        &quot;persistence/schema.py: mark_read is an &#x27;update&#x27; operation matched on id, status=&#x27;read&#x27;&quot;,
+        &quot;probe: read 1 twice -&gt; rc=0, stdout b&#x27;&#x27;&quot;,
+        &quot;probe: read 999 -&gt; rc=4, stdout b&#x27;&#x27;&quot;,
+        &quot;probe: read &#x27;abc&#x27; and read &#x27;1.5&#x27; -&gt; rc=2&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-reading-list/FR-004&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;`list` writes id, tab, status, tab, title, newline for each entry in ascending id order, writes nothing for an empty store, and exits 0.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py: list_entries formats f\&quot;{entry.id}\\t{entry.status}\\t{entry.title}\\n\&quot;; schema.py list operation has order=((&#x27;id&#x27;,&#x27;asc&#x27;),)&quot;,
+        &quot;probe: list -&gt; b&#x27;1\\tread\\tDune\\n2\\tunread\\tEmma\\n3\\tunread\\tPersuasion\\n&#x27; rc=0&quot;,
+        &quot;probe: list on a nonexistent store path -&gt; rc=0, stdout b&#x27;&#x27;&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-reading-list/FR-005&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Output is encoded as UTF-8 bytes with LF endings, and a multibyte title round-trips byte-exactly; no CR appears in output.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py: _write_stdout writes text.encode(&#x27;utf-8&#x27;) to sys.stdout.buffer&quot;,
+        &quot;probe: add &#x27;Ärger ☃ 日本語&#x27; -&gt; id 4; list contained b&#x27;4\\tunread\\t\\xc3\\x84rger \\xe2\\x98\\x83 \\xe6\\x97\\xa5\\xe6\\x9c\\xac\\xe8\\xaa\\x9e\\n&#x27; and no b&#x27;\\r&#x27;&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-reading-list/FR-006&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;No subcommand, an unknown subcommand, a missing title or id, and extra arguments all exit 2 with empty stdout and a diagnostic on stderr.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py: build_parser uses argparse with required=True subcommands and fixed positional arguments; argparse errors exit 2 to stderr&quot;,
+        &quot;probe: () , (&#x27;bogus&#x27;,), (&#x27;add&#x27;,), (&#x27;add&#x27;,&#x27;a&#x27;,&#x27;b&#x27;), (&#x27;list&#x27;,&#x27;x&#x27;), (&#x27;read&#x27;,), (&#x27;read&#x27;,&#x27;1&#x27;,&#x27;2&#x27;) -&gt; rc=2, stdout b&#x27;&#x27;, non-empty stderr&quot;
+      ]
+    },
+    {
+      &quot;id&quot;: &quot;001-reading-list/FR-007&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Entries written by earlier invocations are still present after later invocations, including after the schema initialization path runs again on every command; the store is a file on disk.&quot;,
+      &quot;evidence&quot;: [
+        &quot;readinglist.py: _open_store calls persistence.initialize_database on every command (path from DATABASE_PATH)&quot;,
+        &quot;persistence/__init__.py: initialize_database runs CREATE TABLE IF NOT EXISTS via schema.sql and its docstring states existing data is preserved&quot;,
+        &quot;sqlite.py: connection to a file path with WAL journal mode&quot;,
+        &quot;probe: entries 1-4 created in earlier invocations were still listed after add of &#x27;Survives&#x27; and &#x27;After reinit&#x27;&quot;
+      ],
+      &quot;next_step&quot;: &quot;&quot;
+    },
+    {
+      &quot;id&quot;: &quot;001-reading-list/SC-001&quot;,
+      &quot;verdict&quot;: &quot;MET&quot;,
+      &quot;rationale&quot;: &quot;Every entry added in an earlier invocation appears in a later `list` with its original id, status and title.&quot;,
+      &quot;evidence&quot;: [
+        &quot;probe: after adds in separate subprocess invocations, list returned &#x27;2\\tunread\\tEmma&#x27;, &#x27;3\\tunread\\tPersuasion&#x27;, &#x27;4\\tunread\\tÄrger…&#x27; with ids and status unchanged, and &#x27;1\\tread\\tDune&#x27; after its read&quot;,
+        &quot;probe: final list of 6 entries matched the earlier ids, statuses and titles&quot;
+      ]
+    }
+  ],
+  &quot;improvements&quot;: [
+    &quot;FR-007 says &#x27;across application rebuilds&#x27; but no command exists to observe a rebuild; rewrite it as &#x27;entries persist when the process is restarted and when initialize_database runs again on an existing file&#x27;, which is observable directly.&quot;,
+    &quot;FR-001 lists tab and newline as rejected characters, but normalize_title also rejects carriage return (\\r), and the probe did not test \\r. Either add CR to the spec or state it explicitly, so the criterion matches the code.&quot;,
+    &quot;FR-003 says non-base-10-integer ids exit 2, but the parser accepts a leading &#x27;+&#x27; or &#x27;-&#x27; (e.g. &#x27;+1&#x27;, &#x27;-1&#x27;; the latter exits 4 via the range check). State whether signed forms are valid ids, so the criterion can be checked without reading the source.&quot;,
+    &quot;The governed gate&#x27;s stdout (B01-B10) does not name which criterion each check covers, so it cannot be traced to FR-001..FR-007. Tag each baseline check with its FR/SC id.&quot;
+  ]
+}
+```</pre></article>
+</main>
+</body>
+</html>

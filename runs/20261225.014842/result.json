@@ -1,0 +1,346 @@
+{
+  "acceptance_status": "PASS",
+  "assertions": {
+    "defect_ownership_undetermined": 0,
+    "failed": 0,
+    "passed": 20,
+    "unverified": 0
+  },
+  "attestations": [],
+  "build_passes": 1,
+  "commands": [
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "init",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 77,
+      "label": "01-init",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/01-init.stderr.log",
+      "stdout_path": "evidence/commands/01-init.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "speckit",
+        "ReadingList_speckit",
+        "speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 121541,
+      "label": "02-speckit",
+      "llm_executions": [
+        "20261225.014842.657Z-23b6c8d8",
+        "20261225.014906.970Z-fffbe0f9",
+        "20261225.014918.428Z-37461b53",
+        "20261225.015007.919Z-b10e56b4"
+      ],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/02-speckit.stderr.log",
+      "stdout_path": "evidence/commands/02-speckit.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 122,
+      "label": "03-after-speckit-build-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/03-after-speckit-build-status.stderr.log",
+      "stdout_path": "evidence/commands/03-after-speckit-build-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 98,
+      "label": "04-after-speckit-target-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/04-after-speckit-target-status.stderr.log",
+      "stdout_path": "evidence/commands/04-after-speckit-target-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 76,
+      "label": "05-after-speckit-workspace-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/05-after-speckit-workspace-status.stderr.log",
+      "stdout_path": "evidence/commands/05-after-speckit-workspace-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "ReadingList_speckit",
+        "--ready"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 130,
+      "label": "06-initial-ready",
+      "llm_executions": [],
+      "purpose": "Ask whether any story is ready to build (status --ready)",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/06-initial-ready.stderr.log",
+      "stdout_path": "evidence/commands/06-initial-ready.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "ReadingList_speckit",
+        "--override",
+        "--repair-attempts",
+        "6"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 230190,
+      "label": "07-initial-build-1",
+      "llm_executions": [
+        "20261225.015105.807Z-b798883e",
+        "20261225.015304.566Z-053eb8a6"
+      ],
+      "purpose": "Build every story that is ready, with repair calls on failed checks",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/07-initial-build-1.stderr.log",
+      "stdout_path": "evidence/commands/07-initial-build-1.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "ReadingList_speckit",
+        "--ready"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 131,
+      "label": "08-initial-ready",
+      "llm_executions": [],
+      "purpose": "Ask whether any story is ready to build (status --ready)",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/08-initial-ready.stderr.log",
+      "stdout_path": "evidence/commands/08-initial-ready.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "ReadingList_speckit",
+        "--check"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 105,
+      "label": "09-initial-complete",
+      "llm_executions": [],
+      "purpose": "Confirm every story is implemented (status --check)",
+      "returncode": 1,
+      "stderr_path": "evidence/commands/09-initial-complete.stderr.log",
+      "stdout_path": "evidence/commands/09-initial-complete.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "build",
+        "status",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 121,
+      "label": "10-after-initial-build-build-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/10-after-initial-build-build-status.stderr.log",
+      "stdout_path": "evidence/commands/10-after-initial-build-build-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 168,
+      "label": "11-after-initial-build-target-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/11-after-initial-build-target-status.stderr.log",
+      "stdout_path": "evidence/commands/11-after-initial-build-target-status.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "status"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 74,
+      "label": "12-after-initial-build-workspace-status",
+      "llm_executions": [],
+      "purpose": "Status snapshot for the report",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/12-after-initial-build-workspace-status.stderr.log",
+      "stdout_path": "evidence/commands/12-after-initial-build-workspace-status.stdout.log"
+    },
+    {
+      "argv": [
+        "python3",
+        "/home/barlo/projects/drydock/uat/ReadingList_speckit/grader/baseline.py",
+        "."
+      ],
+      "cwd": "build/ReadingList_speckit",
+      "elapsed_ms": 310,
+      "label": "13-test",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/13-test.stderr.log",
+      "stdout_path": "evidence/commands/13-test.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "score",
+        "ac",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 8178,
+      "label": "14-score-acceptance",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/14-score-acceptance.stderr.log",
+      "stdout_path": "evidence/commands/14-score-acceptance.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "score",
+        "build",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 86,
+      "label": "15-score-build-report",
+      "llm_executions": [],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/15-score-build-report.stderr.log",
+      "stdout_path": "evidence/commands/15-score-build-report.stdout.log"
+    },
+    {
+      "argv": [
+        "/home/barlo/projects/drydock/.venv/bin/python3",
+        "-m",
+        "drydock",
+        "score",
+        "release",
+        "ReadingList_speckit"
+      ],
+      "cwd": "workspace",
+      "elapsed_ms": 40738,
+      "label": "16-score-release",
+      "llm_executions": [
+        "20261225.015444.475Z-d9c314a9"
+      ],
+      "purpose": "",
+      "returncode": 0,
+      "stderr_path": "evidence/commands/16-score-release.stderr.log",
+      "stdout_path": "evidence/commands/16-score-release.stdout.log"
+    }
+  ],
+  "degraded": [],
+  "elapsed_ms": 402226,
+  "environment": {
+    "drydock_version": "1.0.0",
+    "effort": "",
+    "finished_at": "2026-12-25T01:55:24.721568Z",
+    "git_commit": "7d84c4b05b6893d9680fcd6ecdf924fd9a887125",
+    "kit_revision": "8af6bccd2063b02aab0c329c32acff317ad2d665c8c80c02ce796508db11eb11",
+    "model": "claude-haiku-5-5",
+    "plan_model": "",
+    "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "provider": "claude",
+    "python_version": "3.12.13",
+    "requested_model": "haiku",
+    "started_at": "2026-12-25T01:48:42.492950Z"
+  },
+  "error": "",
+  "evidence_dir": "evidence",
+  "execution_status": "PASS",
+  "expected_verdict": "PASSED",
+  "fixture": "ReadingList_speckit",
+  "observed_verdict": "PASSED",
+  "output_dir": ".",
+  "release_verdict": "PASSED",
+  "resumed_from": "",
+  "run_id": "20261225.014842",
+  "score_exit_codes": {
+    "acceptance": 0,
+    "build-report": 0,
+    "release": 0
+  },
+  "status": "passed",
+  "stopped_at_step": 0,
+  "target": "ReadingList_speckit",
+  "usage": {
+    "cached_input_tokens": 1206595,
+    "calls": 7,
+    "fresh_input_tokens": 84,
+    "input_tokens": 1206679,
+    "invalid_records": 0,
+    "llm_elapsed_ms": 330415,
+    "output_tokens": 77374
+  }
+}

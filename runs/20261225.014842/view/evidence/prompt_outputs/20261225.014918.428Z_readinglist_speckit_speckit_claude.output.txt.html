@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>evidence/prompt_outputs/20261225.014918.428Z_readinglist_speckit_speckit_claude.output.txt</title>
+<link rel="stylesheet" href="../../../assets/kit.css">
+</head>
+<body>
+<main>
+<header class="fileheader"><div class="kind">Run artifact</div><h1>evidence/prompt_outputs/20261225.014918.428Z_readinglist_speckit_speckit_claude.output.txt</h1><div class="filenav"><a href="../../../index.html">&larr; Report</a><a href="../../../evidence/prompt_outputs/20261225.014918.428Z_readinglist_speckit_speckit_claude.output.txt">Raw file</a></div></header>
+<article class="doc"><pre>## Programmatic Acceptance
+
+### 001-reading-list-us1-s1
+Measures scenario s1: adding to an empty store writes exactly `1` and a newline to standard output, leaves standard error empty and exits 0 (FR-001, FR-002).
+
+```python
+import os, sqlite3, subprocess, sys, tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry), &quot;readinglist.py missing at application root&quot;
+
+with tempfile.TemporaryDirectory() as root:
+    db = os.path.join(root, &quot;app.db&quot;)
+    env = dict(os.environ, DATABASE_PATH=db)
+    p = subprocess.run([sys.executable, entry, &quot;add&quot;, &quot;Dune&quot;], cwd=root, env=env, capture_output=True)
+    assert p.stdout == b&quot;1\n&quot;, p.stdout
+    assert p.stderr == b&quot;&quot;, p.stderr
+    assert p.returncode == 0, p.returncode
+```
+
+### 001-reading-list-us1-s2
+Measures scenario s2: adding `&quot;  Emma  &quot;` to a store holding entry 1 writes `2` and a newline and stores the title `Emma` with surrounding whitespace removed (FR-001, FR-002).
+
+```python
+import os, sqlite3, subprocess, sys, tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry), &quot;readinglist.py missing at application root&quot;
+
+def run(root, db, *args):
+    env = dict(os.environ, DATABASE_PATH=db)
+    return subprocess.run([sys.executable, entry, *args], cwd=root, env=env, capture_output=True)
+
+with tempfile.TemporaryDirectory() as root:
+    db = os.path.join(root, &quot;app.db&quot;)
+    first = run(root, db, &quot;add&quot;, &quot;Dune&quot;)
+    assert first.returncode == 0 and first.stdout == b&quot;1\n&quot;, first.stdout
+    p = run(root, db, &quot;add&quot;, &quot;  Emma  &quot;)
+    assert p.returncode == 0, p.returncode
+    assert p.stdout == b&quot;2\n&quot;, p.stdout
+    conn = sqlite3.connect(db)
+    rows = conn.execute(&quot;SELECT id, title FROM entries WHERE id = 2&quot;).fetchall()
+    conn.close()
+    assert rows == [(2, &quot;Emma&quot;)], rows
+```
+
+### 001-reading-list-us1-s3
+Measures scenario s3: adding a whitespace-only title to a store that already holds an entry exits 3, writes nothing to standard output and stores nothing (FR-001).
+
+```python
+import os, sqlite3, subprocess, sys, tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry), &quot;readinglist.py missing at application root&quot;
+
+def run(root, db, *args):
+    env = dict(os.environ, DATABASE_PATH=db)
+    return subprocess.run([sys.executable, entry, *args], cwd=root, env=env, capture_output=True)
+
+with tempfile.TemporaryDirectory() as root:
+    db = os.path.join(root, &quot;app.db&quot;)
+    seeded = run(root, db, &quot;add&quot;, &quot;Dune&quot;)
+    assert seeded.returncode == 0 and seeded.stdout == b&quot;1\n&quot;, seeded.stdout
+    p = run(root, db, &quot;add&quot;, &quot;   &quot;)
+    assert p.returncode == 3, p.returncode
+    assert p.stdout == b&quot;&quot;, p.stdout
+    conn = sqlite3.connect(db)
+    rows = conn.execute(&quot;SELECT id, title FROM entries ORDER BY id&quot;).fetchall()
+    conn.close()
+    assert rows == [(1, &quot;Dune&quot;)], rows
+```
+
+### 001-reading-list-us1-rejected-title-stores-nothing
+Measures FR-001: a title containing a tab or newline exits 3 with empty standard output and stores nothing, and the rejected attempts consume no id, so the next accepted entry is 1 (FR-002).
+
+```python
+import os, sqlite3, subprocess, sys, tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry), &quot;readinglist.py missing at application root&quot;
+
+def run(root, db, *args):
+    env = dict(os.environ, DATABASE_PATH=db)
+    return subprocess.run([sys.executable, entry, *args], cwd=root, env=env, capture_output=True)
+
+with tempfile.TemporaryDirectory() as root:
+    db = os.path.join(root, &quot;app.db&quot;)
+    for bad in (&quot;Dune\tMessiah&quot;, &quot;Dune\nMessiah&quot;):
+        p = run(root, db, &quot;add&quot;, bad)
+        assert p.returncode == 3, (bad, p.returncode)
+        assert p.stdout == b&quot;&quot;, (bad, p.stdout)
+    p = run(root, db, &quot;add&quot;, &quot;Dune&quot;)
+    assert p.returncode == 0 and p.stdout == b&quot;1\n&quot;, p.stdout
+    conn = sqlite3.connect(db)
+    rows = conn.execute(&quot;SELECT id, title FROM entries ORDER BY id&quot;).fetchall()
+    conn.close()
+    assert rows == [(1, &quot;Dune&quot;)], rows
+```
+
+### 001-reading-list-us1-interior-whitespace-kept
+Measures FR-001: only leading and trailing whitespace is stripped, so a double space inside the title is stored unchanged.
+
+```python
+import os, sqlite3, subprocess, sys, tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry), &quot;readinglist.py missing at application root&quot;
+
+def run(root, db, *args):
+    env = dict(os.environ, DATABASE_PATH=db)
+    return subprocess.run([sys.executable, entry, *args], cwd=root, env=env, capture_output=True)
+
+with tempfile.TemporaryDirectory() as root:
+    db = os.path.join(root, &quot;app.db&quot;)
+    p = run(root, db, &quot;add&quot;, &quot;  Dune  Messiah  &quot;)
+    assert p.returncode == 0 and p.stdout == b&quot;1\n&quot;, (p.returncode, p.stdout)
+    conn = sqlite3.connect(db)
+    rows = conn.execute(&quot;SELECT id, title FROM entries ORDER BY id&quot;).fetchall()
+    conn.close()
+    assert rows == [(1, &quot;Dune  Messiah&quot;)], rows
+```
+
+### 001-reading-list-us1-utf8-round-trip
+Measures FR-005: a non-ASCII title is stored as its exact UTF-8 bytes and the add output uses LF line endings with no carriage return.
+
+```python
+import os, sqlite3, subprocess, sys, tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry), &quot;readinglist.py missing at application root&quot;
+
+title = &quot;Caf\u00e9 \u8aad\u66f8&quot;
+
+with tempfile.TemporaryDirectory() as root:
+    db = os.path.join(root, &quot;app.db&quot;)
+    env = dict(os.environ, DATABASE_PATH=db)
+    p = subprocess.run([sys.executable, entry, &quot;add&quot;, title], cwd=root, env=env, capture_output=True)
+    assert p.returncode == 0, p.returncode
+    assert p.stdout == b&quot;1\n&quot;, p.stdout
+    conn = sqlite3.connect(db)
+    stored = conn.execute(&quot;SELECT CAST(title AS BLOB) FROM entries WHERE id = 1&quot;).fetchone()[0]
+    conn.close()
+    assert stored == title.encode(&quot;utf-8&quot;), stored
+```
+
+### 001-reading-list-us1-persists-and-creates-directories
+Measures FR-007 and the plan&#x27;s rule that missing parent directories of `DATABASE_PATH` are created: an entry added by one process is still present for the next process, which assigns id 2.
+
+```python
+import os, sqlite3, subprocess, sys, tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry), &quot;readinglist.py missing at application root&quot;
+
+def run(root, db, *args):
+    env = dict(os.environ, DATABASE_PATH=db)
+    return subprocess.run([sys.executable, entry, *args], cwd=root, env=env, capture_output=True)
+
+with tempfile.TemporaryDirectory() as root:
+    db = os.path.join(root, &quot;nested&quot;, &quot;dir&quot;, &quot;app.db&quot;)
+    first = run(root, db, &quot;add&quot;, &quot;Dune&quot;)
+    assert first.returncode == 0 and first.stdout == b&quot;1\n&quot;, first.stdout
+    second = run(root, db, &quot;add&quot;, &quot;Emma&quot;)
+    assert second.returncode == 0 and second.stdout == b&quot;2\n&quot;, second.stdout
+    assert os.path.isfile(db), db
+    conn = sqlite3.connect(db)
+    rows = conn.execute(&quot;SELECT id, title FROM entries ORDER BY id&quot;).fetchall()
+    conn.close()
+    assert rows == [(1, &quot;Dune&quot;), (2, &quot;Emma&quot;)], rows
+```
+
+### 001-reading-list-us1-usage-errors-exit-2
+Measures FR-006 for the add command: a missing title, an extra argument and an unknown subcommand each exit 2 with empty standard output.
+
+```python
+import os, subprocess, sys, tempfile
+
+entry = os.path.abspath(&quot;readinglist.py&quot;)
+assert os.path.isfile(entry), &quot;readinglist.py missing at application root&quot;
+
+cases = [[], [&quot;add&quot;], [&quot;add&quot;, &quot;a&quot;, &quot;b&quot;], [&quot;bogus&quot;, &quot;Dune&quot;]]
+
+with tempfile.TemporaryDirectory() as root:
+    db = os.path.join(root, &quot;app.db&quot;)
+    env = dict(os.environ, DATABASE_PATH=db)
+    for args in cases:
+        p = subprocess.run([sys.executable, entry, *args], cwd=root, env=env, capture_output=True)
+        assert p.returncode == 2, (args, p.returncode)
+        assert p.stdout == b&quot;&quot;, (args, p.stdout)
+```
+
+## Database Interface
+
+- `FEATURE-ENTRY-001` — write: `entries.create` - supplies: `title` - returns: `id`</pre></article>
+</main>
+</body>
+</html>

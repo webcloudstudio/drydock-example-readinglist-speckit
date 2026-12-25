@@ -1,0 +1,26 @@
+Baseline is green: 22 tests pass. Now I'll read the file in full before editing it.I have the full picture. Adding `read ID` and `list` to `readinglist.py`, keeping `add` behavior unchanged.Now the test file for US2, following the existing fixture style: act through the CLI, then read the stored state back from the database.All 50 pass: the 22 existing tests plus 28 new ones. I'll confirm the changed files and run the declared acceptance scenarios by hand against a scratch store.Build step 001-reading-list US2 is implemented. The full suite passes: 50 tests (the 22 existing plus 28 new US2 tests).
+
+I ran the tests with the system `python3` (3.12.13). The stack names a `.venv`, which this workspace does not have. I did not run the blueprint's acceptance scripts file by file. The new tests assert the same expectations: scenarios s1–s3, read-repeat, invalid id, zero id, only-target, UTF-8/LF, and argument count.
+
+<blueprint-decisions>
+[{"spec":"speckit/001-reading-list-us2.md","severity":"Low","subject":"Accepted form of the ID given to read","decision":"The spec requires a base-10 integer but does not say whether a sign is allowed. I accept an optional leading + or - with ASCII digits only, so `read +1` marks entry 1. Negative values and values beyond the signed 64-bit range exit 4 (no entry), not 2. Anything that is not an integer exits 2. Is that acceptable, or should a leading sign be a usage error?"}]
+</blueprint-decisions>
+
+RESULT: SUCCESS
+
+FILES CHANGED:
+- readinglist.py
+- tests/test_read_and_list.py
+
+SUMMARY:
+- `read ID` marks an entry `read` through the generated `db.entries.mark_read`. It writes nothing to stdout and exits 0, including when the entry is already read. An ID with no entry exits 4, and the store is left unchanged.
+- `list` writes `id<TAB>status<TAB>title` per entry in ascending id order, as UTF-8 bytes with LF endings. An empty store writes nothing and exits 0.
+- Wrong argument counts and non-integer IDs exit 2 through argparse, with empty stdout. Diagnostics go to stderr.
+- `add` behavior is unchanged. Its store-opening code moved into a shared helper with the same error messages.
+- `read` and `list` open the store through `initialize_database`, the same as `add`. That creates the table if it is missing and preserves existing data. Opening a missing store therefore creates it.
+- The new tests act through the CLI and read state back from the SQLite file. They cover every declared scenario plus the boundaries: id 0, negative and out-of-range ids, a single entry, repeated reads, unchanged titles, and non-ASCII round-trip.
+- `pytest -q` (run as `python3 -m pytest -q`): 50 passed.
+- Smoke-tested the CLI against a scratch store: the exit codes and `list` bytes match the spec.
+
+BLOCKERS:
+- COMPASS.md was listed as missing, so there was no written write authorization. I limited changes to `readinglist.py` and `tests/`. The application's persistence and config files were not touched.
